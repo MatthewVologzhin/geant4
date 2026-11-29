@@ -1,0 +1,795 @@
+% =============================================================================
+%  expLRB — отчёт по проекту (русский, article)
+%
+%  Сборка:
+%    make            # pdflatex, если в системе есть babel-russian/T2A,
+%                    # иначе автоматически lualatex (см. build.sh)
+%    ./build.sh      # сам выбирает движок и прогоняет pdflatex/bibtex/x2
+%
+%  Движок: при наличии russianb.ldf+t2aenc.def используется pdfLaTeX
+%  (T2A+utf8+babel russian); иначе — LuaLaTeX (fontspec+polyglossia, шрифт
+%  DejaVu). Обе ветки дают один и тот же PDF; preamble ниже выбирает движок
+%  автоматически через пакет iftex.
+% =============================================================================
+\documentclass[a4paper,11pt]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  % Классическая pdfLaTeX-ветка (T2A + utf8 + babel russian).
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[russian]{babel}
+  \usepackage{textcomp}
+\else
+  % LuaLaTeX/XeLaTeX-ветка: настоящий Unicode + системные шрифты.
+  \usepackage{fontspec}
+  \usepackage{polyglossia}
+  \setmainlanguage{russian}
+  \setotherlanguage{english}
+  \setmainfont{DejaVu Serif}
+  \setsansfont{DejaVu Sans}
+  \setmonofont{DejaVu Sans Mono}[Scale=0.86]
+\fi
+
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc,chains}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{float}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{indentfirst}
+\usepackage[hidelinks]{hyperref}
+
+% --- удобные макросы ---------------------------------------------------------
+% \ui/\code: дословный текст (команды, имена веток, пути) — \detokenize
+% сохраняет "_" и "\" без ручного экранирования.
+\newcommand{\ui}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\fname}[1]{\texttt{\small\detokenize{#1}}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[#1]}}}
+\captionsetup{font=small,labelfont=bf}
+\sloppy\emergencystretch=2.5em
+
+% --- титул: плейсхолдеры (заполняет пользователь) ----------------------------
+\title{\textbf{Моделирование радиобиологических экспериментов\\ на ускорителе У-400М (ЛРБ ОИЯИ):\\ программный комплекс \texttt{expLRB}}\\[4pt]
+\large Geant4 11.4 (MT) + ROOT: тракт, клеточный образец, скоринг вторичных ядерных фрагментов\\ и сравнительная кампания адронных конфигураций}
+\author{\textit{[Автор — заполнить]}\\ \small \textit{[Организация — заполнить]}}
+\date{\textit{[Дата — заполнить]}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Отчёт описывает программный комплекс \texttt{expLRB} для численного моделирования
+радиобиологических экспериментов на пучке ионов $^{20}$Ne (50~МэВ/нуклон; суммарно
+$\approx 1.0$~ГэВ) ускорителя У-400М (ЛРБ ОИЯИ). Цель работы — количественно
+оценить вклад вторичных ядерных фрагментов ($p$, $d$, $t$, $^3$He, $\alpha$, $Z\ge 3$, $n$),
+возникающих в фильтрах тракта и в стенке пробирки, в поглощённую дозу, распределения
+кластеров ионизации (ICSD) и входные кинетические спектры в клеточных ядрах.
+Отчёт охватывает архитектуру C++20/Geant4~11.4 (MT) комплекса, конфигурационный слой,
+пользовательский интерфейс, организацию кластерных вычислений (HTCondor~+~SLURM),
+каталог графических типов и планируемую кампанию сравнения адронных физических
+конфигураций. Результаты кампании на момент составления отчёта помечены как
+плейсхолдеры и заполняются отдельно~(\S\ref{sec:summary}).
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% =============================================================================
+\section{Введение}\label{sec:intro}
+
+\subsection{Суть и цель работы}
+
+В радиобиологическом комплексе ЛРБ ОИЯИ образцы клеток облучаются на ускорителе
+У-400М~\cite{DubnaLRB} пучком ионов средних энергий. В настоящем проекте моделируется облучение
+ионами $^{20}$Ne с энергией 50~МэВ/нуклон (полная кинетическая энергия
+$\approx 1.0$~ГэВ) двух типов образцов:
+\begin{itemize}[nosep]
+  \item \textbf{монослой} — плоский слой среды $14\times14\times0.015$~мм с
+        $186\,000$ клетками;
+  \item \textbf{суспензия} — слой среды $14\times14\times4$~мм (толщина 4~мм)
+        с $905\,000$ клетками.
+\end{itemize}
+Пучок проходит тракт, состоящий из передних фильтров, ионизационной камеры,
+дополнительного Al-фильтра (опционально), воздушного зазора и стенки пробирки
+(полиэтилен). Именно в этой предисточной части тракта (тяжёлые фильтры Ta/Fe,
+алюминиевые электроды, стенка пробирки) рождается основная часть вторичных
+ядерных фрагментов, которые затем попадают в биологический образец.
+
+\textbf{Цель} — количественно разделить вклад первичного иона и вторичных
+ядерных фрагментов в радиационно значимые величины внутри образца:
+\begin{enumerate}[nosep]
+  \item поглощённую дозу (полную и по семействам частиц);
+  \item распределения кластеров ионизации ICSD (число ионизаций в ядре клетки
+        на событие и на поражённое ядро)~\cite{Nikjoo2016};
+  \item входные кинетические спектры частиц на границе клеточного ядра.
+\end{enumerate}
+
+\subsection{Задачи}
+
+Для достижения цели решаются задачи:
+\begin{enumerate}
+  \item построить геометрию тракта, образца и трёхслойной клетки (ядро~-- цитоплазма~-- мембрана)
+        в Geant4~11.4 и упаковать $186\,000$/$905\,000$ клеток без пересечений;
+  \item реализовать скоринг энерговыделения и дискретных ионизаций с генеалогией
+        треков (первичный ион / его $\delta$-электроны / адронные фрагменты / их $\delta$-электроны);
+  \item обеспечить выбор EM- и адронной физики, порогов и производственных cut'ов
+        через единый конфигурационный слой;
+  \item реализовать конвейер массовых расчётов на кластере (HTCondor~+~SLURM) с
+        независимыми сидами ГПСЧ и объединением чанков;
+  \item провести \emph{сравнительную кампанию адронных конфигураций}: 8 базовых
+        сценариев $\times$ 8 адронных пресетов на \emph{той же} геометрии/EM/материалах/cut'ах;
+  \item построить каталог аналитических графиков (доза, ICSD, входные спектры,
+        кинематика, вклады подканалов) и отдельно — стоимость расчёта по конфигурациям.
+\end{enumerate}
+
+\subsection{Ключевые физические и архитектурные решения (кратко)}
+
+\begin{itemize}
+  \item \textbf{Вне клеток} — стандартная EM \texttt{EM\_Opt4}~\cite{Allison2016}; \textbf{внутри клетки} —
+  Geant4-DNA \texttt{DNA\_Opt6} (модель CPA100)~\cite{Bernal2015,Incerti2018} через
+  \texttt{G4EmDNAPhysicsActivator}.
+  \item Из-за крайне малого пробега $\delta$-электронов от иона 50~МэВ/нуклон
+  ($T_{\max}\sim113$~кэВ) cut по умолчанию $1$~мм полностью подавляет их рождение;
+  поэтому введены региональные cut'ы: \texttt{PreBioRegion}~$10$~мкм (последний
+  пассивный слой), \texttt{BioRegion}~$0.5$~мкм, \texttt{CellRegion}~$10$~нм,
+  а передние фильтры оставлены с cut~$1$~мм.
+  \item Ионизации считаются строго по дискретным шагам процесса ионизации
+  (подтип \texttt{fLowEnergyIonisation}), а не по формуле $\mathrm{edep}/W$.
+  \item \textbf{Ось адронных конфигураций}: сравнение 8 пресетов при неизменных
+  геометрии, EM, материалах и скоринге (меняется только \ui{/physics/setHadronic});
+  это изолирует эффект выбора адронной модели.
+  \item \textbf{MT-схема}: скоринг-профиль резолвится до создания
+  \texttt{G4RunManager} (мастер строит схему дерева немедленно), мастер и worker
+  потоки обязаны иметь идентичную схему.
+\end{itemize}
+
+\subsection{Ограничения и допущения}
+
+\begin{itemize}
+  \item Полноразмерные прогоны (монослой/суспензия, $4\cdot10^6$/$10^6$ событий)
+  выполняются только на кластере (локально — smoke-тесты $\le$~20--100 событий).
+  \item Часть задач суспензии ($\sim 6$~с/событие на ядро) укладывается в лимит
+  планировщика только при многопоточном режиме.
+  \item Обработка тяжёлых ионов в Geant4-DNA валидирована для лёгких ионов
+  ($p$, $\alpha$)~\cite{Javanainen2021}; для $^{20}$Ne 40--50~МэВ/нуклон имеется
+  известное расхождение между сборками Geant4 (см.\ \S\ref{sec:models}).
+\end{itemize}
+
+% =============================================================================
+\section{Описание будущего эксперимента}\label{sec:future}
+
+\subsection{Сравнительная кампания адронных конфигураций}
+
+Основной результат проекта — сравнение адронных физических моделей на \emph{единой}
+постановке. Гипотеза: полная доза при этом почти не меняется (вне клеток доминирует EM,
+$\sim98\%$), но адронные величины (вклады фрагментов $Z\ge3$, лёгких заряженных
+фрагментов, нейтронов, хвост ICSD, входные спектры) чувствительны к выбору модели.
+Оцениваемый масштаб различий между пресетами приведён в таблице~\ref{tab:expect}.
+
+\begin{table}[ht]\centering
+\caption{Ожидаемый масштаб различий между адронными пресетами (оценка до кампании).}
+\label{tab:expect}
+\begin{tabularx}{\textwidth}{@{}Lr@{}}
+\toprule
+Величина & Ожидаемое различие\\
+\midrule
+Полная доза & $\le 1$--$2\%$ (EM $\approx 98\%$)\\
+Полная \emph{адронная} доза & $10$--$40\%$\\
+Тяжёлые фрагменты $Z\ge3$ (спалляция Fe/Ta) & $\times1.5$--$3$\\
+$p/d/t/\alpha$ & $10$--$40\%$\\
+Нейтроны & до $\times2$\\
+Хвост ICSD & $10$--$30\%$\\
+Первичная реакция $^{20}$Ne & одинакова во всех пресетах\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent
+Последняя строка важна: первичная неупругая реакция $^{20}$Ne во всех пресетах идёт
+через \texttt{G4IonPhysics}$\to$\texttt{G4BinaryLightIonReaction}, поэтому различия
+возникают в основном в развитии \emph{вторичного} каскада (спалляция в фильтрах).
+
+\subsection{Профилирование фаз инициализации, геометрии и счёта (планируемый этап)}
+
+Отдельным «будущим экспериментом» является раздельное измерение стоимости фаз:
+\begin{enumerate}[nosep]
+  \item инициализация физики (построение EM-таблиц, загрузка HP-данных нейтронов, cut'ы);
+  \item построение геометрии, включая упаковку клеток KD-деревом (packing);
+  \item собственно расчёт (трекинг) и запись файла.
+\end{enumerate}
+Инструментирование ограничено \emph{таймерами} (физика/геометрия/cut'ы/скоринг не
+меняются): метки времени вокруг создания детекции, \ui{/run/initialize} и
+\ui{/bio/run/beamOn}, с выводом строк вида
+\code{[expLRB timing] phase=<geom|packing|physics|run_init|calc|write> wall_s=... cpu_s=...}
+и сбором в единый CSV. Кампания профилирования выполняется на статистике примерно в
+10 раз меньше продовой (монослой $4\cdot10^5$, суспензия $1\cdot10^5$), по одной задаче
+на конфигурацию, с отдельным суффиксом тега \code{__prof}. Результат — стековая диаграмма
+\code{TimingPhases_<base>.pdf} (доля фаз по 8 пресетам). На момент составления отчёта эта
+фаза не запускалась (ожидаемый этап~2).
+
+% =============================================================================
+\section{Программа (архитектура)}\label{sec:program}
+
+Комплекс построен на C++20 и Geant4~11.4 (\code{geant4-11-04-ref-01 [MT]})~\cite{Agostinelli2003,Allison2023},
+анализ — на ROOT (ACLiC). Конфигурация вынесена в единый текстовый слой
+(\code{config/runs.conf}), из которого генератор создаёт макросы Geant4, манифест и
+таблицу сценариев для анализа.
+
+\subsection{Слои и тракт}
+
+Мир — куб; вдоль оси $Z$ последовательно размещаются пассивные слои
+(рис.~\ref{fig:tract}). Каждый слой задаётся командой
+\ui{/expLRB/det/addLayer dx dy dz <unit> material x y z <unit>}. Последний пассивный
+слой (стенка пробирки, полиэтилен) получает собственный cut
+(\texttt{PreBioRegion}, по умолчанию $10$~мкм). Биологический образец размещается
+за трактом в \texttt{BioRegion}.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[font=\small,node distance=1.5pt,
+  lay/.style={draw,blue!45,fill=blue!6,text width=6.6cm,align=center,
+              minimum height=0.5cm,inner sep=2pt}]
+\node[lay] (t1) {Ta 4 мкм};
+\node[lay,below=of t1] (t2) {Fe 3 мкм};
+\node[lay,below=of t2] (t3) {Al 5 мкм (электрод 1)};
+\node[lay,below=of t3] (t4) {воздух 6 мм};
+\node[lay,below=of t4] (t5) {Al 5 мкм (электрод 2)};
+\node[lay,below=of t5] (t6) {воздух 6 мм};
+\node[lay,below=of t6] (t7) {Al 5 мкм (электрод 3)};
+\node[lay,below=of t7,fill=orange!20] (t8) {Al 1.815 мм (доп. фильтр, опц.)};
+\node[lay,below=of t8] (t9) {воздух 10 мм};
+\node[lay,below=of t9,fill=green!20] (t10) {полиэтилен 1.2 мм (стенка пробирки)};
+\node[lay,below=of t10,fill=red!18] (bio) {биообразец (\texttt{BioRegion})};
+\draw[{Latex[length=2mm]}-,thick] ([xshift=-0.6cm]t1.north west) --
+      ([xshift=-0.6cm]bio.south west)
+      node[midway,left,rotate=90,anchor=south,font=\scriptsize]{ось $Z$ (пучок $\to$)};
+\end{tikzpicture}
+\caption{Тракт перед образцом (слои \ui{addLayer}); толщины не в масштабе.
+Последний пассивный слой (полиэтилен) несёт cut \texttt{PreBioRegion}.}
+\label{fig:tract}
+\end{figure}
+
+\subsection{Классы и поток данных}
+
+Комплекс состоит из пользовательских классов Geant4 и вспомогательного слоя.
+На рис.~\ref{fig:classes} показаны основные группы классов и их связи.
+
+\begin{figure}[ht]\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize,
+  box/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,minimum height=0.85cm},
+  grp/.style={draw,dashed,rounded corners,inner sep=6pt},
+  ar/.style={-{Latex[length=1.7mm]},semithick}]
+% row: entry
+\node[box,fill=gray!10] (main) {\texttt{main.cc}\\CLI, seed, профиль, MT};
+% config layer
+\node[box,fill=yellow!15,below=8mm of main] (gen) {\texttt{gen\_macros.sh}\\+ \texttt{runs.conf}};
+% core
+\node[box,fill=blue!8,right=10mm of main] (det) {\texttt{DetectorConstruction}\\\texttt{DetectorMessenger}};
+\node[box,fill=blue!8,below=6mm of det] (bio) {\texttt{BioDetectorConstruction}\\\texttt{CellPacker, TargetDef}};
+\node[box,fill=blue!8,right=10mm of det] (phys) {\texttt{PhysicsList}\\\texttt{PhysicsListMessenger}};
+\node[box,fill=blue!8,below=6mm of phys] (mat) {\texttt{MaterialMessenger}};
+% scoring
+\node[box,fill=green!10,right=10mm of phys] (sd) {\texttt{BioSensitiveDetector}\\\texttt{CellHit}};
+\node[box,fill=green!10,below=6mm of sd] (trk) {\texttt{TrackingAction}\\\texttt{BioTrackInformation}};
+\node[box,fill=green!10,below=6mm of trk,minimum width=3.4cm] (act) {\texttt{EventAction}\\\texttt{RunAction}/\texttt{RunMessenger}};
+% output
+\node[box,fill=red!8,below=8mm of bio] (out) {\texttt{BioData TTree}\\H1-гистограммы};
+\node[box,fill=red!8,right=10mm of out] (prof) {\texttt{ScoringProfile}\\(схема дерева)};
+% groups
+\begin{scope}[on background layer]
+\node[grp,fit=(det)(bio)(phys)(mat),label={[font=\scriptsize]above:ядро (ядро/физика/материалы)}] (gcore) {};
+\node[grp,fit=(sd)(trk)(act),label={[font=\scriptsize]above:скоринг} ] (gscore) {};
+\node[grp,fit=(out)(prof),label={[font=\scriptsize]right:вывод}] (gout) {};
+\end{scope}
+\draw[ar] (gen) -- (main);
+\draw[ar] (main) -- (gcore);
+\draw[ar] (gcore) -- (gscore);
+\draw[ar] (gscore) -- (gout);
+\draw[ar] (prof) -- (sd);
+\end{tikzpicture}}
+\caption{Группы пользовательских классов и поток конфигурации $\to$ геометрия/физика
+$\to$ скоринг $\to$ вывод.}
+\label{fig:classes}
+\end{figure}
+
+Поток обработки одного события показан на рис.~\ref{fig:eventflow}: первичный ион
+$^{20}$Ne рождается генератором, при трекинге каждому треку присваивается
+\code{BioTrackInformation} (канал происхождения + вид фрагмента + подканал + $(Z,A)$
+фрагмента), чувствительный детектор накапливает энерговыделение и ионизации в
+\code{CellHit}, а \code{EventAction} агрегирует их в строку дерева \code{BioData} и
+гистограммы ICSD/входных спектров.
+
+\begin{figure}[ht]\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize,node distance=4mm,
+  b/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,fill=blue!5,minimum height=0.8cm},
+  s/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,fill=green!8,minimum height=0.8cm},
+  o/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,fill=red!8,minimum height=0.8cm},
+  ar/.style={-{Latex[length=1.7mm]},semithick}]
+\node[b] (g) {PrimaryGenerator\\\texttt{/gun/ion 10 20 10}};
+\node[b,right=8mm of g] (t) {\texttt{TrackingAction}\\генеалогия треков};
+\node[s,right=8mm of t] (sd) {\texttt{BioSensitiveDetector}\\edep, ионизации, спектры};
+\node[s,right=8mm of sd] (ea) {\texttt{EventAction}\\агрегация за событие};
+\node[o,right=8mm of ea] (ra) {\texttt{RunAction}\\запись \texttt{BioData}/H1};
+\draw[ar](g)--(t); \draw[ar](t)--(sd); \draw[ar](sd)--(ea); \draw[ar](ea)--(ra);
+\node[s,below=6mm of sd,minimum width=3.2cm] (info) {\texttt{BioTrackInformation}\\(канал, вид, подканал, (Z,A))};
+\draw[ar,dashed](t)--(info); \draw[ar,dashed](info)--(sd);
+\end{tikzpicture}}
+\caption{Поток данных одного события.}
+\label{fig:eventflow}
+\end{figure}
+
+\subsection{Параметры моделей, пороги и cut'ы}\label{sec:models}
+
+\paragraph{EM и Geant4-DNA.}
+\textbf{Вне} биологических клеток используется стандартная EM-физика
+\texttt{EM\_Opt4} (\code{G4EmStandardPhysics_option4}); \textbf{внутри} клеточных
+оболочек активируется Geant4-DNA \texttt{DNA\_Opt6} (модель CPA100)~\cite{Champion2012}. Активация —
+через \texttt{G4EmDNAPhysicsActivator}, а сам материал клетки автоматически
+масштабируется по плотности в воду (\code{G4\_WATER\_N/C/M}), как того требуют
+DNA-модели. Пороги электронов выставляются принудительно:
+\code{SetLowestElectronEnergy(7.4 eV)} и
+\code{SetEnergyRange(100 eV, 100 GeV)} — иначе \texttt{EM\_Opt4} глушит электроны
+на $100$~эВ и занижает ICSD.
+
+\paragraph{Адронная физика и ось конфигураций.}
+Адроника задаётся пресетом (\ui{/physics/setHadronic}); доступны 8 пресетов
+(табл.~\ref{tab:presets}). Пресеты \code{QGSP\_BIC\_AllHP} и \code{*LEND}
+недоступны из-за отсутствующих данных (\code{G4PARTICLEHPDATA}, \code{G4PENDL});
+HP-нейтронные модели используют библиотеки \code{G4NDL}~\cite{Mendoza2014}, а
+струнные/каскадные модели~— \texttt{QGSP}/\texttt{BIC}/\texttt{BERT}~\cite{Mashnik2002}.
+Для неупругого канала \texttt{INCLXX} правильное имя конструктора в реестре~—
+\code{G4HadronPhysicsINCLXX} (без суффикса \code{\_HP}). Ось конфигураций
+описывается секцией \code{[axis:hadronic]}; генератор создаёт по одному
+макросу/строке манифеста на каждый пресет с суффиксом тега \code{<base>__<preset>}.
+
+\input{tables/presets.tex}
+
+\paragraph{Cut'ы и пороги.}
+Производственные cut'ы задаются по регионам (табл.~\ref{tab:cuts}). Передние
+фильтры оставлены с крупным cut~$1$~мм, чтобы не замедлять счёт, тогда как
+приповерхностный слой и образец получают мелкий cut для корректного равновесия
+$\delta$-электронов.
+
+\begin{table}[ht]\centering
+\caption{Производственные cut'ы по регионам.}
+\label{tab:cuts}
+\begin{tabularx}{\textwidth}{@{}llL@{}}
+\toprule
+Регион & Cut & Назначение\\
+\midrule
+Передние фильтры (Ta, Fe, Al, воздух) & $1$~мм & скорость счёта (внешние вторички не скорируются)\\
+\texttt{PreBioRegion} (полиэтилен) & $10$~мкм & равновесие $\delta$-электронов у входа в образец\\
+\texttt{BioRegion} (среда) & $0.5$~мкм & мелкие вторички в среде\\
+\texttt{CellRegion} (клетка) & $10$~нм & кластеры ионизации в ядре/цитоплазме\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Геометрия клетки.}
+Клетка~— три концентрических \texttt{G4Orb}: ядро $R=3.1$~мкм
+($\rho=1.0$~г/см$^3$), цитоплазма толщиной $0.5$~мкм ($\rho=1.0$),
+мембрана толщиной $0.01$~мкм ($\rho=1.1$). Среда~— RPMI-1640
+($\rho=1.0145$, 10 элементов). Упаковка клеток выполняется KD-деревом
+(\code{CellPacker}); фактическое число упакованных клеток берётся из
+\code{GetActualCellCount()}, а масса мишени — из \code{GetScoringMass()}
+(при плотной упаковке фактическое число может быть меньше заданного).
+
+\subsection{Скоринг: каноническое дерево и профили}
+
+Генеалогия треков кодируется перечислениями в \code{BioTrackInformation.hh}:
+канал происхождения (\code{PrimaryEM}/\code{HadronicCascade}), вид фрагмента
+(\code{Proton}, \code{Deuteron}, \code{Triton}, \code{Helium3}, \code{Alpha},
+\code{HeavyIon} ($Z\ge3$), \code{Neutron}, \code{DeexcitationGamma}, \code{Other})
+и подканал (\code{PrimaryIonDirect}, \code{PrimaryDeltaRays},
+\code{HadronicFragmentsDirect}, \code{HadronicDeltaRays}). Дополнительно несётся
+пара $(Z,A)$ фрагмента: $\delta$-электроны наследуют $(Z,A)$ родителя, что позволяет
+атрибутировать энерговыделение конкретному адрону.
+
+Схема выходного дерева \code{BioData} задаётся скоринг-профилем
+(\code{ScoringProfile.hh/.cc}). Профили: \code{minimal} (ядро дозы + ICSD),
+\code{standard} (полное историческое дерево, колонки $0..34$), \code{full}
+(надмножество). Канонический порядок колонок — append-only: новые каналы
+добавляются строго в конец, профиль \code{standard} обязан воспроизводить
+колонки $0..34$ (табл.~\ref{tab:columns}). Векторные ветки \code{Frag\_Z},
+\code{Frag\_A}, \code{Frag\_Edep}, \code{Frag\_EdepDelta}, \code{Frag\_Ions}
+добавляются после скалярных колонок (группа \code{fragments}).
+
+{\footnotesize
+\begin{longtable}{@{}r p{6.2cm} l p{2.6cm}@{}}
+\caption{Канонические колонки дерева \code{BioData} (профиль \code{standard}); порядок append-only.}\label{tab:columns}\\
+\toprule
+\# & Ветка & Тип & Группа скоринга\\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{\small\itshape (продолжение)}\\
+\toprule
+\# & Ветка & Тип & Группа\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+0 & \code{EventID} & int & dose-core\\
+1 & \code{Edep_Total} & double & dose-core\\
+2 & \code{Edep_EM} & double & dose-core\\
+3 & \code{Edep_HadTotal} & double & dose-core\\
+4--11 & \code{Edep_Proton}, \code{Edep_Deuteron}, \code{Edep_Triton}, \code{Edep_Helium3}, \code{Edep_Alpha}, \code{Edep_HeavyIon}, \code{Edep_Neutron}, \code{Edep_Other} & double & dose-by-species\\
+12 & \code{Ions_Total} & int & dose-core\\
+13 & \code{Ions_EM} & int & dose-core\\
+14 & \code{Ions_HadTotal} & int & dose-core\\
+15--22 & \code{Ions_Proton}, \code{Ions_Deuteron}, \code{Ions_Triton}, \code{Ions_Helium3}, \code{Ions_Alpha}, \code{Ions_HeavyIon}, \code{Ions_Neutron}, \code{Ions_Other} & int & dose-by-species\\
+23 & \code{HitTargetCount} & int & dose-core\\
+24--26 & \code{Ions_NonDNA}, \code{Ions_NonDNA_Deuteron}, \code{Ions_NonDNA_Triton} & int & nonDNA\\
+27--30 & \code{Edep_PrimaryIonDirect}, \code{Edep_PrimaryDeltaRays}, \code{Edep_HadronicFragmentsDirect}, \code{Edep_HadronicDeltaRays} & double & subchannels\\
+31--34 & \code{Ions_PrimaryIonDirect}, \code{Ions_PrimaryDeltaRays}, \code{Ions_HadronicFragmentsDirect}, \code{Ions_HadronicDeltaRays} & int & subchannels\\
+-- & \code{Frag_Z}, \code{Frag_A}, \code{Frag_Edep}, \code{Frag_EdepDelta}, \code{Frag_Ions} & vector & fragments\\
+\end{longtable}
+}
+
+\noindent
+Гистограммы H1 (профиль \code{standard}, индексы $0..14$): \code{ICSD\_Event\_Total},
+\code{ICSD\_Target\_EM}, \code{ICSD\_Target\_Had}, \code{ICSD\_Target\_Total},
+\code{SpecIn\_AllHad}, \code{SpecIn\_\{Proton,Deuteron,Triton,He3,Alpha,Heavy,Neutron\}},
+\code{SpecIn\_HeavyPerNucl}, \code{SpecIn\_Electron}, \code{HadronVertexZ}.
+Важно: гистограммы \code{ICSD\_Target\_*} нормируются на \emph{поражённое} ядро,
+а ветки \code{Ions\_*} в дереве — сумма за \emph{событие}; диапазон
+\code{ICSD\_Target\_*} ($0..10^4$) обрезает прямой пик $^{20}$Ne в режиме без фильтра.
+
+\paragraph{Методика подсчёта ионизаций.}
+Засчитывается строго число по подтипу процесса: \code{fLowEnergyIonisation}$\to1$,
+\code{fLowEnergyDoubleIonisation}$\to2$, \code{fLowEnergyTripleIonisation}$\to3$,
+\code{fLowEnergyQuadrupleIonisation}$\to4$, иначе~$0$. Формула
+$\mathrm{edep}/W$ не используется. Отдельно считается вклад вне-DNA-моделей
+(подтип \code{fIonisation}, колонки \code{Ions\_NonDNA*}): дейтроны и тритоны не
+имеют DNA-моделей и идут через \texttt{EM\_Opt4} \texttt{G4hIonisation}, поэтому их
+прямые столкновения не попадают в ICSD (в ICSD входят только их вторичные
+$\delta$-электроны) — этот эффект требует аудита.
+
+\subsection{Пользовательский интерфейс}
+
+Полный перечень UI-команд (директории \ui{/physics/}, \ui{/expLRB/det/},
+\ui{/expLRB/material/}, \ui{/expLRB/gun/}, \ui{/bio/cell/}, \ui{/bio/layer/},
+\ui{/bio/score/}, \ui{/bio/output/}, \ui{/bio/run/}, \ui{/expLRB/dedx/}) с
+назначением и допустимыми состояниями Geant4 приведён в приложении~A
+(табл.~\ref{tab:ui}). Конфигурационный слой (\code{config/runs.conf}) — источник
+правды: генератор \code{scripts/gen\_macros.sh} собирает из него макросы
+\code{config/macros/<scenario>.mac}, манифест \code{manifest.tsv} и таблицу
+сценариев \code{config/plot\_scenarios.inc}. Генерируемые файлы вручную не правятся.
+
+Ключевые CLI-опции бинарника: \code{--mac/-m}, \code{--out/-o}, \code{--threads/-t},
+\code{--seed/-s}, \code{--events/-n}, \code{--profile/-p}. Случайный независимый сид
+ГПСЧ генерируется автоматически (\code{std::random\_device}) и печатается в \code{G4cout};
+переопределяется \code{--seed} (кластер) или \ui{/random/setSeeds}.
+
+% =============================================================================
+\section{Кластер: HTCondor и SLURM}\label{sec:cluster}
+
+\subsection{Архитектура взаимодействия}
+
+Массовые расчёты выполняются на двух планировщиках с \emph{общим} lustre-\code{/home}:
+HTCondor (хостовой узел \code{inter}; $\sim$9 узлов по 48~CPU) и SLURM (отдельный
+логин-хост, $\sim$39 узлов, $\sim$1836~CPU). Оба видят один и тот же репозиторий,
+бинарник \code{build/expLRB}, установки Geant4 и каталог \code{output/raw}, поэтому
+задачи обоих планировщиков накапливают статистику в общий пул чанков.
+
+Важная особенность доступа: SLURM достижим \textbf{только с локальной рабочей машины}
+(через alias \code{ssh slurm}), но \textbf{не с \code{inter}}; HTCondor~— наоборот, с
+\code{inter}. Поэтому HTCondor-набор (монослой) ставится с \code{inter}, а SLURM-набор
+(суспензия)~— с локальной машины.
+
+\subsection{Конвейер задач}
+
+\begin{figure}[ht]\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize,node distance=5mm,
+  b/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,minimum height=0.85cm},
+  ar/.style={-{Latex[length=1.8mm]},semithick}]
+\node[b,fill=yellow!15] (sub) {\texttt{jobs/submit.sh}\\(manifest-driven, \texttt{--axis})};
+\node[b,fill=blue!8,right=10mm of sub] (sch) {планировщик\\HTCondor / SLURM};
+\node[b,fill=blue!8,right=10mm of sch] (node) {вычислительный узел\\\texttt{job\_run\_one.sh}};
+\node[b,fill=green!10,below=8mm of node] (chunk) {чанк\\\code{<tag>\_<label>\_<proc>.root}};
+\node[b,fill=red!8,left=10mm of chunk] (merge) {\texttt{merge\_all.sh}\\\code{output/root/<tag>.root}};
+\node[b,fill=red!8,left=10mm of merge] (plot) {\texttt{plot.C}\\\code{output/plots/analysis/}};
+\draw[ar](sub)--(sch); \draw[ar](sch)--(node); \draw[ar](node)--(chunk);
+\draw[ar](chunk)--(merge); \draw[ar](merge)--(plot);
+\node[right=3mm of chunk,align=left,font=\tiny](n1){свой seed;\\атом. запись};
+\node[below=2mm of merge,align=center,font=\tiny]{только цельн.\\чанки ($>10$~КБ)};
+\end{tikzpicture}}
+\caption{Конвейер: отправка $\to$ узел $\to$ чанк $\to$ объединение $\to$ анализ.}
+\label{fig:pipeline}
+\end{figure}
+
+\paragraph{Отправка шаблонов.}
+\code{jobs/submit.sh} читает \code{manifest.tsv}. Без аргументов берутся только
+\emph{базовые} строки (пустой столбец \code{had}); флаг \code{--axis} выбирает только
+вариантные строки (\code{<base>\_\_<preset>}). Число задач на сценарий вычисляется
+из per-scenario числа событий манифеста и \code{EVENTS\_PER\_JOB}. Планировщик
+выбирается автоматически (\code{jobs/probe\_schedulers.sh}) либо принудительно
+переменной \code{SCHEDULER=condor|slurm}.
+
+\paragraph{Рабочий процесс и атомарность.}
+\code{jobs/job\_run\_one.sh} запускает бинарник с фиксированным сидом и числом событий
+(\code{--events} перекрывает значение макроса). Чанк пишется во временный файл и
+переименовывается только при успехе; временное имя обязано оканчиваться на
+\code{.root} (формат вывода G4AnalysisManager выбирается по расширению). На узлах
+HTCondor \code{\$HOME} доступен только для чтения, поэтому чанк пишется в песочницу и
+возвращается через \code{transfer\_output\_files}~+~\code{transfer\_output\_remaps} в
+абсолютный путь \code{output/raw/}.
+
+\paragraph{Объединение.}
+\code{scripts/merge\_all.sh} объединяет чанки одного тега (\code{hadd}), пропуская
+недописанные «обрубки» (<10~КБ).
+
+\subsection{Ресурсы и учёт ядро-часов}
+
+Ресурсы задаются на сценарий в секции \code{[sample:...]}: \code{memory}/\code{disk}
+(МБ) переносятся генератором в манифест и применяются к каждой задаче
+(HTCondor \code{request\_memory}/\code{request\_disk}, SLURM \code{--mem}). Без
+\code{request\_memory} HTCondor выдаёт квант $\sim$128~МБ и задача уходит в \code{H}.
+Число потоков задаётся \code{THREADS} (кластерный дефолт~$1$) и транслируется в
+\code{G4FORCENUMBEROFTHREADS} (перекрывает \code{/run/numberOfThreads}).
+
+Стоимость удобно мерить в \emph{выделенных ядро-часах} на $10^6$ первичных:
+\begin{equation}
+  C_{\text{core}\cdot\text{h}} = \frac{1}{N_{\text{prim}}}\sum_{\text{chunks}}
+  \frac{\text{wall}_s \times \text{cpus}}{3600}.
+\end{equation}
+Эта метрика не зависит от числа потоков и (в первом приближении) от планировщика;
+абсолютные значения привязаны к железу и для переноса между машинами требуют
+калибровки (см.\ приложение~D). Данные для неё собирает
+\code{scripts/collect\_times.sh} из \code{condor\_history} (HTCondor) и \code{sacct}
+(SLURM), а рисует \code{plot\_timing.C}.
+
+% =============================================================================
+\section{Графики: каталог типов}\label{sec:plots}
+
+Всё графическое представление результатов выполняет \code{plot.C} (ACLiC):
+\code{root -l -q 'plot.C+'} сохраняет \textbf{PDF} в \code{output/plots/analysis/}
+(векторный формат выбран из-за корректных верхних индексов $10^{6}$, $^{20}$Ne).
+Список сценариев берётся из \code{config/plot\_scenarios.inc}, косметика~—
+из \code{config/analysis.conf} (в частности \code{norm-primaries = 1e6},
+\code{norm-label = 10^6 primaries}). Ниже~— каталог \emph{типов} графиков: назначение,
+оси и как читать. Имена файлов имеют вид \code{<Тип>_<тег>.pdf}; для вариантов оси~—
+\code{<Тип>_<base>\_\_<preset>.pdf}.
+
+\begin{description}[leftmargin=2.2em,style=nextline]
+  \item[\code{DoseShare\_*}] Доля дозы по семействам частиц (EM, адроны, фрагменты
+  по видам). Оси: семейство (категориальная)~-- доля,~\%. Читать как круговую
+  структуру вкладов; в фильтрованных сценариях первичный ион остановлен и его доля
+  мала (\emph{ожидаемо}).
+  \item[\code{Dose\_BySpecies\_*}] Абсолютная доза по видам фрагментов (с массой
+  мишени~-- Гр; без массы~-- МэВ/первичное). Оси: вид~-- доза.
+  \item[\code{Edep\_Distribution\_*}] $dN/d\ln E$ энерговыделения за событие в
+  лог-шкале. Оси: $E_{\text{dep}}$~[МэВ] (log)~-- плотность. Позволяет видеть
+  дискретные пики и хвост.
+  \item[\code{Edep\_BySpecies\_*}] Энерговыделение по семействам (лог-ось); см.\
+  рис.~\ref{fig:edepbyspecies}. Легенда вынесена за фрейм.
+  \item[\code{Edep\_BySpecies\_DirectDelta\_*}] По элементу: \textbf{solid}~— полная,
+  \textbf{dashed}~— вторичная ($\delta$); прямой вклад~— разность. Рисуется так,
+  что сначала накладывается суммарная, затем прямой вклад.
+  \item[\code{Edep\_BySubChannel\_*}] Вклад подканалов: первичный ион / его $\delta$ /
+  фрагменты / $\delta$ фрагментов~— разделяет «прямое» и «нейтральное» энерговыделение.
+  \item[\code{Edep\_ByFragment\_*}] По элементу $Z$: столбец~— объединение изотопов
+  (изотопы~— оттенками цвета элемента, тёмный низ~$\to$~светлый верх), $\delta$~— серая
+  «шапка» сверху. Подписи изотопов~— строка \code{A/проц\%} (доля внутри прямого
+  вклада элемента).
+  \item[\code{FragmentCounts\_*}] Число фрагментов по видам/событие.
+  \item[\code{ICSD\_Breakdown\_*}, \code{ICSD\_FullRange\_BioData\_*}] Распределения
+  кластеров ионизации (ICSD): по семействам и в полном диапазоне. Оси: число ионизаций
+  в объёме~-- число кластеров. \code{ICSD\_Target\_*}~— на поражённое ядро.
+  \item[\code{EntranceSpectra\_*}] Входные спектры $E_{\text{kin}}$ частиц на границе
+  ядра (по видам). Оси: $E_{\text{kin}}$~[МэВ]~-- число частиц.
+  \item[\code{Kinematics\_AllSpectra\_MeVu\_*}] Сводка входных спектров в $E_{\text{kin}}/A$
+  [МэВ/нуклон]; позволяет сравнивать ядра разной массы на одной оси.
+  \item[\code{HadronVertexZ\_*}, \code{Compare\_HadronVertexZ}] $z$-координата рождения
+  адронных вершин [мм]~-- где именно рождаются вторички (какой фильтр «опасен»).
+  \item[\code{Compare\_*}] Сводные сравнения (например, \code{Compare\_DoseBySpecies})
+  на одном холсте; компактные метки, уникальные цвета.
+  \item[\code{Grid\_Configs\_<base>}] \textbf{Сводная сетка «величины~$\times$~конфигурации»}:
+  один холст $3\times3$ на базовый сценарий, панели~— величины (Total/Hadronic $E_{\text{dep}}$,
+  Fragment $E_{\text{dep}}$, ICSD, entrance-спектр, Heavy $E/A$, Fragment counts,
+  HadronVertexZ, Dose by family), кривые~— 8 пресетов (легенда вне фрейма). Панель без
+  данных в профиле~— рамка «no data in profile».
+  \item[\code{Timing\_<base>}] и \code{Timing\_Overview\_<sched>\_<filt|nofilt>}
+  \textbf{стоимость расчёта по конфигурациям} (отдельный \code{plot\_timing.C}):
+  две панели~— слева wall-время на $50\,000$-событийный чанк [мин] (как видит
+  пользователь), справа нормированная стоимость [ядро$\cdot$ч на $10^6$ первичных].
+  Для сравнения конфигураций корректна правая метрика.
+\end{description}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.86\textwidth]{DoseShare_example.pdf}
+\caption{Пример \code{DoseShare\_*}: доля дозы по семействам (монослой, без фильтра, с клетками).}
+\label{fig:doseshare}
+\end{figure}
+
+\begin{figure}[ht]\centering
+\begin{minipage}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{Edep_BySpecies_example.pdf}
+\end{minipage}\hfill
+\begin{minipage}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{Edep_BySpecies_DirectDelta_example.pdf}
+\end{minipage}
+\caption{Слева: \code{Edep\_BySpecies\_*} (лог-ось). Справа:
+\code{Edep\_BySpecies\_DirectDelta\_*} (solid~— полная, dashed~— вторичная).}
+\label{fig:edepbyspecies}
+\end{figure}
+
+\begin{figure}[ht]\centering
+\begin{minipage}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{EntranceSpectra_example.pdf}
+\end{minipage}\hfill
+\begin{minipage}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{ICSD_Breakdown_example.pdf}
+\end{minipage}
+\caption{Слева: \code{EntranceSpectra\_*} (входные спектры). Справа:
+\code{ICSD\_Breakdown\_*} (кластеры ионизации).}
+\label{fig:entrance}
+\end{figure}
+
+\begin{figure}[ht]\centering
+\begin{minipage}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{HadronVertexZ_example.pdf}
+\end{minipage}\hfill
+\begin{minipage}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{Kinematics_example.pdf}
+\end{minipage}
+\caption{Слева: \code{HadronVertexZ\_*} ($z$ рождения адронных вершин). Справа:
+\code{Kinematics\_AllSpectra\_MeVu\_*} (спектры в $E_{\text{kin}}/A$).}
+\label{fig:hadronvertex}
+\end{figure}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.92\textwidth]{Grid_Configs_example.pdf}
+\caption{Пример сводной сетки \code{Grid\_Configs\_<base>} (величины~$\times$~конфигурации;
+здесь~— монослой, без фильтра, с клетками; заполнена частично до завершения кампании).}
+\label{fig:grid}
+\end{figure}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.92\textwidth]{Timing_Overview_example.pdf}
+\caption{Пример \code{Timing\_Overview\_<sched>\_<filt|nofilt>}: слева wall-время на
+чанк, справа выделенные ядро-часы на $10^6$ первичных.}
+\label{fig:timing}
+\end{figure}
+
+\subsection{Как читать «отношения» на лог-оси}
+
+На лог-оси визуальное «отношение»~— это \textbf{толщина} вертикального отрезка, а не
+разность высот:
+\begin{itemize}[nosep]
+  \item кривые с постоянным отношением $r$ выглядят как \textbf{параллельные}
+  (постоянный зазор $\Delta y=\log_{10} r$); на линейной оси их разница «плывёт» и у нуля
+  обнуляется;
+  \item чтобы прочитать множитель в точке $x$: $r = 10^{\,y_{\text{top}} - y_{\text{bot}}}$
+  (при одном декадном формате оси $y$); например $y_{\text{top}}=10^{-3}$,
+  $y_{\text{bot}}=10^{-4}\Rightarrow r=10$;
+  \item \textbf{$\delta$} между кривыми~— это \emph{абсолютный} прирост (в линейных
+  единицах, «верх~$-$~низ»), тогда как \textbf{отношение}~— множитель («верх/низ»). На
+  лог-оси равные «толщины» сегментов означают равные множители, а не равные приросты;
+  \item «пол» ($10^{-6}$ и т.п.)~— это клампы/обрезанные бины, а не физический нуль:
+  падение «в пол» означает лишь $\le$~предела чувствительности.
+\end{itemize}
+Практический рецепт для сеток \code{Grid\_Configs\_*}: сравнивать пресеты по
+\textbf{вертикальному зазору} кривых при заданном $x$ (множитель) и по
+\textbf{горизонтальному сдвигу} положения пиков (изменение энергетического/кинематического
+масштаба), а не по «высоте» линии в пикселях.
+
+% =============================================================================
+\section{Summary}\label{sec:summary}
+\todo{Результаты кампании заполняются на этапе~2 (после завершения расчётов)}
+
+\subsection{Результаты}
+На момент составления отчёта сравнительная кампания не завершена, поэтому числовые
+различия пресетов в этом разделе~— плейсхолдеры. Таблица~\ref{tab:model-contribution}
+будет заполнена реальными числами (отношения к базовому пресету \code{QGSP\_BIC\_HP}$=1$)
+после финализации осей и построения сеток \code{Grid\_Configs\_*}.
+
+\begin{table}[ht]\centering
+\caption{Вклад адронных конфигураций (плейсхолдер; заполняется на этапе~2).}
+\label{tab:model-contribution}
+\begin{tabularx}{\textwidth}{@{}lLrrr@{}}
+\toprule
+Сценарий & Величина & Мин.\,/\,Макс.\ по пресетам & Отношение & Комментарий\\
+\midrule
+monolayer\_filt\_cells\_had & полная доза & --- & --- & \todo{этап 2}\\
+monolayer\_filt\_cells\_had & фрагм.\ $Z\ge3$ & --- & --- & \todo{этап 2}\\
+monolayer\_filt\_cells\_had & нейтроны & --- & --- & \todo{этап 2}\\
+suspension\_nofilt\_cells\_had & хвост ICSD & --- & --- & \todo{этап 2}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Ограничения}
+\begin{itemize}
+  \item Сборки Geant4 различаются обработкой тяжёлых ионов в DNA; для $^{20}$Ne
+  40--50~МэВ/нуклон ожидаемое расхождение существенно и требует согласования.
+  \item Часть задач суспензии одно- и многопоточная; лимит SLURM~$24$~ч диктует выбор
+  \code{THREADS}.
+  \item Логи SLURM/Geant4 буферизуются: при живом счёте лог может часами показывать
+  «Event~0» (не путать с зависанием).
+  \item Узлы \code{wrk1}/\code{wrk12} не монтируют \code{/home} и исключены из задач.
+\end{itemize}
+
+\subsection{Дальнейшие шаги}
+\begin{enumerate}[nosep]
+  \item завершить кампанию осей (HTCondor + SLURM), смёржить чанки и построить сетки;
+  \item заполнить \S\ref{sec:summary} реальными числами и пересобрать PDF;
+  \item выполнить кампанию профилирования фаз (\S\ref{sec:future}) и добавить
+  \code{TimingPhases\_*};
+  \item провести аудит дейтрон/тритон-ионизаций (не-DNA-модели) и по $Z\ge3$.
+\end{enumerate}
+
+% =============================================================================
+\appendix
+\section{Полный список UI-команд}\label{app:ui}
+\input{tables/ui_commands.tex}
+
+% =============================================================================
+\section{Параметры \texttt{runs.conf}}\label{app:runs}
+\input{tables/scenarios.tex}
+\input{tables/configs64.tex}
+
+% =============================================================================
+\section{Структура репозитория}\label{app:repo}
+\begin{description}[leftmargin=1.4em,style=nextline]
+  \item[\code{include/}, \code{src/}] C++-классы Geant4 (см.\ табл.~\ref{tab:ui},
+  источники в скобках). Классы: \code{DetectorConstruction}, \code{BioDetectorConstruction},
+  \code{CellPacker}, \code{TargetDef}, \code{PhysicsList}, \code{MaterialMessenger},
+  \code{TrackingAction}/\code{BioTrackInformation}, \code{BioSensitiveDetector}/\code{CellHit},
+  \code{EventAction}, \code{RunAction}/\code{RunMessenger}, \code{PrimaryGeneratorAction},
+  \code{ScoringProfile}, \code{EnergyLossMessenger}.
+  \item[\code{main.cc}] точка входа: CLI, генерация сида, резолв скоринг-профиля до
+  создания run manager, batch/GUI автодетект.
+  \item[\code{config/}] \code{runs.conf} (сценарии), \code{analysis.conf} (косметика
+  \code{plot.C}), \code{geant4.conf} (выбор инсталляции), \code{macros/} и
+  \code{plot\_scenarios.inc} (генерируются).
+  \item[\code{scripts/}] \code{build.sh}, \code{gen\_macros.sh}, \code{merge\_all.sh},
+  \code{merge\_runs.sh}, \code{collect\_times.sh}.
+  \item[\code{jobs/}] \code{submit.sh}, \code{slurm\_array.sh}, \code{htcondor.sub.in},
+  \code{job\_run\_one.sh}, \code{probe\_schedulers.sh}, \code{monitor.py},
+  \code{monitor.sh}, \code{monitor\_all.py}.
+  \item[\code{plot.C}, \code{plot\_timing.C}] анализ (ACLiC) и стоимость расчёта.
+  \item[\code{output/}] не отслеживается (\code{raw/}, \code{root/},
+  \code{plots/analysis/}, \code{timing/}, \code{submit/}).
+  \item[\code{report/}] настоящий отчёт (\code{report.tex}, \code{refs.bib},
+  \code{figures/}, \code{tables/}, генератор таблиц \code{gen\_tables.py}).
+\end{description}
+
+% =============================================================================
+\section{Методика нормировки времени (allocated core$\cdot$h)}\label{app:timing}
+Для сравнения конфигураций и машин используются \textbf{выделенные} (allocated)
+ядро-часы, а не «потреблённые» (consumed):
+\begin{equation}
+  \text{cores}\cdot\text{h}_{\text{alloc}} = \frac{1}{N_{\text{prim}}}
+  \sum_{\text{chunks}} \frac{\text{wall}_s \times \text{cpus}}{3600},
+  \qquad \text{cpus} = \code{RequestCpus}\,/\,\code{AllocCPUS}.
+\end{equation}
+Выделенные ядро-часы нормируются на $10^6$ первичных и не зависят от числа потоков
+(внутри одной базы потоки одинаковы), поэтому пригодны для сравнения пресетов.
+Абсолютные значения привязаны к железу (модель/частота CPU, память, сборка Geant4,
+уровень оптимизации) и между WSL2 и кластером \textbf{переносить нельзя без калибровки}:
+следует прогнать один и тот же фиксированный макрос (например, \code{test\_dedx},
+$N$ событий, $1$ поток) на обеих машинах и получить коэффициент. Внутри одной машины
+сравнение пресетов корректно; ещё надёжнее сравнивать \textbf{отношения} к базовому
+пресету (\code{QGSP\_BIC\_HP}$=1$). Данные собираются из \code{condor\_history}
+(HTCondor: \code{RemoteWallClockTime}, \code{RequestCpus}) и \code{sacct}
+(SLURM: \code{Elapsed}, \code{AllocCPUS}) скриптом \code{scripts/collect\_times.sh}.
+
+% =============================================================================
+\bibliographystyle{unsrt}
+\bibliography{refs}
+
+\end{document}
