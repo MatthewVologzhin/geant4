@@ -26,31 +26,31 @@ mkdir -p "$(dirname "$OUT")"
 run_condor() { if [[ -n "${CONDOR_SSH:-}" ]]; then $CONDOR_SSH "$1"; else bash -c "$1"; fi; }
 run_slurm()  { if [[ -n "${SLURM_SSH:-}"  ]]; then $SLURM_SSH  "$1"; else bash -c "$1"; fi; }
 
-emit() {  # <scheduler> <name> <wall_seconds>
-  local sched="$1" name="$2" wall="$3"
+emit() {  # <scheduler> <name> <cpus> <wall_seconds>
+  local sched="$1" name="$2" cpus="$3" wall="$4"
   local tag="${name#expLRB_}"
   [[ "$tag" == *"__"* ]] || return 0
   local base="${tag%%__*}" preset="${tag##*__}"
-  echo "$sched,$tag,$base,$preset,$wall"
+  echo "$sched,$tag,$base,$preset,$cpus,$wall"
 }
 
 {
-  echo "scheduler,scenario,base,preset,wall_s"
+  echo "scheduler,scenario,base,preset,cpus,wall_s"
 
-  # ---- HTCondor (monolayer variants): name, wall_seconds, JobStatus ----
-  run_condor "condor_history -af JobBatchName RemoteWallClockTime JobStatus" \
-    | awk -F' ' '$1 ~ /__/ && $3 == 4 {print $1" "$2}' \
-    | while read -r name wall; do emit htcondor "$name" "${wall%.*}"; done
+  # ---- HTCondor (monolayer variants): name, wall_seconds, request_cpus, status ----
+  run_condor "condor_history -af JobBatchName RemoteWallClockTime RequestCpus JobStatus" \
+    | awk -F' ' '$1 ~ /__/ && $4 == 4 {print $1" "$3" "$2}' \
+    | while read -r name cpus wall; do emit htcondor "$name" "${cpus:-1}" "${wall%.*}"; done
 
-  # ---- SLURM (suspension variants): JobName, Elapsed, State ----
-  run_slurm "sacct -u \"\${USER:-\$(whoami)}\" -S \"\$(date -d '4 days ago' +%Y-%m-%dT%H:%M:%S)\" -X -n -o JobName%52,Elapsed,State" \
-    | awk '$1 ~ /__/ && $3 == "COMPLETED" {print $1" "$2}' \
-    | while read -r name el; do
+  # ---- SLURM (suspension variants): JobName, Elapsed, AllocCPUS, State ----
+  run_slurm "sacct -u \"\${USER:-\$(whoami)}\" -S \"\$(date -d '4 days ago' +%Y-%m-%dT%H:%M:%S)\" -X -n -o JobName%52,Elapsed,AllocCPUS,State" \
+    | awk '$1 ~ /__/ && $4 == "COMPLETED" {print $1" "$3" "$2}' \
+    | while read -r name cpus el; do
         d=0; rest="$el"
         if [[ "$el" == *-* ]]; then d="${el%%-*}"; rest="${el#*-}"; fi
         IFS=: read -r h m s <<< "$rest"
         sec=$(( 10#${d:-0}*86400 + 10#${h:-0}*3600 + 10#${m:-0}*60 + 10#${s:-0} ))
-        emit slurm "$name" "$sec"
+        emit slurm "$name" "${cpus:-1}" "$sec"
       done
 } > "$OUT"
 
