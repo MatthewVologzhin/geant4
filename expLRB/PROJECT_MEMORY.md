@@ -297,6 +297,13 @@ Fragment E_{dep} by element, ICSD (target, нормировка на интег�
 E_{kin}/A, Fragment entrances by species, Hadronic vertex z, Dose by family. Панель без данных в профиле
 показывается рамкой «no data in profile». Итог — `output/plots/analysis/Grid_Configs_<base>.pdf`.
 
+**Длительность расчёта по конфигурациям.** Отдельно (не в `plot.C`, т.к. источник — аккаунтинг
+планировщиков, а не `BioData`): `scripts/collect_times.sh` собирает wall-время чанков из
+`condor_history` (HTCondor) и `sacct` (SLURM) в `output/timing/chunk_times.csv`, а `plot_timing.C`
+рисует `Timing_<base>.pdf` (среднее время на 50000-событийный чанк по 8 пресетам) и
+`Timing_Overview_<sched>_<filt|nofilt>.pdf`. Группировка сводок — по `THREADS`, чтобы сравнение
+пресетов было честным (внутри базы потоки одинаковы). Хосты задаются через env `CONDOR_SSH`/`SLURM_SSH`.
+
 ## 12.4 Как читать «отношения» на лог-оси (NOTE пользователя)
 
 На **лог**-оси визуально «отношение» — это **толщина (вертикальный отрезок)**, а не разность высот:

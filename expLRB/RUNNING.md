@@ -214,6 +214,25 @@ root -l -q 'plot.C+'         # ACLiC
 `norm-label`, …). Правка списка сценариев для анализа — через `config/runs.conf`
 (закомментируйте ненужные `[scenario:...]` и перегенерируйте).
 
+### Длительность расчёта по конфигурациям
+
+Время каждого чанка сохраняют сами планировщики (HTCondor `condor_history`, SLURM `sacct`),
+поэтому его можно собрать и построить отдельный график:
+
+```bash
+CONDOR_SSH="ssh <user>@<inter>" SLURM_SSH="ssh slurm" scripts/collect_times.sh
+root -l -q 'plot_timing.C+'
+```
+
+- `scripts/collect_times.sh` → `output/timing/chunk_times.csv` (`scheduler,scenario,base,preset,wall_s`);
+  хосты берутся из env (`CONDOR_SSH`/`SLURM_SSH`), в репозиторий не пишутся.
+- `plot_timing.C` → `Timing_<base>.pdf` (среднее wall-время на 50000-событийный чанк по 8 пресетам
+  для каждого сценария) и `Timing_Overview_<sched>_<filt|nofilt>.pdf` (сводно; группировка по
+  `THREADS`, чтобы сравнение было честным).
+- Время — wall-clock на чанк и зависит от `THREADS`; внутри одного сценария все пресеты считались с
+  одинаковым числом потоков, поэтому их сравнение корректно. Пока кампания не завершена, у части
+  пресетов столбики пусты (нет ещё ни одного чанка) — это нормально, график дозаполняется по мере счёта.
+
 ---
 
 ## 6. Кластер
@@ -409,6 +428,9 @@ scripts/build.sh               # переконфигурирует CMake, пе�
   ICSD, Entrance spectra, Heavy E/A, Fragment counts, HadronVertexZ, Dose by family), в каждой панели —
   кривые всех адронных пресетов (легенда справа, вне фрейма). Плюс по-конфиговые суффиксные графики
   `<Type>_<base>__<had>.pdf`. Панель без данных в профиле показывается рамкой «no data in profile».
+- `Timing_<base>.pdf`, `Timing_Overview_<sched>_<filt|nofilt>.pdf` — **длительность расчёта по
+  конфигурациям** (отдельный `plot_timing.C`, данные — `output/timing/chunk_times.csv` от
+  `scripts/collect_times.sh`); см. §5.
 
 **Типичные проблемы / правила**
 1. **Легенды.** Многокомпонентные легенды выносятся **за пределы фрейма** (в правое поле,
