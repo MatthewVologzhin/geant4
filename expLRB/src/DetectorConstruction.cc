@@ -4,6 +4,7 @@
 #include "MaterialMessenger.hh"
 #include "BioDetectorConstruction.hh"
 #include "BioSensitiveDetector.hh"
+#include "LrbTiming.hh"
 
 #include "G4Box.hh"
 #include "G4LogicalVolume.hh"
@@ -53,6 +54,7 @@ void DetectorConstruction::AddLayer(G4ThreeVector sizeVector, G4String matName, 
 G4VPhysicalVolume* DetectorConstruction::Construct()
 {
     if (fPhysiWorld) return fPhysiWorld;
+    LrbTiming::Scope t_geom("geometry");
 
     fSolidWorld = new G4Box("World", 0.5 * fWorldSizeX, 0.5 * fWorldSizeY, 0.5 * fWorldSizeZ);
     fLogicWorld = new G4LogicalVolume(fSolidWorld, fWorldMaterial, "World");

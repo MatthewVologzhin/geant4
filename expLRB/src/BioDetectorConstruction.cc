@@ -17,6 +17,7 @@
 #include "G4ProductionCuts.hh"
 #include "G4Region.hh"
 #include "CellPacker.hh"
+#include "LrbTiming.hh"
 #include "DetectorConstruction.hh"
 #include <sstream>
 
@@ -208,6 +209,8 @@ void BioDetectorConstruction::Construct(G4LogicalVolume* logicalMotherVolume)
         new G4PVPlacement(nullptr, G4ThreeVector(), fLogicNucleus, "phys_nucleus", fLogicCytoplasm, false, 0, false);
         new G4PVPlacement(nullptr, G4ThreeVector(), fLogicCytoplasm, "phys_cytoplasm", fLogicCell, false, 0, false);
 
+        {
+        LrbTiming::Scope t_pack("packing");
         const double cellRadius = static_cast<G4Orb*>(fLogicCell->GetSolid())->GetRadius();
         auto positions = CellPacker::GeneratePositions(*layer.size, cellRadius, *layer.nCells, 5000);
         fActualCellCount = positions.size();
@@ -223,6 +226,7 @@ void BioDetectorConstruction::Construct(G4LogicalVolume* logicalMotherVolume)
 
         for (size_t i = 0; i < fActualCellCount; ++i) {
             new G4PVPlacement(nullptr, positions[i], fLogicCell, "phys_cell_in_media", fLogicMedium, false, static_cast<G4int>(i), false);
+        }
         }
 
         // 3. Регион клеток для физики и cut'ов
