@@ -1,0 +1,128 @@
+<?xml version="1.0" standalone="no"?>
+<svg width="567.429" height="396.296" viewBox="0 0 567.429 396.296" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+<title>
+output/plots/analysis/Timing_Cells_monolayer_filter.svg
+</title>
+<desc>
+Creator: ROOT Version 6.36.04
+CreationDate: Sun Dec  6 01:10:58 2026</desc>
+<defs>
+</defs>
+<rect x="0.5" y="0" width="566.929" height="395.796" fill="white"/>
+<rect x="74.2008" y="47.4955" width="436.535" height="308.721" fill="white"/>
+<rect x="74.2008" y="47.4955" width="436.535" height="308.721" fill="none" stroke="black"/>
+<rect x="74.2008" y="47.4955" width="436.535" height="308.721" fill="white"/>
+<rect x="74.2008" y="47.4955" width="436.535" height="308.721" fill="none" stroke="black"/>
+<path d="M74.2008,356.216h 436.535" fill="none" stroke="black"/>
+<path d="M74.2008,356.216v -308.721" fill="none" stroke="black"/>
+<path d="M510.736,356.216h -436.535" fill="none" stroke="black" stroke-dasharray=" 1, 2"/>
+<path d="M510.736,317.899h -436.535" fill="none" stroke="black" stroke-dasharray=" 1, 2"/>
+<path d="M510.736,279.581h -436.535" fill="none" stroke="black" stroke-dasharray=" 1, 2"/>
+<path d="M510.736,241.263h -436.535" fill="none" stroke="black" stroke-dasharray=" 1, 2"/>
+<path d="M510.736,202.946h -436.535" fill="none" stroke="black" stroke-dasharray=" 1, 2"/>
+<path d="M510.736,164.628h -436.535" fill="none" stroke="black" stroke-dasharray=" 1, 2"/>
+<path d="M510.736,126.31h -436.535" fill="none" stroke="black" stroke-dasharray=" 1, 2"/>
+<path d="M510.736,87.9928h -436.535" fill="none" stroke="black" stroke-dasharray=" 1, 2"/>
+<path d="M510.736,49.6751h -436.535" fill="none" stroke="black" stroke-dasharray=" 1, 2"/>
+<path d="M510.736,49.6751h -436.535" fill="none" stroke="black" stroke-dasharray=" 1, 2"/>
+<rect x="74.2008" y="315.226" width="218.268" height="40.9906" fill="#6699ff"/>
+<rect x="292.469" y="62.1965" width="218.268" height="294.02" fill="#6699ff"/>
+<path d="M74.2008,356.216h 436.535" fill="none" stroke="black"/>
+<text xml:space="preserve" x="166.361" y="367.409" fill="black" font-size="8.97261" font-family="Helvetica">with filter
+</text>
+<text xml:space="preserve" x="378.858" y="367.409" fill="black" font-size="8.97261" font-family="Helvetica">without filter
+</text>
+<path d="M74.2008,347.074v 9.14289" fill="none" stroke="black"/>
+<path d="M292.469,347.074v 9.14289" fill="none" stroke="black"/>
+<path d="M510.736,347.074v 9.14289" fill="none" stroke="black"/>
+<path d="M74.2008,356.216v -308.721" fill="none" stroke="black"/>
+<path d="M87.4669,356.216h -13.2661" fill="none" stroke="black"/>
+<path d="M80.8339,348.553h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,340.889h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,333.226h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,325.562h -6.63307" fill="none" stroke="black"/>
+<path d="M87.4669,317.899h -13.2661" fill="none" stroke="black"/>
+<path d="M80.8339,310.235h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,302.572h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,294.908h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,287.245h -6.63307" fill="none" stroke="black"/>
+<path d="M87.4669,279.581h -13.2661" fill="none" stroke="black"/>
+<path d="M80.8339,271.918h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,264.254h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,256.59h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,248.927h -6.63307" fill="none" stroke="black"/>
+<path d="M87.4669,241.263h -13.2661" fill="none" stroke="black"/>
+<path d="M80.8339,233.6h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,225.936h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,218.273h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,210.609h -6.63307" fill="none" stroke="black"/>
+<path d="M87.4669,202.946h -13.2661" fill="none" stroke="black"/>
+<path d="M80.8339,195.282h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,187.619h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,179.955h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,172.292h -6.63307" fill="none" stroke="black"/>
+<path d="M87.4669,164.628h -13.2661" fill="none" stroke="black"/>
+<path d="M80.8339,156.965h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,149.301h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,141.637h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,133.974h -6.63307" fill="none" stroke="black"/>
+<path d="M87.4669,126.31h -13.2661" fill="none" stroke="black"/>
+<path d="M80.8339,118.647h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,110.983h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,103.32h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,95.6563h -6.63307" fill="none" stroke="black"/>
+<path d="M87.4669,87.9928h -13.2661" fill="none" stroke="black"/>
+<path d="M80.8339,80.3292h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,72.6657h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,65.0022h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,57.3386h -6.63307" fill="none" stroke="black"/>
+<path d="M87.4669,49.6751h -13.2661" fill="none" stroke="black"/>
+<path d="M87.4669,49.6751h -13.2661" fill="none" stroke="black"/>
+<text xml:space="preserve" x="64.5735" y="360.921" fill="black" font-size="13.209" font-family="Helvetica">0
+</text>
+<text xml:space="preserve" x="57.274" y="322.801" fill="black" font-size="13.209" font-family="Helvetica">10
+</text>
+<text xml:space="preserve" x="57.274" y="284.276" fill="black" font-size="13.209" font-family="Helvetica">20
+</text>
+<text xml:space="preserve" x="57.274" y="246.156" fill="black" font-size="13.209" font-family="Helvetica">30
+</text>
+<text xml:space="preserve" x="57.274" y="207.631" fill="black" font-size="13.209" font-family="Helvetica">40
+</text>
+<text xml:space="preserve" x="57.274" y="169.511" fill="black" font-size="13.209" font-family="Helvetica">50
+</text>
+<text xml:space="preserve" x="57.274" y="130.986" fill="black" font-size="13.209" font-family="Helvetica">60
+</text>
+<text xml:space="preserve" x="57.274" y="92.8661" fill="black" font-size="13.209" font-family="Helvetica">70
+</text>
+<text xml:space="preserve" x="57.274" y="54.3408" fill="black" font-size="13.209" font-family="Helvetica">80
+</text>
+<g transform="rotate(-90,39.4308,104.221)">
+<text xml:space="preserve" x="39.4308" y="104.221" fill="black" font-size="13.209" font-family="Helvetica"> primaries
+</text>
+</g>
+<g transform="rotate(-90,32.9423,108.682)">
+<text xml:space="preserve" x="32.9423" y="108.682" fill="black" font-size="8.9727" font-family="Helvetica">6
+</text>
+</g>
+<g transform="rotate(-90,39.4308,159.373)">
+<text xml:space="preserve" x="39.4308" y="159.373" fill="black" font-size="13.209" font-family="Helvetica"> h per 10
+</text>
+</g>
+<g transform="rotate(-90,39.4308,161.806)">
+<text xml:space="preserve" x="39.4308" y="161.806" fill="black" font-size="13.209" font-family="Times">&#8231;
+</text>
+</g>
+<g transform="rotate(-90,39.4308,242.101)">
+<text xml:space="preserve" x="39.4308" y="242.101" fill="black" font-size="13.209" font-family="Helvetica">allocated core
+</text>
+</g>
+<text xml:space="preserve" x="170.822" y="335.778" fill="black" font-size="13.209" font-family="Helvetica" font-weight="bold">10.7
+</text>
+<text xml:space="preserve" x="388.996" y="209.253" fill="black" font-size="13.209" font-family="Helvetica" font-weight="bold">76.7
+</text>
+<text xml:space="preserve" x="148.112" y="382.008" fill="black" font-size="10.6672" font-family="Helvetica" font-weight="bold">3.2 min/chunk
+</text>
+<text xml:space="preserve" x="363.448" y="382.008" fill="black" font-size="10.6672" font-family="Helvetica" font-weight="bold">23.0 min/chunk
+</text>
+<text xml:space="preserve" x="137.569" y="19.0598" fill="black" font-size="19.0948" font-family="Helvetica">Monolayer, cells: computation time
+</text></svg>

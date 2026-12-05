@@ -1,0 +1,115 @@
+<?xml version="1.0" standalone="no"?>
+<svg width="567.429" height="396.296" viewBox="0 0 567.429 396.296" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+<title>
+output/plots/analysis/Timing_Cells_suspension_filter.svg
+</title>
+<desc>
+Creator: ROOT Version 6.36.04
+CreationDate: Sun Dec  6 01:10:58 2026</desc>
+<defs>
+</defs>
+<rect x="0.5" y="0" width="566.929" height="395.796" fill="white"/>
+<rect x="74.2008" y="47.4955" width="436.535" height="308.721" fill="white"/>
+<rect x="74.2008" y="47.4955" width="436.535" height="308.721" fill="none" stroke="black"/>
+<rect x="74.2008" y="47.4955" width="436.535" height="308.721" fill="white"/>
+<rect x="74.2008" y="47.4955" width="436.535" height="308.721" fill="none" stroke="black"/>
+<path d="M74.2008,356.216h 436.535" fill="none" stroke="black"/>
+<path d="M74.2008,356.216v -308.721" fill="none" stroke="black"/>
+<path d="M510.736,356.216h -436.535" fill="none" stroke="black" stroke-dasharray=" 1, 2"/>
+<path d="M510.736,310.29h -436.535" fill="none" stroke="black" stroke-dasharray=" 1, 2"/>
+<path d="M510.736,264.365h -436.535" fill="none" stroke="black" stroke-dasharray=" 1, 2"/>
+<path d="M510.736,218.439h -436.535" fill="none" stroke="black" stroke-dasharray=" 1, 2"/>
+<path d="M510.736,172.513h -436.535" fill="none" stroke="black" stroke-dasharray=" 1, 2"/>
+<path d="M510.736,126.587h -436.535" fill="none" stroke="black" stroke-dasharray=" 1, 2"/>
+<path d="M510.736,80.6608h -436.535" fill="none" stroke="black" stroke-dasharray=" 1, 2"/>
+<path d="M510.736,80.6608h -436.535" fill="none" stroke="black" stroke-dasharray=" 1, 2"/>
+<rect x="74.2008" y="354.158" width="218.268" height="2.05876" fill="#6699ff"/>
+<rect x="292.469" y="62.1965" width="218.268" height="294.02" fill="#6699ff"/>
+<path d="M74.2008,356.216h 436.535" fill="none" stroke="black"/>
+<text xml:space="preserve" x="166.361" y="367.409" fill="black" font-size="8.97261" font-family="Helvetica">with filter
+</text>
+<text xml:space="preserve" x="378.858" y="367.409" fill="black" font-size="8.97261" font-family="Helvetica">without filter
+</text>
+<path d="M74.2008,347.074v 9.14289" fill="none" stroke="black"/>
+<path d="M292.469,347.074v 9.14289" fill="none" stroke="black"/>
+<path d="M510.736,347.074v 9.14289" fill="none" stroke="black"/>
+<path d="M74.2008,356.216v -308.721" fill="none" stroke="black"/>
+<path d="M87.4669,356.216h -13.2661" fill="none" stroke="black"/>
+<path d="M80.8339,347.031h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,337.846h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,328.661h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,319.476h -6.63307" fill="none" stroke="black"/>
+<path d="M87.4669,310.29h -13.2661" fill="none" stroke="black"/>
+<path d="M80.8339,301.105h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,291.92h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,282.735h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,273.55h -6.63307" fill="none" stroke="black"/>
+<path d="M87.4669,264.365h -13.2661" fill="none" stroke="black"/>
+<path d="M80.8339,255.179h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,245.994h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,236.809h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,227.624h -6.63307" fill="none" stroke="black"/>
+<path d="M87.4669,218.439h -13.2661" fill="none" stroke="black"/>
+<path d="M80.8339,209.253h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,200.068h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,190.883h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,181.698h -6.63307" fill="none" stroke="black"/>
+<path d="M87.4669,172.513h -13.2661" fill="none" stroke="black"/>
+<path d="M80.8339,163.327h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,154.142h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,144.957h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,135.772h -6.63307" fill="none" stroke="black"/>
+<path d="M87.4669,126.587h -13.2661" fill="none" stroke="black"/>
+<path d="M80.8339,117.402h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,108.216h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,99.0312h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,89.846h -6.63307" fill="none" stroke="black"/>
+<path d="M87.4669,80.6608h -13.2661" fill="none" stroke="black"/>
+<path d="M87.4669,80.6608h -13.2661" fill="none" stroke="black"/>
+<path d="M80.8339,71.4756h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,62.2904h -6.63307" fill="none" stroke="black"/>
+<path d="M80.8339,53.1052h -6.63307" fill="none" stroke="black"/>
+<text xml:space="preserve" x="64.5735" y="360.921" fill="black" font-size="13.209" font-family="Helvetica">0
+</text>
+<text xml:space="preserve" x="50.38" y="315.096" fill="black" font-size="13.209" font-family="Helvetica">100
+</text>
+<text xml:space="preserve" x="50.38" y="269.271" fill="black" font-size="13.209" font-family="Helvetica">200
+</text>
+<text xml:space="preserve" x="50.38" y="223.446" fill="black" font-size="13.209" font-family="Helvetica">300
+</text>
+<text xml:space="preserve" x="50.38" y="177.216" fill="black" font-size="13.209" font-family="Helvetica">400
+</text>
+<text xml:space="preserve" x="50.38" y="131.391" fill="black" font-size="13.209" font-family="Helvetica">500
+</text>
+<text xml:space="preserve" x="50.38" y="85.5666" fill="black" font-size="13.209" font-family="Helvetica">600
+</text>
+<g transform="rotate(-90,39.4308,104.221)">
+<text xml:space="preserve" x="39.4308" y="104.221" fill="black" font-size="13.209" font-family="Helvetica"> primaries
+</text>
+</g>
+<g transform="rotate(-90,32.9423,108.682)">
+<text xml:space="preserve" x="32.9423" y="108.682" fill="black" font-size="8.9727" font-family="Helvetica">6
+</text>
+</g>
+<g transform="rotate(-90,39.4308,159.373)">
+<text xml:space="preserve" x="39.4308" y="159.373" fill="black" font-size="13.209" font-family="Helvetica"> h per 10
+</text>
+</g>
+<g transform="rotate(-90,39.4308,161.806)">
+<text xml:space="preserve" x="39.4308" y="161.806" fill="black" font-size="13.209" font-family="Times">&#8231;
+</text>
+</g>
+<g transform="rotate(-90,39.4308,242.101)">
+<text xml:space="preserve" x="39.4308" y="242.101" fill="black" font-size="13.209" font-family="Helvetica">allocated core
+</text>
+</g>
+<text xml:space="preserve" x="174.472" y="355.243" fill="black" font-size="13.209" font-family="Helvetica" font-weight="bold">4.5
+</text>
+<text xml:space="preserve" x="385.347" y="209.253" fill="black" font-size="13.209" font-family="Helvetica" font-weight="bold">640.2
+</text>
+<text xml:space="preserve" x="145.274" y="382.008" fill="black" font-size="10.6672" font-family="Helvetica" font-weight="bold">13.4 min/chunk
+</text>
+<text xml:space="preserve" x="360.204" y="382.008" fill="black" font-size="10.6672" font-family="Helvetica" font-weight="bold">192.1 min/chunk
+</text>
+<text xml:space="preserve" x="132.297" y="19.0598" fill="black" font-size="19.0948" font-family="Helvetica">Suspension, cells: computation time
+</text></svg>
