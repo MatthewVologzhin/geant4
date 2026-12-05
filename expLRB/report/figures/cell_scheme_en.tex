@@ -32,7 +32,7 @@
   \node[font=\bfseries] at (0,1.95) {Nucleus};
   \node[font=\scriptsize] at (0,1.50) {$\varnothing = 6.2\ \mu$m \quad $\rho = 1.0$ g/cm$^3$};
   \node[font=\scriptsize,align=center] at (0,-1.15)
-    {H 35.45\,\%\\ O 15.18\,\%\\ C 29.12\,\%\\ N 18.99\,\%\\ P 1.26\,\%};
+    {H [35.45\,\%]\\ O [15.18\,\%]\\ C [29.12\,\%]\\ N [18.99\,\%]\\ P [1.26\,\%]};
 
   % nucleus DIAMETER dimension through the centre (transparent background)
   \draw[{Latex}-{Latex},thick] (-\Rn,0) -- (\Rn,0);
@@ -41,8 +41,8 @@
   % cytoplasm callout: bracket over the cytoplasm layer, continued into its box
   \node[draw,rounded corners,fill=green!18,align=left,font=\scriptsize,anchor=west]
       (cyto) at (3.95,2.00)
-      {\textbf{Cytoplasm}\\[1pt] thickness $0.5\ \mu$m, $\rho = 1.0$ g/cm$^3$\\[1pt]
-       H 59.42\,\%, O 24.37\,\%,\\ C 11.18\,\%, N 4.03\,\%, P 1.00\,\%};
+      {\textbf{Cytoplasm}\\[1pt] $d = 0.5\ \mu$m, \quad $\rho = 1.0$ g/cm$^3$\\[1pt]
+       H [59.42\,\%], O [24.37\,\%],\\ C [11.18\,\%], N [4.03\,\%], P [1.00\,\%]};
   \draw[gray] (cyto.west) -- ($(\angC:\Rc+\gOut)$);
   \draw[arr] ($(\angC:\Rc+\gOut)$) -- ($(\angC:\Rc)$);   % outer pointer -> cytoplasm
   \draw[arr] ($(\angC:\Rn-\gIn)$)  -- ($(\angC:\Rn)$);   % inner pointer -> cytoplasm
@@ -50,8 +50,8 @@
   % membrane callout: bracket over the membrane layer, continued into its box
   \node[draw,rounded corners,fill=blue!20,align=left,font=\scriptsize,anchor=west]
       (mem) at (3.95,-1.90)
-      {\textbf{Membrane}\\[1pt] thickness $0.01\ \mu$m ($10$ nm), $\rho = 1.1$ g/cm$^3$\\[1pt]
-       H 40\,\%, O 20\,\%, C 20\,\%, N 20\,\%};
+      {\textbf{Membrane}\\[1pt] $d = 0.01\ \mu$m ($10$ nm), \quad $\rho = 1.1$ g/cm$^3$\\[1pt]
+       H [40\,\%], O [20\,\%], C [20\,\%], N [20\,\%]};
   \draw[gray] (mem.west) -- ($(\angM:\Rm+\gOut)$);
   \draw[arr] ($(\angM:\Rm+\gOut)$) -- ($(\angM:\Rm)$);   % outer pointer -> membrane
   \draw[arr] ($(\angM:\Rc-\gIn)$)  -- ($(\angM:\Rc)$);   % inner pointer -> membrane

@@ -30,7 +30,7 @@
   \node[font=\bfseries] at (0,1.95) {Ядро};
   \node[font=\scriptsize] at (0,1.50) {$\varnothing = 6.2$ мкм \quad $\rho = 1.0$ г/см$^3$};
   \node[font=\scriptsize,align=center] at (0,-1.15)
-    {H 35.45\,\%\\ O 15.18\,\%\\ C 29.12\,\%\\ N 18.99\,\%\\ P 1.26\,\%};
+    {H [35.45\,\%]\\ O [15.18\,\%]\\ C [29.12\,\%]\\ N [18.99\,\%]\\ P [1.26\,\%]};
 
   % ДИАМЕТР ядра через центр (прозрачный фон)
   \draw[{Latex}-{Latex},thick] (-\Rn,0) -- (\Rn,0);
@@ -39,8 +39,8 @@
   % цитоплазма: скобка по слою + выноска в рамку
   \node[draw,rounded corners,fill=green!18,align=left,font=\scriptsize,anchor=west]
       (cyto) at (3.95,2.00)
-      {\textbf{Цитоплазма}\\[1pt] толщина $0.5$ мкм, $\rho = 1.0$ г/см$^3$\\[1pt]
-       H 59.42\,\%, O 24.37\,\%,\\ C 11.18\,\%, N 4.03\,\%, P 1.00\,\%};
+      {\textbf{Цитоплазма}\\[1pt] $d = 0.5$ мкм, \quad $\rho = 1.0$ г/см$^3$\\[1pt]
+       H [59.42\,\%], O [24.37\,\%],\\ C [11.18\,\%], N [4.03\,\%], P [1.00\,\%]};
   \draw[gray] (cyto.west) -- ($(\angC:\Rc+\gOut)$);
   \draw[arr] ($(\angC:\Rc+\gOut)$) -- ($(\angC:\Rc)$);
   \draw[arr] ($(\angC:\Rn-\gIn)$)  -- ($(\angC:\Rn)$);
@@ -48,8 +48,8 @@
   % мембрана: скобка по слою + выноска в рамку
   \node[draw,rounded corners,fill=blue!20,align=left,font=\scriptsize,anchor=west]
       (mem) at (3.95,-1.90)
-      {\textbf{Мембрана}\\[1pt] толщина $0.01$ мкм ($10$ нм), $\rho = 1.1$ г/см$^3$\\[1pt]
-       H 40\,\%, O 20\,\%, C 20\,\%, N 20\,\%};
+      {\textbf{Мембрана}\\[1pt] $d = 0.01$ мкм ($10$ нм), \quad $\rho = 1.1$ г/см$^3$\\[1pt]
+       H [40\,\%], O [20\,\%], C [20\,\%], N [20\,\%]};
   \draw[gray] (mem.west) -- ($(\angM:\Rm+\gOut)$);
   \draw[arr] ($(\angM:\Rm+\gOut)$) -- ($(\angM:\Rm)$);
   \draw[arr] ($(\angM:\Rc-\gIn)$)  -- ($(\angM:\Rc)$);
