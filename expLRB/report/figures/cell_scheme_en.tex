@@ -1,10 +1,9 @@
 % Standalone vector conceptual cell scheme (ENGLISH). Same style as the tract figure.
 % Values: nucleus DIAMETER 6.2 um (radius 3.1 um); cytoplasm THICKNESS d = 0.5 um;
 %         membrane THICKNESS d = 0.01 um. Compositions are mass fractions.
-% Palette: single-hue sequential (Blues) encoding the radial order
-%   nucleus -> cytoplasm -> membrane; each info box reuses its layer fill colour.
-% Callout: one straight line of uniform width from the box to the layer, with two
-%   arrowheads on the layer boundaries (pointing at each other). NOT to scale.
+% Layers: three clearly different colours (red=nucl, green=cyto, blue=memb);
+% Callout: black leader + two black pointers at the layer boundaries, their tips joined
+%   by a thin black line across the layer. NOT to scale.
 % Build:  lualatex cell_scheme_en.tex
 %         dvisvgm --pdf --no-fonts cell_scheme_en.pdf -o cell_scheme_en.svg
 \documentclass[border=4pt]{standalone}
@@ -19,14 +18,15 @@
 \usepackage{amsmath,amssymb}
 \begin{document}
 \begin{tikzpicture}[font=\small,
-  call/.style={-{Latex[length=1.7mm]},draw=gray!70,line width=0.7pt},
-  bgn/.style={-{Latex[length=1.7mm]},draw=gray!70,line width=0.7pt}]
+  ptr/.style={-{Latex[length=1.7mm]},draw=black,line width=0.7pt},
+  lead/.style={draw=black,line width=0.7pt},
+  lnk/.style={draw=black,line width=0.3pt}]
   \def\Rn{2.6}\def\Rc{3.05}\def\Rm{3.30}
-  \def\angC{30}\def\angM{-30}\def\Len{2.25}\def\gIn{0.32}
-  % layers: single-hue sequential (inner -> outer)
-  \fill[blue!30] (0,0) circle (\Rn);
-  \fill[blue!18] (0,0) circle (\Rc);
-  \fill[blue!8]  (0,0) circle (\Rm);
+  \def\angC{30}\def\angM{-30}\def\gOut{0.55}\def\gIn{0.32}\def\Len{1.70}
+  % layers: three clearly different colours
+  \fill[blue!30]  (0,0) circle (\Rm);
+  \fill[green!30] (0,0) circle (\Rc);
+  \fill[red!30]   (0,0) circle (\Rn);
   \draw[thick] (0,0) circle (\Rn);
   \draw[thick] (0,0) circle (\Rc);
   \draw[thick] (0,0) circle (\Rm);
@@ -41,20 +41,24 @@
   \draw[{Latex}-{Latex},thick] (-\Rn,0) -- (\Rn,0);
   \node[font=\scriptsize,above] at (0,0) {$\varnothing_{\text{nucleus}} = 6.2\ \mu$m};
 
-  % cytoplasm: box on the callout ray, one straight line + two pointers on the layer
-  \node[draw,rounded corners,fill=blue!18,align=left,font=\scriptsize,anchor=west]
-      (cyto) at ($(\angC:\Rc+\Len)$)
+  % cytoplasm: box + black leader + two black pointers joined by a thin line
+  \node[draw,rounded corners,fill=green!30,align=left,font=\scriptsize,anchor=west]
+      (cyto) at ($(\angC:\Rc+\gOut+\Len)$)
       {\textbf{Cytoplasm}\\[1pt] $d = 0.5\ \mu$m, \quad $\rho = 1.0$ g/cm$^3$\\[1pt]
        H [59.42\,\%], O [24.37\,\%],\\ C [11.18\,\%], N [4.03\,\%], P [1.00\,\%]};
-  \draw[call] (cyto.west) -- ($(\angC:\Rc)$);
-  \draw[bgn]  ($(\angC:\Rn-\gIn)$) -- ($(\angC:\Rn)$);
+  \draw[lead] (cyto.west) -- ($(\angC:\Rc+\gOut)$);
+  \draw[ptr]  ($(\angC:\Rc+\gOut)$) -- ($(\angC:\Rc)$);
+  \draw[ptr]  ($(\angC:\Rn-\gIn)$)  -- ($(\angC:\Rn)$);
+  \draw[lnk]  ($(\angC:\Rn)$) -- ($(\angC:\Rc)$);
 
-  % membrane: box on the callout ray, one straight line + two pointers on the layer
-  \node[draw,rounded corners,fill=blue!8,align=left,font=\scriptsize,anchor=west]
-      (mem) at ($(\angM:\Rm+\Len)$)
+  % membrane: box + black leader + two black pointers joined by a thin line
+  \node[draw,rounded corners,fill=blue!30,align=left,font=\scriptsize,anchor=west]
+      (mem) at ($(\angM:\Rm+\gOut+\Len)$)
       {\textbf{Membrane}\\[1pt] $d = 0.01\ \mu$m, \quad $\rho = 1.1$ g/cm$^3$\\[1pt]
        H [40\,\%], O [20\,\%], C [20\,\%], N [20\,\%]};
-  \draw[call] (mem.west) -- ($(\angM:\Rm)$);
-  \draw[bgn]  ($(\angM:\Rc-\gIn)$) -- ($(\angM:\Rc)$);
+  \draw[lead] (mem.west) -- ($(\angM:\Rm+\gOut)$);
+  \draw[ptr]  ($(\angM:\Rm+\gOut)$) -- ($(\angM:\Rm)$);
+  \draw[ptr]  ($(\angM:\Rc-\gIn)$)  -- ($(\angM:\Rc)$);
+  \draw[lnk]  ($(\angM:\Rc)$) -- ($(\angM:\Rm)$);
 \end{tikzpicture}
 \end{document}
