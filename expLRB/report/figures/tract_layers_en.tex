@@ -1,0 +1,32 @@
+% Standalone vector version of the beam-tract figure (ENGLISH).
+% Build:  dvilualatex tract_layers_en.tex && dvisvgm --no-fonts --exact tract_layers_en.dvi -o tract_layers_en.svg
+%         (or lualatex tract_layers_en.tex for a vector PDF)
+\documentclass[border=4pt]{standalone}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{english}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\begin{document}
+\begin{tikzpicture}[font=\small,node distance=1.5pt,
+  lay/.style={draw,blue!45,fill=blue!6,text width=6.6cm,align=center,
+              minimum height=0.5cm,inner sep=2pt}]
+\node[lay] (t1) {Ta 4 \textmu m};
+\node[lay,below=of t1] (t2) {Fe 3 \textmu m};
+\node[lay,below=of t2] (t3) {Al 5 \textmu m (electrode 1)};
+\node[lay,below=of t3] (t4) {air 6 mm};
+\node[lay,below=of t4] (t5) {Al 5 \textmu m (electrode 2)};
+\node[lay,below=of t5] (t6) {air 6 mm};
+\node[lay,below=of t6] (t7) {Al 5 \textmu m (electrode 3)};
+\node[lay,below=of t7,fill=orange!20] (t8) {Al 1.815 mm (extra filter, opt.)};
+\node[lay,below=of t8] (t9) {air 10 mm};
+\node[lay,below=of t9,fill=green!20] (t10) {polyethylene 1.2 mm (tube wall)};
+\node[lay,below=of t10,fill=red!18] (bio) {biological sample (BioRegion)};
+\draw[thick,-{Latex[length=2mm]}] ([xshift=-0.6cm]t1.north west) --
+      ([xshift=-0.6cm]bio.south west)
+      node[midway,left,rotate=90,anchor=south,font=\scriptsize]{$Z$ axis: beam (top) $\to$ sample (bottom)};
+\end{tikzpicture}
+\end{document}
