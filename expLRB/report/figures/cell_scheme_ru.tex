@@ -1,8 +1,8 @@
 % Standalone vector conceptual cell scheme (RUSSIAN). Same style as the tract figure.
 % Values: nucleus DIAMETER 6.2 um (radius 3.1 um); cytoplasm THICKNESS 0.5 um;
 %         membrane THICKNESS 0.01 um (10 nm). Compositions are mass fractions.
-% Build:  lualatex cell_scheme_ru.tex            -> vector PDF
-%         dvisvgm --pdf --no-fonts cell_scheme_ru.pdf -o cell_scheme_ru.svg   (text as outlines)
+% Build:  lualatex cell_scheme_ru.tex
+%         dvisvgm --pdf --no-fonts cell_scheme_ru.pdf -o cell_scheme_ru.svg   (outlines)
 \documentclass[border=4pt]{standalone}
 \usepackage{fontspec}
 \usepackage{polyglossia}
@@ -15,49 +15,43 @@
 \usetikzlibrary{arrows.meta,positioning,calc}
 \usepackage{amsmath,amssymb}
 \begin{document}
-\begin{tikzpicture}[font=\small]
-  % geometry (layer thicknesses exaggerated for visibility; NOT to scale)
+\begin{tikzpicture}[font=\small,arr/.style={-{Latex[length=1.5mm]},thick}]
   \def\Rn{2.6}\def\Rc{3.05}\def\Rm{3.30}
-  \fill[red!12]  (0,0) circle (\Rn);
-  \fill[blue!8]  (0,0) circle (\Rc);
-  \fill[gray!25] (0,0) circle (\Rm);
+  \def\angC{48}\def\angM{-42}\def\gIn{0.30}\def\gOut{0.45}
+  % слои (разные цвета; тонкие слои утолщены)
+  \fill[red!15]   (0,0) circle (\Rn);
+  \fill[green!18] (0,0) circle (\Rc);
+  \fill[blue!20]  (0,0) circle (\Rm);
   \draw[thick] (0,0) circle (\Rn);
   \draw[thick] (0,0) circle (\Rc);
   \draw[thick] (0,0) circle (\Rm);
 
-  % nucleus label + composition (inside)
+  % ядро: подпись + состав (внутри)
   \node[font=\bfseries] at (0,1.95) {Ядро};
   \node[font=\scriptsize] at (0,1.50) {$\varnothing = 6.2$ мкм \quad $\rho = 1.0$ г/см$^3$};
   \node[font=\scriptsize,align=center] at (0,-1.15)
     {H 35.45\,\%\\ O 15.18\,\%\\ C 29.12\,\%\\ N 18.99\,\%\\ P 1.26\,\%};
 
-  % nucleus DIAMETER dimension: line through the centre (a true diameter)
+  % ДИАМЕТР ядра через центр (прозрачный фон)
   \draw[{Latex}-{Latex},thick] (-\Rn,0) -- (\Rn,0);
-  \node[font=\scriptsize,fill=white,inner sep=1pt,above] at (0,0)
-    {$\varnothing_{\text{ядра}} = 6.2$ мкм};
+  \node[font=\scriptsize,above] at (0,0) {$\varnothing_{\text{ядра}} = 6.2$ мкм};
 
-  % cytoplasm callout (right top)
-  \node[draw,rounded corners,fill=blue!8,align=left,font=\scriptsize,anchor=west]
+  % цитоплазма: скобка по слою + выноска в рамку
+  \node[draw,rounded corners,fill=green!18,align=left,font=\scriptsize,anchor=west]
       (cyto) at (3.95,2.00)
       {\textbf{Цитоплазма}\\[1pt] толщина $0.5$ мкм, $\rho = 1.0$ г/см$^3$\\[1pt]
        H 59.42\,\%, O 24.37\,\%,\\ C 11.18\,\%, N 4.03\,\%, P 1.00\,\%};
-  \draw[->,gray] (cyto.west) -- ($(45:\Rc)$);
+  \draw[gray] (cyto.west) -- ($(\angC:\Rc+\gOut)$);
+  \draw[arr] ($(\angC:\Rc+\gOut)$) -- ($(\angC:\Rc)$);
+  \draw[arr] ($(\angC:\Rn-\gIn)$)  -- ($(\angC:\Rn)$);
 
-  % membrane callout (right bottom)
-  \node[draw,rounded corners,fill=gray!20,align=left,font=\scriptsize,anchor=west]
+  % мембрана: скобка по слою + выноска в рамку
+  \node[draw,rounded corners,fill=blue!20,align=left,font=\scriptsize,anchor=west]
       (mem) at (3.95,-1.90)
       {\textbf{Мембрана}\\[1pt] толщина $0.01$ мкм ($10$ нм), $\rho = 1.1$ г/см$^3$\\[1pt]
        H 40\,\%, O 20\,\%, C 20\,\%, N 20\,\%};
-  \draw[->,gray] (mem.west) -- ($(-40:\Rm)$);
-
-  % thickness dimension arrows on the left + leader labels
-  \draw[{Latex}-{Latex},thick] ($(200:\Rn)$) -- ($(200:\Rc)$);
-  \node[font=\scriptsize,fill=white,inner sep=1pt,anchor=east] (lcy) at (-4.15,-1.6)
-    {толщина $0.5$ мкм};
-  \draw[gray] (lcy.east) -- ($(200:2.825)$);
-  \draw[{Latex}-{Latex},thick] ($(160:\Rc)$) -- ($(160:\Rm)$);
-  \node[font=\scriptsize,fill=white,inner sep=1pt,anchor=east] (lme) at (-4.15,1.6)
-    {толщина $0.01$ мкм};
-  \draw[gray] (lme.east) -- ($(160:3.175)$);
+  \draw[gray] (mem.west) -- ($(\angM:\Rm+\gOut)$);
+  \draw[arr] ($(\angM:\Rm+\gOut)$) -- ($(\angM:\Rm)$);
+  \draw[arr] ($(\angM:\Rc-\gIn)$)  -- ($(\angM:\Rc)$);
 \end{tikzpicture}
 \end{document}

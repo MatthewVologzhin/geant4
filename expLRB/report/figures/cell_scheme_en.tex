@@ -1,8 +1,11 @@
 % Standalone vector conceptual cell scheme (ENGLISH). Same style as the tract figure.
 % Values: nucleus DIAMETER 6.2 um (radius 3.1 um); cytoplasm THICKNESS 0.5 um;
 %         membrane THICKNESS 0.01 um (10 nm). Compositions are mass fractions.
-% Build:  lualatex cell_scheme_en.tex            -> vector PDF
-%         dvisvgm --pdf --no-fonts cell_scheme_en.pdf -o cell_scheme_en.svg   (text as outlines)
+% Each layer has its own colour; its info box uses the same colour. One callout per
+% layer: a two-pointer bracket spanning the layer (pointers outside the layer lines,
+% facing each other), continued into the info box. Thicknesses are exaggerated (NOT to scale).
+% Build:  lualatex cell_scheme_en.tex
+%         dvisvgm --pdf --no-fonts cell_scheme_en.pdf -o cell_scheme_en.svg   (outlines)
 \documentclass[border=4pt]{standalone}
 \usepackage{fontspec}
 \usepackage{polyglossia}
@@ -14,12 +17,13 @@
 \usetikzlibrary{arrows.meta,positioning,calc}
 \usepackage{amsmath,amssymb}
 \begin{document}
-\begin{tikzpicture}[font=\small]
-  % geometry (layer thicknesses exaggerated for visibility; NOT to scale)
+\begin{tikzpicture}[font=\small,arr/.style={-{Latex[length=1.5mm]},thick}]
   \def\Rn{2.6}\def\Rc{3.05}\def\Rm{3.30}
-  \fill[red!12]  (0,0) circle (\Rn);
-  \fill[blue!8]  (0,0) circle (\Rc);
-  \fill[gray!25] (0,0) circle (\Rm);
+  \def\angC{48}\def\angM{-42}\def\gIn{0.30}\def\gOut{0.45}
+  % layers (distinct colours; thin layers exaggerated)
+  \fill[red!15]   (0,0) circle (\Rn);
+  \fill[green!18] (0,0) circle (\Rc);
+  \fill[blue!20]  (0,0) circle (\Rm);
   \draw[thick] (0,0) circle (\Rn);
   \draw[thick] (0,0) circle (\Rc);
   \draw[thick] (0,0) circle (\Rm);
@@ -30,33 +34,26 @@
   \node[font=\scriptsize,align=center] at (0,-1.15)
     {H 35.45\,\%\\ O 15.18\,\%\\ C 29.12\,\%\\ N 18.99\,\%\\ P 1.26\,\%};
 
-  % nucleus DIAMETER dimension: line through the centre (a true diameter)
+  % nucleus DIAMETER dimension through the centre (transparent background)
   \draw[{Latex}-{Latex},thick] (-\Rn,0) -- (\Rn,0);
-  \node[font=\scriptsize,fill=white,inner sep=1pt,above] at (0,0)
-    {$\varnothing_{\text{nucleus}} = 6.2\ \mu$m};
+  \node[font=\scriptsize,above] at (0,0) {$\varnothing_{\text{nucleus}} = 6.2\ \mu$m};
 
-  % cytoplasm callout (right top)
-  \node[draw,rounded corners,fill=blue!8,align=left,font=\scriptsize,anchor=west]
+  % cytoplasm callout: bracket over the cytoplasm layer, continued into its box
+  \node[draw,rounded corners,fill=green!18,align=left,font=\scriptsize,anchor=west]
       (cyto) at (3.95,2.00)
       {\textbf{Cytoplasm}\\[1pt] thickness $0.5\ \mu$m, $\rho = 1.0$ g/cm$^3$\\[1pt]
        H 59.42\,\%, O 24.37\,\%,\\ C 11.18\,\%, N 4.03\,\%, P 1.00\,\%};
-  \draw[->,gray] (cyto.west) -- ($(45:\Rc)$);
+  \draw[gray] (cyto.west) -- ($(\angC:\Rc+\gOut)$);
+  \draw[arr] ($(\angC:\Rc+\gOut)$) -- ($(\angC:\Rc)$);   % outer pointer -> cytoplasm
+  \draw[arr] ($(\angC:\Rn-\gIn)$)  -- ($(\angC:\Rn)$);   % inner pointer -> cytoplasm
 
-  % membrane callout (right bottom)
-  \node[draw,rounded corners,fill=gray!20,align=left,font=\scriptsize,anchor=west]
+  % membrane callout: bracket over the membrane layer, continued into its box
+  \node[draw,rounded corners,fill=blue!20,align=left,font=\scriptsize,anchor=west]
       (mem) at (3.95,-1.90)
       {\textbf{Membrane}\\[1pt] thickness $0.01\ \mu$m ($10$ nm), $\rho = 1.1$ g/cm$^3$\\[1pt]
        H 40\,\%, O 20\,\%, C 20\,\%, N 20\,\%};
-  \draw[->,gray] (mem.west) -- ($(-40:\Rm)$);
-
-  % thickness dimension arrows on the left + leader labels
-  \draw[{Latex}-{Latex},thick] ($(200:\Rn)$) -- ($(200:\Rc)$);
-  \node[font=\scriptsize,fill=white,inner sep=1pt,anchor=east] (lcy) at (-4.15,-1.6)
-    {thickness $0.5\ \mu$m};
-  \draw[gray] (lcy.east) -- ($(200:2.825)$);
-  \draw[{Latex}-{Latex},thick] ($(160:\Rc)$) -- ($(160:\Rm)$);
-  \node[font=\scriptsize,fill=white,inner sep=1pt,anchor=east] (lme) at (-4.15,1.6)
-    {thickness $0.01\ \mu$m};
-  \draw[gray] (lme.east) -- ($(160:3.175)$);
+  \draw[gray] (mem.west) -- ($(\angM:\Rm+\gOut)$);
+  \draw[arr] ($(\angM:\Rm+\gOut)$) -- ($(\angM:\Rm)$);   % outer pointer -> membrane
+  \draw[arr] ($(\angM:\Rc-\gIn)$)  -- ($(\angM:\Rc)$);   % inner pointer -> membrane
 \end{tikzpicture}
 \end{document}
