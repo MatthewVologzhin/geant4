@@ -1,8 +1,11 @@
 % Standalone vector conceptual cell scheme (RUSSIAN). Same style as the tract figure.
-% Values: nucleus DIAMETER 6.2 um (radius 3.1 um); cytoplasm THICKNESS 0.5 um;
-%         membrane THICKNESS 0.01 um (10 nm). Compositions are mass fractions.
+% Values: nucleus DIAMETER 6.2 um (radius 3.1 um); cytoplasm THICKNESS d = 0.5 um;
+%         membrane THICKNESS d = 0.01 um. Compositions are mass fractions.
+% Palette: single-hue sequential (Blues) encoding the radial order; info boxes reuse layer colour.
+% Callout: one straight line of uniform width from the box to the layer, two arrowheads
+%   on the layer boundaries facing each other. NOT to scale.
 % Build:  lualatex cell_scheme_ru.tex
-%         dvisvgm --pdf --no-fonts cell_scheme_ru.pdf -o cell_scheme_ru.svg   (outlines)
+%         dvisvgm --pdf --no-fonts cell_scheme_ru.pdf -o cell_scheme_ru.svg
 \documentclass[border=4pt]{standalone}
 \usepackage{fontspec}
 \usepackage{polyglossia}
@@ -15,13 +18,15 @@
 \usetikzlibrary{arrows.meta,positioning,calc}
 \usepackage{amsmath,amssymb}
 \begin{document}
-\begin{tikzpicture}[font=\small,arr/.style={-{Latex[length=1.5mm]},thick}]
+\begin{tikzpicture}[font=\small,
+  call/.style={-{Latex[length=1.7mm]},draw=gray!70,line width=0.7pt},
+  bgn/.style={-{Latex[length=1.7mm]},draw=gray!70,line width=0.7pt}]
   \def\Rn{2.6}\def\Rc{3.05}\def\Rm{3.30}
-  \def\angC{48}\def\angM{-42}\def\gIn{0.30}\def\gOut{0.45}
-  % слои (разные цвета; тонкие слои утолщены)
-  \fill[red!15]   (0,0) circle (\Rn);
-  \fill[green!18] (0,0) circle (\Rc);
-  \fill[blue!20]  (0,0) circle (\Rm);
+  \def\angC{30}\def\angM{-30}\def\Len{2.25}\def\gIn{0.32}
+  % слои: последовательный одноцветный ряд (внутрь -> наружу)
+  \fill[blue!30] (0,0) circle (\Rn);
+  \fill[blue!18] (0,0) circle (\Rc);
+  \fill[blue!8]  (0,0) circle (\Rm);
   \draw[thick] (0,0) circle (\Rn);
   \draw[thick] (0,0) circle (\Rc);
   \draw[thick] (0,0) circle (\Rm);
@@ -36,22 +41,20 @@
   \draw[{Latex}-{Latex},thick] (-\Rn,0) -- (\Rn,0);
   \node[font=\scriptsize,above] at (0,0) {$\varnothing_{\text{ядра}} = 6.2$ мкм};
 
-  % цитоплазма: скобка по слою + выноска в рамку
-  \node[draw,rounded corners,fill=green!18,align=left,font=\scriptsize,anchor=west]
-      (cyto) at (3.95,2.00)
+  % цитоплазма: рамка на луче выноски, одна прямая + два указателя по границам слоя
+  \node[draw,rounded corners,fill=blue!18,align=left,font=\scriptsize,anchor=west]
+      (cyto) at ($(\angC:\Rc+\Len)$)
       {\textbf{Цитоплазма}\\[1pt] $d = 0.5$ мкм, \quad $\rho = 1.0$ г/см$^3$\\[1pt]
        H [59.42\,\%], O [24.37\,\%],\\ C [11.18\,\%], N [4.03\,\%], P [1.00\,\%]};
-  \draw[gray] (cyto.west) -- ($(\angC:\Rc+\gOut)$);
-  \draw[arr] ($(\angC:\Rc+\gOut)$) -- ($(\angC:\Rc)$);
-  \draw[arr] ($(\angC:\Rn-\gIn)$)  -- ($(\angC:\Rn)$);
+  \draw[call] (cyto.west) -- ($(\angC:\Rc)$);
+  \draw[bgn]  ($(\angC:\Rn-\gIn)$) -- ($(\angC:\Rn)$);
 
-  % мембрана: скобка по слою + выноска в рамку
-  \node[draw,rounded corners,fill=blue!20,align=left,font=\scriptsize,anchor=west]
-      (mem) at (3.95,-1.90)
-      {\textbf{Мембрана}\\[1pt] $d = 0.01$ мкм ($10$ нм), \quad $\rho = 1.1$ г/см$^3$\\[1pt]
+  % мембрана: рамка на луче выноски, одна прямая + два указателя по границам слоя
+  \node[draw,rounded corners,fill=blue!8,align=left,font=\scriptsize,anchor=west]
+      (mem) at ($(\angM:\Rm+\Len)$)
+      {\textbf{Мембрана}\\[1pt] $d = 0.01$ мкм, \quad $\rho = 1.1$ г/см$^3$\\[1pt]
        H [40\,\%], O [20\,\%], C [20\,\%], N [20\,\%]};
-  \draw[gray] (mem.west) -- ($(\angM:\Rm+\gOut)$);
-  \draw[arr] ($(\angM:\Rm+\gOut)$) -- ($(\angM:\Rm)$);
-  \draw[arr] ($(\angM:\Rc-\gIn)$)  -- ($(\angM:\Rc)$);
+  \draw[call] (mem.west) -- ($(\angM:\Rm)$);
+  \draw[bgn]  ($(\angM:\Rc-\gIn)$) -- ($(\angM:\Rc)$);
 \end{tikzpicture}
 \end{document}
