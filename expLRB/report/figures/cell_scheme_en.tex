@@ -24,8 +24,8 @@
   \def\Rn{2.6}\def\Rc{3.05}\def\Rm{3.30}
   \def\angC{30}\def\angM{-30}\def\gOut{0.55}\def\gIn{0.32}\def\Len{1.70}
   % layers: three clearly different colours
-  \fill[blue!30]  (0,0) circle (\Rm);
-  \fill[green!30] (0,0) circle (\Rc);
+  \fill[blue!12]  (0,0) circle (\Rm);
+  \fill[blue!35] (0,0) circle (\Rc);
   \fill[red!30]   (0,0) circle (\Rn);
   \draw[thick] (0,0) circle (\Rn);
   \draw[thick] (0,0) circle (\Rc);
@@ -42,7 +42,7 @@
   \node[font=\scriptsize,above] at (0,0) {$\varnothing_{\text{nucleus}} = 6.2\ \mu$m};
 
   % cytoplasm: box + black leader + two black pointers joined by a thin line
-  \node[draw,rounded corners,fill=green!30,align=left,font=\scriptsize,anchor=west]
+  \node[draw,rounded corners,fill=blue!35,align=left,font=\scriptsize,anchor=west]
       (cyto) at ($(\angC:\Rc+\gOut+\Len)$)
       {\textbf{Cytoplasm}\\[1pt] $d = 0.5\ \mu$m, \quad $\rho = 1.0$ g/cm$^3$\\[1pt]
        H [59.42\,\%], O [24.37\,\%],\\ C [11.18\,\%], N [4.03\,\%], P [1.00\,\%]};
@@ -52,7 +52,7 @@
   \draw[lnk]  ($(\angC:\Rn)$) -- ($(\angC:\Rc)$);
 
   % membrane: box + black leader + two black pointers joined by a thin line
-  \node[draw,rounded corners,fill=blue!30,align=left,font=\scriptsize,anchor=west]
+  \node[draw,rounded corners,fill=blue!12,align=left,font=\scriptsize,anchor=west]
       (mem) at ($(\angM:\Rm+\gOut+\Len)$)
       {\textbf{Membrane}\\[1pt] $d = 0.01\ \mu$m, \quad $\rho = 1.1$ g/cm$^3$\\[1pt]
        H [40\,\%], O [20\,\%], C [20\,\%], N [20\,\%]};
