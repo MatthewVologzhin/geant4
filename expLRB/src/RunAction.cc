@@ -73,6 +73,7 @@ RunAction::RunAction(const DetectorConstruction* det) : fDetector(det)
     auto* accManager = G4AccumulableManager::Instance();
     accManager->Register(fEdepEM);
     accManager->Register(fEdepHad);
+    accManager->Register(fHadInteractions);
 
     const auto& profile = GetActiveScoringProfile();
 
@@ -133,7 +134,8 @@ void RunAction::EndOfRunAction(const G4Run* run)
         const LrbTiming::Sample e = LrbTiming::Now();
         LrbTiming::Mark("calc", e.wall - fRunStart.wall, e.cpu - fRunStart.cpu,
                         static_cast<long>(run->GetNumberOfEvent()),
-                        G4RunManager::GetRunManager()->GetNumberOfThreads());
+                        G4RunManager::GetRunManager()->GetNumberOfThreads(),
+                        static_cast<long>(fHadInteractions.GetValue()));
     }
     {
         LrbTiming::Scope t_write("write");

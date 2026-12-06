@@ -50,14 +50,14 @@ inline Sample Now() {
 }
 
 inline void Mark(const char* phase, double wall_s, double cpu_s,
-                 long n_events = 0, int threads = 0) {
+                 long n_events = 0, int threads = 0, long n_had = 0) {
     const char* path = PathEnv();
     if (!path) return;
     std::lock_guard<std::mutex> lk(Mtx());
     if (FILE* f = std::fopen(path, "a")) {
         std::fprintf(f,
-            "[expLRB timing] phase=%s wall_s=%.3f cpu_s=%.3f threads=%d n_events=%ld\n",
-            phase, wall_s, cpu_s, threads, n_events);
+            "[expLRB timing] phase=%s wall_s=%.3f cpu_s=%.3f threads=%d n_events=%ld n_had=%ld\n",
+            phase, wall_s, cpu_s, threads, n_events, n_had);
         std::fclose(f);
     }
 }

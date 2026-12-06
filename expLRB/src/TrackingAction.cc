@@ -1,6 +1,7 @@
 #include "TrackingAction.hh"
 #include "BioTrackInformation.hh"
 #include "ScoringProfile.hh"
+#include "RunAction.hh"
 
 #include "G4Track.hh"
 #include "G4TrackingManager.hh"
@@ -8,6 +9,7 @@
 #include "G4ParticleDefinition.hh"
 #include "G4TrackVector.hh"
 #include "G4AnalysisManager.hh"
+#include "G4RunManager.hh"
 #include "G4SystemOfUnits.hh"
 #include <cstdlib>
 
@@ -46,6 +48,8 @@ void TrackingAction::PreUserTrackingAction(const G4Track* track) {
 
     // Z-координата рождения частиц, рожденных в адронных реакциях
     if (creator && creator->GetProcessType() == fHadronic) {
+        if (auto* ra = static_cast<const RunAction*>(G4RunManager::GetRunManager()->GetUserRunAction()))
+            ra->AddHadInteraction();
         const int idx = ActiveHistIndex("HadronVertexZ");
         if (idx >= 0) G4AnalysisManager::Instance()->FillH1(idx, track->GetVertexPosition().z() / CLHEP::mm);
     }

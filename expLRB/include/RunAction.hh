@@ -27,6 +27,12 @@ public:
         fEdepHad += edepHad;
     }
 
+    // Objective hadronic-activity counter: number of tracks created by a hadronic
+    // process (same criterion as the HadronVertexZ fill). Thread-local accumulable,
+    // merged by G4AccumulableManager at EndOfRun; reported in the "calc" timing line.
+    void AddHadInteraction(G4double n = 1.0) const noexcept { fHadInteractions += n; }
+    [[nodiscard]] G4double GetHadInteractions() const noexcept { return fHadInteractions.GetValue(); }
+
     // Dynamic per-fragment (Z,A) vectors backing the BioData *vector* branches
     // (Frag_Z/Frag_A/Frag_Edep/Frag_EdepDelta/Frag_Ions). Filled once per event.
     void SetFragments(const std::vector<int>& z, const std::vector<int>& a,
@@ -54,6 +60,7 @@ private:
 
     G4Accumulable<G4double> fEdepEM{0.0};
     G4Accumulable<G4double> fEdepHad{0.0};
+    mutable G4Accumulable<G4double> fHadInteractions{0.0};
 
     // Phase-timing (see LrbTiming.hh): wall+cpu span BeginOfRunAction -> EndOfRunAction.
     LrbTiming::Sample fRunStart{};
