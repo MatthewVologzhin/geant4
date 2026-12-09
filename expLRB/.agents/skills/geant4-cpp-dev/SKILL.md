@@ -46,4 +46,4 @@ description: Разработка, отладка, настройка физик
 
 
 ## Timing (2026-12-09)
-- `include/LrbTiming.hh`: wall+CPU+threads+n_had phases (EXP_LRB_TIMING). See AGENTS.md status section. `physics_init` is timed in `PhysicsList::ConstructProcess`.
+- `include/Timing.hh`: wall+CPU+threads+n_had phases (EXP_LRB_TIMING). See AGENTS.md status section. `physics_init` is timed in `PhysicsList::ConstructProcess`.

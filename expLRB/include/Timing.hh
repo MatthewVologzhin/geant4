@@ -1,4 +1,4 @@
-// LrbTiming.hh — phase timers for expLRB (no physics impact).
+// Timing.hh — phase timers for expLRB (no physics impact).
 //
 // Measures, per phase, BOTH:
 //   * wall_s  — elapsed wall-clock time (CLOCK_MONOTONIC-like: steady_clock);
@@ -29,7 +29,7 @@
 #include <ctime>
 #include <mutex>
 
-namespace LrbTiming {
+namespace Timing {
 
 inline const char* PathEnv() {
     const char* p = std::getenv("EXP_LRB_TIMING");
@@ -82,4 +82,4 @@ private:
     Sample fStart;
 };
 
-}  // namespace LrbTiming
+}  // namespace Timing

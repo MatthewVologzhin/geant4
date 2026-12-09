@@ -4,7 +4,7 @@
 #include "RunAction.hh"
 #include "RunMessenger.hh"
 #include "ScoringProfile.hh"
-#include "LrbTiming.hh"
+#include "Timing.hh"
 #include "G4Threading.hh"
 
 #include "G4RunManagerFactory.hh"
@@ -170,7 +170,7 @@ int main(int argc, char** argv)
     auto* detector = new DetectorConstruction();
     runManager->SetUserInitialization(detector);
     {
-        LrbTiming::Scope t_phys("physics_ctor", 0, G4RunManager::GetRunManager()->GetNumberOfThreads());
+        Timing::Scope t_phys("physics_ctor", 0, G4RunManager::GetRunManager()->GetNumberOfThreads());
         runManager->SetUserInitialization(new PhysicsList());
     }
     runManager->SetUserInitialization(new ActionInitialization(detector));
@@ -203,7 +203,7 @@ int main(int argc, char** argv)
         }
         G4cout << "=== [expLRB] Batch mode: executing " << macroFile << " ===" << G4endl;
         {
-            LrbTiming::Scope t_total("total", 0, G4RunManager::GetRunManager()->GetNumberOfThreads());
+            Timing::Scope t_total("total", 0, G4RunManager::GetRunManager()->GetNumberOfThreads());
             UImanager->ApplyCommand("/control/execute " + G4String(macroFile));
         }
     }

@@ -5,7 +5,7 @@
 #include "DetectorConstruction.hh"
 #include "BioDetectorConstruction.hh"
 #include "ScoringProfile.hh"
-#include "LrbTiming.hh"
+#include "Timing.hh"
 
 #include "G4AnalysisManager.hh"
 #include "G4AccumulableManager.hh"
@@ -113,7 +113,7 @@ RunAction::~RunAction() = default;
 
 void RunAction::BeginOfRunAction(const G4Run* run)
 {
-    fRunStart = LrbTiming::Now();
+    fRunStart = Timing::Now();
     G4AccumulableManager::Instance()->Reset();
 
     auto* analysis = G4AnalysisManager::Instance();
@@ -131,14 +131,14 @@ void RunAction::EndOfRunAction(const G4Run* run)
 
     auto* analysis = G4AnalysisManager::Instance();
     if (IsMaster()) {
-        const LrbTiming::Sample e = LrbTiming::Now();
-        LrbTiming::Mark("calc", e.wall - fRunStart.wall, e.cpu - fRunStart.cpu,
+        const Timing::Sample e = Timing::Now();
+        Timing::Mark("calc", e.wall - fRunStart.wall, e.cpu - fRunStart.cpu,
                         static_cast<long>(run->GetNumberOfEvent()),
                         G4RunManager::GetRunManager()->GetNumberOfThreads(),
                         static_cast<long>(fHadInteractions.GetValue()));
     }
     {
-        LrbTiming::Scope t_write("write");
+        Timing::Scope t_write("write");
         analysis->Write();
         analysis->CloseFile();
     }

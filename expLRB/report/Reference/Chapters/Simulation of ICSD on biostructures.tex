@@ -1,0 +1,95 @@
+\newpage
+\section{Simulation of ICSD on biostructures}
+
+\addcontentsline{toc}{subsection}{Problem Statement}
+\subsection*{Problem Statement}
+
+While the validation of Geant4-DNA physics lists against experimental nanodosimetry data provides confidence in the accuracy of the track structure models, the ultimate goal of computational radiobiology is to assess radiation damage within actual biological targets. 
+
+In typical Monte Carlo simulations, biological cells are often approximated as homogeneous volumes of liquid water at a standard density of $1.0 \text{ g/cm}^3$. However, real sub-cellular structures—such as proteins, nucleic acids, and lipid membranes—are highly compacted and possess a significantly higher physical density than bulk water. To more accurately estimate the localized energy deposition and the resulting Ionisation Cluster Size Distribution (ICSD) inside these critical targets, it is necessary to adjust the physical density of the medium to reflect the highly packed nature of biological macromolecules.
+
+In this study, the biological structures are modeled using water as the base material, but its density is artificially increased to $1.407 \text{ g/cm}^3$. This value effectively accounts for the average mass density of typical dry proteins and dense biological complexes. The objective of this section is to simulate the ICSD produced by various ions (protons, deuterons, $\alpha$, ${}^6$Li, ${}^7$Li, ${}^{12}$C, and ${}^{20}$Ne) at a specific therapeutic energy of 1 MeV/u directly within the effective volumes of key sub-cellular structures. This approach allows us to quantify the complexity of the damage induced by high-LET (Linear Energy Transfer) particles at the fundamental biological level.
+
+\vspace{0.5cm}
+\addcontentsline{toc}{subsection}{Sub-cellular structures}
+\subsection*{Sub-cellular structures}
+
+To evaluate the ICSD, four distinct sub-cellular structures were selected based on their critical roles in cellular function and survival. To optimize computational efficiency while preserving the accurate mass-thickness and geometric cross-section of the targets, these complex biological macromolecules were approximated using standard Geant4 geometric primitives (such as solid cylinders, hollow tubes, and spheres). Complex CAD-based geometries require significantly more computational overhead for boundary crossing calculations, whereas simple primitives capture the exact stochastics of energy deposition required for ICSD analysis.
+
+The four structures investigated are:
+\begin{itemize}
+    \item \textbf{Cytoskeleton (Microtubule segment):} The cytoskeleton provides structural support to the cell and is essential for intracellular transport and cell division. Microtubules are hollow cylindrical structures. In our model, a short segment of a microtubule is represented as a hollow tube.
+    \item \textbf{NMDA receptor:} The N-methyl-D-aspartate (NMDA) receptor is a crucial transmembrane ion channel protein found in nerve cells, vital for synaptic plasticity and memory function. It is modeled as an elongated solid cylinder traversing the cell membrane.
+    \item \textbf{Histone:} Histones are highly alkaline proteins found in eukaryotic cell nuclei that package and order the DNA into structural units called nucleosomes. Due to its compact, globular nature, the histone core is modeled as a small solid primitive.
+    \item \textbf{Ribosome:} Ribosomes are large, dense macromolecular complexes responsible for protein synthesis (translation). Due to its substantial size compared to other selected proteins, it is modeled as a large solid primitive.
+\end{itemize}
+
+The geometric parameters applied in the Geant4 application to construct these biological targets are summarized in Table \ref{tab:biostructures}.
+
+\begin{table}[H]
+    \centering
+    \caption{Geometric parameters and density configurations used for modeling the selected sub-cellular structures in Geant4-DNA.}
+    \vspace{0.2cm}
+    \begin{tabular}{l l c c c c}
+        \toprule
+        \textbf{Structure} & \textbf{Geom. Primitive} & \textbf{Inner Radius} & \textbf{Outer Radius} & \textbf{Height} & \textbf{Density} \\
+        \midrule
+        Cytoskeleton & Hollow Tube & $7.5$ nm & $12.5$ nm & $8.0$ nm & $1.407 \text{ g/cm}^3$ \\
+        NMDA receptor & Solid Cylinder & $0.0$ nm & $4.0$ nm & $18.0$ nm & $1.407 \text{ g/cm}^3$ \\
+        Histone & Solid Sphere & $0.0$ nm & $2.5$ nm & -- & $1.407 \text{ g/cm}^3$ \\
+        Ribosome & Solid Sphere & $0.0$ nm & $12.5$ nm & -- & $1.407 \text{ g/cm}^3$ \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:biostructures}
+\end{table}
+
+
+\addcontentsline{toc}{subsection}{Results}
+\subsection*{Results}
+
+The simulated Ionisation Cluster Size Distributions (ICSD) for the aforementioned sub-cellular structures irradiated by various ions at an energy of 1 MeV/u are presented below.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\linewidth, trim={0.45cm 0 2.01cm 0}, clip]{Plots/ICSD of Cytoskeleton at energy E=1 MeV-u.pdf}
+        \caption{ICSD of Cytoskeleton at energy $E=1$~MeV/u}
+        \label{fig:ICSD_Cytoskeleton}
+    \end{subfigure}
+    \hspace{0.05cm}
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\linewidth, trim={0.45cm 0 2.01cm 0}, clip]{Plots/ICSD of Histone at energy E=1 MeV-u.pdf}
+        \caption{ICSD of Histone at energy $E=1$~MeV/u}
+        \label{fig:ICSD_Histone}
+    \end{subfigure}
+    
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\linewidth, trim={0.45cm 0 2.01cm 0}, clip]{Plots/ICSD of NMDA at energy E=1 MeV-u.pdf}
+        \caption{ICSD of NMDA receptor at energy $E=1$~MeV/u}
+        \label{fig:ICSD_NMDA}
+    \end{subfigure}
+    \hspace{0.05cm}
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\linewidth, trim={0.45cm 0 2.01cm 0}, clip]{Plots/ICSD of Ribosome at energy E=1 MeV-u.pdf}
+        \caption{ICSD of Ribosome at energy $E=1$~MeV/u}
+        \label{fig:ICSD_Ribosome}
+    \end{subfigure}
+\end{figure}
+
+\subsubsection*{Analysis of Biological ICSD}
+
+The simulated distributions clearly demonstrate the dramatic impact that both the particle's atomic number ($Z$) and the target's physical dimensions have on the degree of ionisation clustering. The \textit{most probable cluster size} ($N_{max}$) serves as an excellent indicator of the localized damage severity.
+
+\begin{itemize}
+    \item \textbf{Impact of Particle Type (LET effect):} Across all four targets, keeping the specific energy constant at 1 MeV/u, an increase in the mass and charge of the primary ion leads to an extreme shift of the ICSD towards higher values. For instance, in the Cytoskeleton (Fig. \ref{fig:ICSD_Cytoskeleton}), the most probable cluster size is $N_{max} = 10$ for protons, but it increases drastically to $N_{max} = 362$ for ${}^{12}$C, and reaches an enormous $N_{max} = 779$ for ${}^{20}$Ne. This vividly illustrates the concept of Relative Biological Effectiveness (RBE) of heavy ions: a single ${}^{20}$Ne ion traversing a microtubule segment completely shatters the molecular structure by inducing nearly 800 ionisations in a nanometric space, almost guaranteeing irreversible denaturation of the protein.
+    
+    \item \textbf{Impact of Target Volume:} By comparing the different biological structures, we observe the volume-dependence of the ICSD. The Histone (Fig. \ref{fig:ICSD_Histone}), being the smallest structure ($R_{out} = 2.5$ nm), exhibits the lowest cluster sizes overall, with $N_{max} = 3$ for protons and $N_{max} = 300$ for ${}^{20}$Ne. Conversely, the Ribosome (Fig. \ref{fig:ICSD_Ribosome}) represents the largest target mass. Consequently, it absorbs significantly more energy from the track core, leading to $N_{max} = 27$ for protons and an astonishing $N_{max} = 1986$ for ${}^{20}$Ne. 
+    
+    \item \textbf{Isotope comparison:} Interestingly, comparing the two Lithium isotopes (${}^6$Li and ${}^7$Li) at the same specific energy (1 MeV/u) shows that their macroscopic track structures and resulting cluster sizes are remarkably similar. For the NMDA receptor (Fig. \ref{fig:ICSD_NMDA}), $N_{max} = 82$ for ${}^6$Li and $N_{max} = 87$ for ${}^7$Li. The minor differences are primarily attributed to the slightly different velocities and corresponding delta-ray spectra.
+\end{itemize}
+
+\subsubsection*{Future Outlook: Implementing BEB Cross-Sections}
+
+While scaling the density of liquid water to $1.407 \text{ g/cm}^3$ provides a realistic approximation of the mass-stopping power within biological targets, it is still a simplification. Biological macromolecules are composed of Carbon, Nitrogen, Oxygen, Phosphorus, and Sulfur, which have different electronic shell structures and ionisation potentials compared to the $H_2O$ molecule. 
+
+The results obtained in this section establish a highly robust baseline. Future research within the framework of this project will focus on evaluating how these baseline ICSD values change when the explicit ionisation cross-sections of actual biomolecules are used instead of scaled water. Such molecular-specific cross-sections can be analytically calculated using the Binary Encounter Bethe (BEB) model. Comparing the current high-density water approximations against future BEB-derived biological cross-sections will definitively reveal the necessity (or lack thereof) of implementing molecule-specific material tracking in Geant4-DNA for advanced radiobiology.

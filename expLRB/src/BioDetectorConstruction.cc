@@ -17,7 +17,7 @@
 #include "G4ProductionCuts.hh"
 #include "G4Region.hh"
 #include "CellPacker.hh"
-#include "LrbTiming.hh"
+#include "Timing.hh"
 #include "DetectorConstruction.hh"
 #include <sstream>
 
@@ -210,7 +210,7 @@ void BioDetectorConstruction::Construct(G4LogicalVolume* logicalMotherVolume)
         new G4PVPlacement(nullptr, G4ThreeVector(), fLogicCytoplasm, "phys_cytoplasm", fLogicCell, false, 0, false);
 
         {
-        LrbTiming::Scope t_pack("packing");
+        Timing::Scope t_pack("packing");
         const double cellRadius = static_cast<G4Orb*>(fLogicCell->GetSolid())->GetRadius();
         auto positions = CellPacker::GeneratePositions(*layer.size, cellRadius, *layer.nCells, 5000);
         fActualCellCount = positions.size();

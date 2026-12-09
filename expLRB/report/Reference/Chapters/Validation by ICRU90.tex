@@ -1,0 +1,177 @@
+\newpage
+\section{ICRU90 validation}
+
+\addcontentsline{toc}{subsection}{Problem Statement}
+\subsection*{Problem Statement}
+
+Before investigating the nanometric pattern of energy deposition (such as ionisation clustering) induced by ionizing radiation, it is absolutely essential to ensure that the macroscopic transport parameters of the primary particles are simulated accurately. The macroscopic behavior of a particle traversing a medium is governed by continuous energy loss and multiple scattering, which dictate its penetration depth and the amount of energy deposited per unit path length. 
+
+If a Monte Carlo simulation fails to correctly reproduce basic macroscopic observables—such as the rate of energy loss or the total range of a particle—any subsequent nanodosimetric calculations or biological damage estimations will be inherently flawed. Therefore, the primary problem addressed in this section is the systematic validation of the Geant4-DNA physical models against internationally recognized standard reference data. By comparing the simulated macroscopic quantities against the gold-standard data, we can identify the limits of applicability (especially at low energies) for each Geant4 electromagnetic physics constructor.
+
+
+\addcontentsline{toc}{subsection}{Physics Lists in Geant4}
+\subsection*{Physics Lists in Geant4}
+Geant4 provides the capability to simulate various processes, including particle transport, electromagnetic and hadronic interactions, decay, and optical phenomena. For any given task, a specific set of particles and processes, described by a collection of models, must be selected. Such a combination is referred to as a \textit{physics list}.\par
+In the context of this study, the focus is on electromagnetic (EM) physics lists, as they enable the modeling of ionization processes, which are the primary source of delta-electrons.\par
+Among the available electromagnetic physics lists, the following five are investigated in this work: EM Standard Option 4 and DNA Options 2, 4, 6, and 8. This selection is based on the following reasons:
+\begin{enumerate}
+    \item To confirm the necessity of developing dedicated DNA physics lists: standard physics lists (e.g., EM Standard Option 4) are currently not adapted to model ionization losses at extremely low energies and small spatial scales event-by-event.
+    \item To evaluate and compare the simulation quality offered by different DNA physics lists across different ions and energy regimes.
+\end{enumerate}\par
+The distinction between the proposed physics lists lies not only in the different models and applicable particles but also in the fundamental approach upon which the EM Standard and DNA lists are based. EM Standard physics lists are developed based on the \textit{Condensed History} approach, which groups many small energy-loss collisions into single macroscopic steps. Conversely, DNA physics lists rely on the \textit{Detailed Track Structure} approach, simulating every single interaction (ionization, excitation, elastic scattering) down to the electron-volt scale.\par
+Let us examine the content of these physics lists in greater detail. The models used in EM Standard physics lists are presented in Table \ref{tab:Standard_models}. The corresponding models used in DNA physics lists (Options 2, 4, 6, and 8) incorporate specific analytical and semi-empirical cross-sections tailored for liquid water.
+
+\begin{table}[H]
+    \centering
+    \caption{Summary of electromagnetic models utilized in the EM Standard Option 4 physics list for ion transport.}
+    \vspace{0.2cm}
+    % Использование m{} вместо p{} обеспечивает центрирование по вертикали
+    \begin{tabular}{>{\centering\arraybackslash}m{4.5cm} >{\centering\arraybackslash}m{5.5cm} >{\centering\arraybackslash}m{4.5cm}}
+        \toprule
+        \textbf{Model} & \textbf{Applicability (Particle \& Energy)} & \textbf{Based on Data / Theory} \\
+        \midrule
+        \textit{G4BetheBlochModel} & Default high-energy model for protons and heavy ions ($> 2$ MeV/u) & Bethe-Bloch theory with Barkas and Bloch corrections \\
+        \addlinespace
+        \textit{G4LindhardSorensenModel} & Heavy ions ($Z > 2$) at high energies & ICRU73 \& ICRU90 \\
+        \addlinespace
+        \textit{G4BraggModel} & Protons ($< 2$ MeV) and backup for all ions (incorporates effective charge) & ICRU90 \& PSTAR \\
+        \addlinespace
+        \textit{G4BraggIonModel} & Alpha particles ($< 2$ MeV/u) & ICRU90 \& ASTAR \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:Standard_models}
+\end{table}
+
+\addcontentsline{toc}{subsection}{ICRU90 Reference Data and Physical Quantities}
+\subsection*{ICRU90 Reference Data and Physical Quantities}
+
+ICRU Report 90 \cite{icru90} (Key Data for Ionizing-Radiation Dosimetry) provides the internationally recognized quantitative standard for the transport of protons, alpha particles, ${}^{12}$C ions, electrons, and positrons in key materials: air, graphite, and liquid water. \par
+Because Geant4-DNA is explicitly developed for radiobiology, liquid water is used as the primary surrogate for biological tissue. Therefore, all validations in this section are performed exclusively in liquid water.\footnote{While the current focus is on liquid water, it is expected that future developments in Geant4-DNA will include cross-sections for other biological molecules such as DNA backbones or proteins.}
+
+To comprehensively validate the macroscopic transport of ions in Geant4, three fundamental physical quantities defined by ICRU90 were extracted and compared:
+
+\begin{enumerate}
+    \item \textbf{Electronic Stopping Power ($S_{el}/\rho$):} The mean energy lost by a charged particle per unit path length due to inelastic collisions (ionizations and excitations) with atomic electrons, divided by the density of the medium. It is expressed as:
+    \begin{equation}
+        \frac{S_{el}}{\rho} = \frac{1}{\rho} \left(\frac{dE}{dl}\right)_{el}
+    \end{equation}
+    \item \textbf{CSDA Range ($R_{csda}$):} The Continuous-Slowing-Down Approximation range is the theoretical path length a particle would travel if it continuously lost energy at a rate given by the stopping power. It is calculated by integrating the reciprocal of the total stopping power from the initial energy $T_0$ down to zero:
+    \begin{equation}
+        R_{csda} = \int_{0}^{T_0} \frac{1}{S(T)} dT
+    \end{equation}
+    \item \textbf{Detour Factor ($D$):} The ratio of the mean projected penetration depth (along the initial direction of motion) to the CSDA range. Since particles undergo multiple elastic scattering (which deflects their trajectory), the actual penetration depth is less than the total path length. A detour factor close to 1 implies straight-line transport, while a drop in the detour factor highlights the increasing importance of elastic scattering at low energies.
+\end{enumerate}
+
+
+\addcontentsline{toc}{subsection}{Results}
+\subsection*{Results}
+
+In the following figures, the simulated data from Geant4 EM Standard Option 4 and DNA Options (2, 4, 6, and 8) are compared against the ICRU90 reference data. \textbf{Note on graphical representation:} If only one DNA option (e.g., DNA Opt2) is depicted in a plot, it signifies that the curves for the other DNA options (Opt4, Opt6, Opt8) perfectly coincide with it. If multiple DNA options are explicitly shown, it indicates a measurable divergence between the track structure models. The bottom panels of all graphs show the relative residual error $\eta = 1 - \text{Geant4}/\text{Exp}$.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\linewidth, trim={0.7cm 0 2.0cm 0}, clip]{Plots/SP_proton.pdf}
+        \caption{Electronic Stopping power for proton}
+        \label{fig:SP_proton}
+    \end{subfigure}
+    \hspace{0.05cm}
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth, trim={0.7cm 0 2.0cm 0}, clip]{Plots/SP_alpha.pdf}
+        \caption{Electronic Stopping power for alpha}
+        \label{fig:SP_alpha}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth, trim={0.7cm 0 2.0cm 0}, clip]{Plots/SP_C12.pdf}
+        \caption{Electronic Stopping power for ${}^{12}$C}
+        \label{fig:SP_C12}
+    \end{subfigure}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\linewidth, trim={0.7cm 0 2.0cm 0}, clip]{Plots/Range_proton.pdf}
+        \caption{Range for proton}
+        \label{fig:Range_proton}
+    \end{subfigure}
+    \hspace{0.05cm}
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth, trim={0.7cm 0 2.0cm 0}, clip]{Plots/Range_alpha.pdf}
+        \caption{Range for alpha}
+        \label{fig:Range_alpha}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth, trim={0.7cm 0 2.0cm 0}, clip]{Plots/Range_C12.pdf}
+        \caption{Range for ${}^{12}$C}
+        \label{fig:Range_C12}
+    \end{subfigure}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\linewidth, trim={0.7cm 0 2.0cm 0}, clip]{Plots/Detour_proton.pdf}
+        \caption{Detour factor for proton}
+        \label{fig:DF_proton}
+    \end{subfigure}
+    \hspace{0.05cm}
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth, trim={0.7cm 0 2.0cm 0}, clip]{Plots/Detour_alpha.pdf}
+        \caption{Detour factor for alpha}
+        \label{fig:DF_alpha}
+    \end{subfigure}
+\end{figure}
+
+\subsubsection*{Analysis of Macroscopic Validation}
+
+The validation results highlight a fundamental difference between the Condensed History (Standard) and Track Structure (DNA) approaches. \textbf{STD Option 4} directly utilizes parameterized tables from ICRU databases (as outlined in Table \ref{tab:Standard_models}). Consequently, for almost all ions and quantities, STD Opt4 perfectly aligns with the ICRU90 reference curve (the residual $\eta \approx 0$). Conversely, \textbf{Geant4-DNA options} compute energy loss dynamically based on individual interaction cross-sections (first-principles approach). Comparing DNA options to ICRU90 tests the macroscopic accuracy of these microscopic cross-sections.
+
+\begin{itemize}
+    \item \textbf{Protons:} For the electronic stopping power (Fig. \ref{fig:SP_proton}), DNA options generally show good agreement above $10^{-2}$ MeV. However, DNA Opt8 shows a slight systematic underestimation at higher energies compared to Opt2/Opt4. The range (Fig. \ref{fig:Range_proton}) is accurately reproduced by all models. The detour factor (Fig. \ref{fig:DF_proton}) reveals that while STD Opt4 accurately handles multiple scattering down to low energies, the DNA models begin to underestimate the detour factor below $10^{-2}$ MeV, indicating overly aggressive elastic scattering cross-sections at the extreme low-energy limit.
+    
+    \item \textbf{Alpha particles:} Stopping power and range (Fig. \ref{fig:SP_alpha}, \ref{fig:Range_alpha}) are highly accurate for DNA options down to $10^{-1}$ MeV/u. Below this threshold, the DNA models overestimate the stopping power by up to 10\%, resulting in a slight underestimation of the range. The detour factor (Fig. \ref{fig:DF_alpha}) follows the same trend as protons, where DNA options struggle at extremely low energies ($<10^{-2}$ MeV/u).
+    
+    \item \textbf{Carbon (${}^{12}$C):} The stopping power for carbon (Fig. \ref{fig:SP_C12}) reveals significant limitations in the current DNA cross-sections for heavy ions. Below $10^{-1}$ MeV/u, the DNA options severely underestimate the stopping power (residual reaching -0.6). Consequently, because the simulated carbon ion loses energy too slowly, its simulated range (Fig. \ref{fig:Range_C12}) is severely overestimated at low energies. STD Opt4, relying on empirical tables, avoids this issue entirely.
+\end{itemize}
+
+A summary of the physics lists performance regarding macroscopic validation is provided in Table \ref{tab:icru90_summary}.
+
+\begin{table}[H]
+    \centering
+    \footnotesize % Уменьшаем размер текста для всей таблицы
+    \setlength{\tabcolsep}{3pt} % Сужаем горизонтальные отступы между колонками
+    \caption{Summary of physics lists performance regarding ICRU90 macroscopic validation. (DNA options behave similarly to each other for alpha and carbon; Opt2 is listed as the representative default).}
+    \vspace{0.2cm}
+    % Задаем 3-й и 4-й колонкам гибкую ширину X, но распределяем ее: 
+    % 3-я колонка будет чуть уже, а 4-я — шире (коэффициенты 0.7 и 1.3)
+    \begin{tabularx}{\textwidth}{l l >{\hsize=0.7\hsize\raggedright\arraybackslash}X >{\hsize=1.3\hsize\raggedright\arraybackslash}X} 
+        \toprule
+        \textbf{Ion} & \textbf{Physical Quantity} & \textbf{Best Performing List} & \textbf{Major Discrepancies} \\
+        \midrule
+        \multirow{3}{*}{\textbf{Proton}} & Stopping Power & STD Opt4, DNA Opt2/4/6 & DNA Opt8 (slight deviation at high E) \\
+        \addlinespace[3pt]
+        & Range & All models perform well & -- \\
+        \addlinespace[3pt]
+        & Detour Factor & STD Opt4 & DNA Options (underestimate at $<10^{-2}$~MeV) \\
+        \midrule
+        \multirow{3}{*}{\textbf{Alpha}} & Stopping Power & STD Opt4 & DNA Options (overestimate at $<10^{-2}$~MeV/u) \\
+        \addlinespace[3pt]
+        & Range & STD Opt4 & DNA Options (slight underestimate at low E) \\
+        \addlinespace[3pt]
+        & Detour Factor & STD Opt4 & DNA Options (underestimate at $<10^{-2}$~MeV/u) \\
+        \midrule
+        \multirow{2}{*}{\textbf{${}^{12}$C}} & Stopping Power & STD Opt4 & DNA Options (severe underestimate at $<10^{-1}$~MeV/u) \\
+        \addlinespace[3pt]
+        & Range & STD Opt4 & DNA Options (severe overestimate at $<10^{-1}$~MeV/u) \\
+        \bottomrule
+    \end{tabularx}
+    \label{tab:icru90_summary}
+\end{table}
+
+\textbf{Conclusion:} For macroscopic transport (dose deposition depth, total range), \textbf{STD Option 4} remains the most reliable choice across all energy ranges due to its direct reliance on ICRU data. However, \textbf{Geant4-DNA} models maintain an acceptable macroscopic accuracy for protons and alphas at therapeutic energies ($> 1$ MeV/u), which justifies their use for nanodosimetry. Caution must be applied when using current DNA physics lists for heavy ions like ${}^{12}$C at very low energies (the Bragg peak Bragg/fragmentation tail), as the underlying cross-sections currently lead to measurable macroscopic transport errors.

@@ -4,7 +4,7 @@
 #include "G4UserRunAction.hh"
 #include "G4Accumulable.hh"
 #include "globals.hh"
-#include "LrbTiming.hh"
+#include "Timing.hh"
 #include <memory>
 #include <vector>
 
@@ -62,8 +62,8 @@ private:
     G4Accumulable<G4double> fEdepHad{0.0};
     mutable G4Accumulable<G4double> fHadInteractions{0.0};
 
-    // Phase-timing (see LrbTiming.hh): wall+cpu span BeginOfRunAction -> EndOfRunAction.
-    LrbTiming::Sample fRunStart{};
+    // Phase-timing (see Timing.hh): wall+cpu span BeginOfRunAction -> EndOfRunAction.
+    Timing::Sample fRunStart{};
 
     std::vector<int>    fFragZ, fFragA, fFragIons;
     std::vector<double> fFragEdep, fFragEdepDelta;

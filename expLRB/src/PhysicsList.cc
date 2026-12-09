@@ -1,7 +1,7 @@
 // PhysicsList.cc
 #include "PhysicsList.hh"
 #include "PhysicsListMessenger.hh"
-#include "LrbTiming.hh"
+#include "Timing.hh"
 #include "G4RunManager.hh"
 
 #include "G4DecayPhysics.hh"
@@ -178,7 +178,7 @@ void PhysicsList::ConstructParticle()
 
 void PhysicsList::ConstructProcess()
 {
-    LrbTiming::Scope t_physinit("physics_init", 0, G4RunManager::GetRunManager()->GetNumberOfThreads());
+    Timing::Scope t_physinit("physics_init", 0, G4RunManager::GetRunManager()->GetNumberOfThreads());
     // Вызывается строго во время /run/initialize после всех PreInit-команд макроса.
     G4EmParameters::Instance()->SetLowestElectronEnergy(fLowestElectronEnergy);
     G4ProductionCutsTable::GetProductionCutsTable()->SetEnergyRange(100.0 * eV, 100.0 * GeV);

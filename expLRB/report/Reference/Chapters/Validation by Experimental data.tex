@@ -1,0 +1,124 @@
+\newpage
+\section{Validation by Experimental data}
+\addcontentsline{toc}{subsection}{Problem Statement}
+\subsection*{Problem statement}
+
+The accurate assessment of radiation-induced biological damage, particularly in the context of hadron therapy and space radiobiology, requires a transition from the macroscopic concept of absorbed dose to the microscopic characterization of particle tracks. While the absorbed dose quantifies the mean energy imparted to a macroscopic mass, it fails to capture the highly stochastic nature of energy deposition events at the scale of sub-cellular structures, such as the DNA molecule (approximately 2 nm in diameter) or nucleosomes (around 10 nm). 
+
+The key to understanding the relative biological effectiveness (RBE) of light and heavy ions lies in their track structure---the spatial distribution of inelastic interactions (ionisations and excitations) produced by the primary particle and its secondary electrons ($\delta$-rays). Since biological responses, such as clustered double-strand breaks (DSBs), are triggered by multiple ionisation events occurring in close spatial proximity, validating Monte Carlo codes like Geant4-DNA at the nanometric scale is of utmost importance.
+
+The problem addressed in this section is the systematic validation of various Geant4-DNA electromagnetic physics constructors (specifically DNA Option 2, Option 4, Option 6, and Option 8) against experimental nanodosimetry data. Since direct measurement of ionisation clusters in liquid water at the nanometer scale is currently technologically impossible, experimental data are obtained using macroscopic volumes of low-pressure tissue-equivalent gases (such as propane) which simulate nanometric volumes of liquid water. Therefore, the Geant4-DNA simulations must accurately replicate not only the physical interactions but also the specific geometric and thermodynamic conditions of the experimental setups.
+
+\vspace{0.5cm}
+\addcontentsline{toc}{subsection}{Experimental Setups and Geometries}
+\subsection*{Experimental Setups and Geometries}
+
+To perform a comprehensive validation, the Geant4-DNA simulations were tailored to replicate two distinct experimental nanodosimetry setups. These setups utilize low-pressure propane (C$_3$H$_8$) to simulate nanometer-sized volumes of liquid water, relying on the scaling of the mean free path of ionisation.
+
+\subsubsection*{1. StarTrack Setup \cite{conte2012}}
+The StarTrack apparatus, installed at the Legnaro National Laboratories of INFN (LNL-INFN), is based on a single-electron counting technique. The detector features an almost wall-less cylindrical target volume. In the experimental conditions, the chamber is filled with propane gas at a pressure of 3 mbar. At this specific pressure, the physical dimensions of the cylindrical target volume (3.7 mm in diameter and height) correspond to a mass thickness of about 2 $\mu$g/cm$^2$. Applying the density scaling to liquid water (density 1 g/cm$^3$), this macroscopic gas volume effectively simulates a nanometric cylinder of liquid water exactly \textbf{20 nm in diameter and 20 nm in height}. This dimension is comparable to the size of a chromatin fiber. The StarTrack setup measures the ionisation cluster size by extracting and amplifying the secondary electrons produced by a passing primary ion using a multi-step avalanche chamber (MSAC). This geometry was explicitly modeled in Geant4 to validate the tracks of Protons, Deuterons, and Lithium ions.
+
+\subsubsection*{2. PTB Nanodosimeter Setup \cite{hilgers2017}}
+The nanodosimeter developed at the Physikalisch-Technische Bundesanstalt (PTB) operates on a different principle: positive ion counting. The interaction region is located between the electrodes of a parallel plate capacitor filled with propane gas at a lower pressure of 1.2 mbar. Instead of extracting electrons, this setup extracts the positive ions created in the target gas towards a secondary electron multiplier. At 1.2 mbar, utilizing the appropriate scaling factors for the ionisation cross-sections of propane relative to water, the effective size of the target volume is equivalent to a liquid water cylinder with a diameter of $D \approx 2.3$ nm and a height of $H \approx 6.1$ nm. This extremely small volume perfectly matches the dimensions of a \textbf{short DNA segment} (approximately two turns of the DNA double helix). The PTB geometry was modeled in Geant4 to validate the highly dense tracks of 1 MeV/u Alpha particles and 7.33 MeV/u $^{12}$C ions.
+
+\vspace{0.5cm}
+\addcontentsline{toc}{subsection}{Ionisation cluster size distribution (ICSD)}
+\subsection*{Ionisation cluster size distribution (ICSD)}
+The Ionisation Cluster Size Distribution (ICSD) is the fundamental observable in experimental nanodosimetry and a critical metric for evaluating radiation quality. Mathematically, the ICSD is represented as a discrete probability distribution, $P_\nu(Q, d)$, which defines the probability that exactly $\nu$ ionisation events are created within a specified target volume $V$ by a single primary particle of radiation quality $Q$ (defined by its mass, charge, and velocity) passing at an impact parameter $d$ from the center of the volume.
+
+By definition, the sum of all probabilities must equal unity:
+\begin{equation}
+    \sum_{\nu=0}^{\infty} P_\nu(Q, d) = 1
+\end{equation}
+
+The cluster size $\nu$ acts as a surrogate for the complexity of initial DNA damage. For instance, an event with $\nu = 1$ or $\nu = 2$ might correspond to simple, easily repairable single-strand breaks (SSBs). However, events with $\nu \ge 3$ within a 2 nm target are strongly correlated with the induction of clustered DNA lesions and lethal double-strand breaks (DSBs), which are notoriously difficult for cellular repair mechanisms to process correctly.
+
+The shape of the ICSD depends heavily on the particle's track structure. It comprises two main components:
+\begin{itemize}
+    \item \textbf{Track-core region:} When the primary ion directly traverses the target volume (small impact parameter $d$), the ICSD is dominated by the primary particle's direct ionisations. The distribution typically exhibits a peak at a higher $\nu$ value, which is inversely proportional to the mean free path of ionisation ($\lambda_{ion}$) of the particle.
+    \item \textbf{Penumbra region:} When the primary ion passes outside the target volume, the ionisations inside the volume are caused exclusively by secondary electrons ($\delta$-rays). In this case, the probability $P_0$ (zero ionisations) is overwhelmingly large, and the distribution for $\nu \ge 1$ drops exponentially.
+\end{itemize}
+
+By comparing the experimental ICSD with the ICSD obtained from Geant4-DNA simulations, we can rigorously test the accuracy of the underlying electromagnetic cross-sections (ionisation, excitation, elastic scattering) implemented in the different physics options (Opt2, Opt4, Opt6, Opt8).
+
+\vspace{0.5cm}
+\addcontentsline{toc}{subsection}{Results}
+\subsection*{Results}
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\linewidth, trim={0.7cm 0 2.0cm 0}, clip]{Plots/Ionisation cluster size distribution of proton at energy E=20 MeV.pdf}
+        \caption{ICSD of proton at energy $E=20$~MeV}
+        \label{fig:ICSD_proton}
+    \end{subfigure}
+    \hspace{0.05cm}
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\linewidth, trim={0.7cm 0 2.0cm 0}, clip]{Plots/Ionisation cluster size distribution of deuteron at energy E=8 MeV.pdf}
+        \caption{ICSD of deuteron at energy $E=8$~MeV/u}
+        \label{fig:ICSD_deuteron}
+    \end{subfigure}
+    
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\linewidth, trim={0.7cm 0 2.0cm 0}, clip]{Plots/Ionisation cluster size distribution of alpha at energy E=1 MeV.pdf}
+        \caption{ICSD of alpha at energy $E=1$~MeV/u}
+        \label{fig:ICSD_alpha}
+    \end{subfigure}
+    \hspace{0.05cm}
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\linewidth, trim={0.7cm 0 2.0cm 0}, clip]{Plots/Ionisation cluster size distribution of Li6 at energy E=8 MeV.pdf}
+        \caption{ICSD of ${}^{7}$Li at energy $E=8$~MeV/u}
+        \label{fig:ICSD_Li6}
+    \end{subfigure}
+
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\linewidth, trim={0.6cm 0 2.0cm 0}, clip]{Plots/Ionisation cluster size distribution of Li7 at energy E=3.81 MeV.pdf}
+        \caption{ICSD of ${}^{7}$Li at energy $E=3.81$~MeV/u}
+        \label{fig:ICSD_Li7}
+    \end{subfigure}
+    \hspace{0.05cm}
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\linewidth, trim={0.6cm 0 2.0cm 0}, clip]{Plots/Ionisation cluster size distribution of C12 at energy E=7.33 MeV.pdf}
+        \caption{ICSD of ${}^{12}$C at energy $E=7.33$~MeV/u}
+        \label{fig:ICSD_Li6}
+    \end{subfigure}
+\end{figure}
+
+The simulated ICSDs for various ions were compared against experimental data from Conte et al. \cite{conte2012} and Hilgers et al. \cite{hilgers2017}.. To quantitatively evaluate the agreement between the Geant4-DNA simulations and the experimental data, a $\chi^2$ goodness-of-fit test was performed for each physics constructor (DNA Opt2, Opt4, Opt6, and Opt8). The bottom panels of the graphs display the residual parameter $\eta = 1 - \text{Geant4/Exp}$, which visually highlights the relative deviation of the Monte Carlo results from the experimental points.
+
+A summary of the statistical evaluation is presented in Table \ref{tab:icsd_summary}, identifying the best and worst performing physics options for each ion configuration.
+
+\begin{table}[H]
+    \centering
+    \caption{Summary of $\chi^2$ evaluations for ICSD simulations across different ions and experimental setups. The best and worst performing Geant4-DNA physics options are highlighted.}
+    \vspace{0.2cm}
+    \resizebox{\textwidth}{!}{
+    \begin{tabular}{l c c c c}
+        \toprule
+        \textbf{Primary Ion} & \textbf{Energy} & \textbf{Exp. Setup (Volume)} & \textbf{Best Option ($\chi^2$)} & \textbf{Worst Option ($\chi^2$)} \\
+        \midrule
+        Proton ($^1$H) & 20 MeV & StarTrack (20 nm) & \textbf{Opt4} (1.48) & Opt6 (18.00) \\
+        Deuteron ($^2$H) & 8 MeV/u & StarTrack (20 nm) & \textbf{Opt4} (2.76) & Opt6 (10.33) \\
+        Alpha ($^4$He) & 1 MeV/u & PTB (2.3 nm) & \textbf{Opt6} (4.04) & Opt4 (18.75) \\
+        Lithium ($^6$Li) & 8 MeV/u & StarTrack (20 nm) & \textbf{Opt4} (3.66) & Opt6 (47.49) \\
+        Lithium ($^7$Li) & 3.81 MeV/u & StarTrack (20 nm) & \textbf{Opt4} (38.80) & Opt6 (230.03) \\
+        Carbon ($^{12}$C) & 7.33 MeV/u & PTB (2.3 nm) & \textbf{Opt6} (3.54) & Opt4 (20.07) \\
+        \bottomrule
+    \end{tabular}
+    }
+    \label{tab:icsd_summary}
+\end{table}
+
+\subsubsection*{Analysis of Results by Ion and Geometry}
+
+\textbf{1. Light Ions in 20 nm volumes (Proton, Deuteron, Lithium):}
+Figures \ref{fig:ICSD_proton}, \ref{fig:ICSD_deuteron}, \ref{fig:ICSD_Li6}, and \ref{fig:ICSD_Li7} depict the ICSD for $H$, $D$, and $Li$ isotopes simulated inside the 20 nm StarTrack geometry. For all these ions, \textbf{DNA Option 4} demonstrates superior performance. As seen in the proton distribution (Fig. \ref{fig:ICSD_proton}), Opt4 ($\chi^2 = 1.48$) perfectly traces the experimental tail for higher cluster sizes, whereas Opt6 consistently underestimates the probability of zero-ionisation and small clusters while overestimating large cluster sizes (yielding the worst $\chi^2 = 18.00$). This trend is strongly preserved for Deuterons (Fig. \ref{fig:ICSD_deuteron}) and $^6$Li (Fig. \ref{fig:ICSD_Li6}). 
+
+In the case of the slower, more densely ionizing $^7$Li at 3.81 MeV/u (Fig. \ref{fig:ICSD_Li7}), the distribution shifts to form a distinct peak around $\nu = 9$. While all models struggle slightly to capture the exact height of the experimental peak (resulting in globally higher $\chi^2$ values), Option 4 still provides the most accurate estimation ($\chi^2 = 38.80$), whereas Option 6 severely overestimates the large cluster tail, dropping to a $\chi^2$ of 230.03. This suggests that for relatively larger nanometric volumes (20 nm) and standard light ions, the cross-sections utilized in DNA Option 4 (which represent the most detailed standard electromagnetic models in Geant4) provide the most accurate spatial distribution of delta-ray ranges and ionisation clustering.
+
+\textbf{2. Heavy/Slow Ions in 2 nm volumes (Alpha, Carbon):}
+A distinct paradigm shift is observed in Figures \ref{fig:ICSD_alpha} and the final subfigure for $^{12}$C. These simulations replicate the PTB setup, representing an ultra-small 2.3 nm volume subjected to high-LET particles. Here, \textbf{DNA Option 6} significantly outperforms all other lists. For the 1 MeV/u Alpha particle, Opt6 perfectly matches the broad distribution extending up to 40 ionisations ($\chi^2 = 4.04$). Conversely, Option 4 severely underestimates the probability of large clusters (falling into the $\eta = -0.5$ residual region), yielding a poor $\chi^2$ of 18.75. 
+
+Similarly, for the $^{12}$C ion at 7.33 MeV/u, Option 6 ($\chi^2 = 3.54$) elegantly tracks the plateau and subsequent drop-off of the experimental data up to $\nu = 45$. Option 4 ($\chi^2 = 20.07$) again drops too early, underestimating the dense clustering effect of the carbon track core. 
+
+\textbf{Conclusion on Physics Lists:}
+The results clearly indicate a geometry- and LET-dependent suitability of the Geant4-DNA physics constructors. \textbf{DNA Option 4} is highly recommended for standard proton/light-ion therapy simulations where target volumes are in the range of nucleosomes or chromatin fibers ($\sim$10--20 nm). However, for high-LET particles (like low-energy alphas and carbon ions) evaluated at the direct DNA scale ($\sim$2 nm), \textbf{DNA Option 6} is strictly necessary. Option 6 includes specifically tailored cross-sections (such as the CPA100 models) that better handle the intense, highly localized dense ionisation clouds characteristic of the track core of heavy ions, preventing the underestimation of clustered damage that occurs with Option 4.

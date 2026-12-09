@@ -1,0 +1,293 @@
+%\UseRawInputEncoding
+\documentclass[a4paper,14pt]{article} %размер бумаги устанавливаем А4, шрифт 12пунктов
+\usepackage[T2A]{fontenc}
+%\usepackage[cp1x251]{inputenc}	 %альтернативная кодировка
+\usepackage[utf8x]{inputenc} %кодировка
+\usepackage[english]{babel}%используем русский и английский языки с переносами
+\usepackage{amssymb,amsfonts,amsmath,cite,enumerate,float,indentfirst} %пакеты расширений
+\usepackage{multirow} % Для объединения ячеек по вертикали
+\usepackage{graphicx} %вставка графики
+\usepackage{amsmath} %%%%%%
+\usepackage{setspace}
+\usepackage{float}
+\usepackage{tocloft} 
+\usepackage{ragged2e}
+\usepackage{tabularx} % Обязательно добавьте это в преамбулу документа
+\usepackage{subcaption} % Графики в несколько столбцов
+
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{subfig}
+\usepackage{titlesec}     % Для настройки внешнего вида заголовков
+\usepackage{listings}
+\usepackage{color}
+\usepackage{zref-totpages} %число страниц: \ztotpages
+\usepackage[justification=centering]{caption} % выравнивание подписей картинок по центру
+\usepackage{array}
+\usepackage{mdframed}
+\usepackage{listings}       % Для форматирования блоков кода
+\usepackage{pdflscape}      % Для альбомной ориентации страницы
+\usepackage{booktabs}       % Для красивых линий в таблицах (необязательно, но улучшает вид)
+\usepackage{xcolor} 
+%\usepackage{lmodern}
+
+% Настройка стиля для листинга кода
+\lstset{
+    basicstyle=\fontsize{1pt}{1.2pt}\selectfont\ttfamily, % <<< ВОТ ГДЕ НУЖНО ИЗМЕНИТЬ РАЗМЕР ФОНТА
+    breaklines=true,           % Разрешить перенос строк
+    postbreak=\mbox{\tiny$\hookleftarrow$}, % Индикатор переноса строки
+    tabsize=2,                 % Размер табуляции
+    columns=fullflexible,      % Гибкие колонки для переноса строк
+    upquote=true,              % Использовать прямые кавычки
+    showstringspaces=false,    % Не показывать пробелы в строках
+    commentstyle=\color{gray}, % Серый цвет для комментариев
+    keywords=[1]{##},          % Использование ## для символа # (исправлено из предыдущего вопроса)
+    keywordstyle=[1]\color{blue},% Синий цвет для знака комментария
+    language=bash,             % Подсветка синтаксиса (Geant4 команды похожи на bash-скрипты)
+    frame=none,                % Без рамки вокруг каждого листинга
+    rulesepcolor=\color{gray},
+    xleftmargin=0pt,
+    xrightmargin=0pt,
+}
+\captionsetup[figure]{name=Figure} % Изменение надписи "Рис.?:" на "Рисунок ? -"
+\captionsetup[figure]{labelsep=endash}
+\captionsetup[table]{name=Table} % Изменение надписи "Рис.?:" на "Рисунок ? -"
+\captionsetup[table]{labelsep=endash}
+%\usepackage{newtxtext}
+
+\graphicspath{{images/}}
+
+
+\makeatletter
+\renewcommand{\@biblabel}[1]{#1.} % Заменяем библиографию с квадратных скобок на точку:
+\makeatother
+
+\usepackage[nomarginpar, includehead]{geometry} % Меняем поля страницы
+\geometry{left=3cm, right=1.5cm, top=2cm, bottom=2cm}%, headheight=1cm, textwidth=10cm}
+
+\setlength\parindent{1.25cm}
+
+%\renewcommand{\theenumi}{\arabic{enumi}}
+%\renewcommand{\theenumii}{\asbuk{enumii}}
+%\renewcommand{\labelenumi}{\arabic{enumi}}
+%\renewcommand{\theenumii}{.\arabic{enumii}}
+%\renewcommand{\labelenumii}{\arabic{enumi}.\arabic{enumii}.}
+%\renewcommand{\theenumiii}{.\arabic{enumiii}}
+%\renewcommand{\labelenumiii}{\arabic{enumi}.\arabic{enumii}.\arabic{enumiii}.}
+%\renewcommand{\theenumi}{\asbuk{enumi}}
+%\renewcommand{\labelenumi}{\asbuk{enumi}}
+%\renewcommand{\theenumii}{\asbuk{enumii}}
+%\renewcommand{\labelenumii}{\asbuk{enumii}}
+%\renewcommand{\theenumiii}{\asbuk{enumiii}}
+%\renewcommand{\labelenumiii}{\asbuk{enumiii}}
+\renewcommand{\baselinestretch}{1.5}
+
+\usepackage{hyperref}
+\hypersetup{
+	colorlinks=true, %set true if you want colored links
+	linktoc=all,     %set to all if you want both sections and subsections linked
+	linkcolor=black,
+	citecolor=black
+}
+\usepackage{cleveref}%%%%
+
+
+% Оглавление для диплома
+\usepackage{titlesec}
+\titleformat{\section}[block]
+{\normalsize\normalfont\filcenter\bfseries}
+{\thesection}
+{1ex}{}
+
+\titleformat{\subsection}[block]
+{\normalsize\normalfont\filcenter\bfseries}
+{\thesubsection}
+{1ex}{}
+
+\makeatletter
+\AddEnumerateCounter{\asbuk}{\russian@alph}{щ}
+\makeatother
+
+\renewcommand\thesection{\arabic{section}}
+
+\newcommand{\anonsection}
+
+\newcommand{\imgh}[3]{\begin{figure}[h]\center{\includegraphics[width=#1]{#2}}\caption{#3}\label{ris:#2}\end{figure}}
+% новая команда \RNumb для вывода римских цифр
+\newcommand{\RNumb}[1]{\uppercase\expandafter{\romannumeral #1\relax}}
+
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+
+\definecolor{mygray}{rgb}{0.4,0.4,0.4}
+\definecolor{mygreen}{rgb}{0,0.8,0.6}
+\definecolor{myorange}{rgb}{1.0,0.4,0}
+
+\lstset{
+basicstyle=\footnotesize\sffamily\color{black},
+commentstyle=\color{mygray},
+frame=single,
+numbers=left,
+numbersep=5pt,
+numberstyle=\tiny\color{mygray},
+keywordstyle=\color{mygreen},
+showspaces=false,
+showstringspaces=false,
+stringstyle=\color{myorange},
+tabsize=2
+}
+ % Устанавливаем стиль страницы fancy
+\fancypagestyle{mainpages}{
+  \fancyhf{} % Очищаем все поля заголовка и нижнего колонтитула
+
+  % Устанавливаем толщину линии заголовка. Это будет полная ширина.
+  \renewcommand{\headrulewidth}{0.4pt} % Толщина линии, как на картинке или по умолчанию LaTeX
+
+  % Определяем правый верхний колонтитул.
+  % Текст будет под линией (стандартное поведение fancyhdr).
+  \fancyhead[R]{%
+    {\normalfont\itshape\MakeUppercase{\leftmark}} % Название секции курсивом и заглавными буквами
+    \quad % Пробел между заголовком и номером страницы
+    {\normalfont\thepage}% Номер текущей страницы
+  }
+
+  % Убираем нижний колонтитул, если он не нужен
+  \renewcommand{\footrulewidth}{0pt}
+
+  % Регулируем высоту заголовка, если это необходимо.
+  % Это важно, чтобы текст не наезжал на линию или не был слишком близко.
+  % Если текст будет очень большим или слишком близко к линии,
+  % это значение нужно увеличить.
+  \setlength{\headheight}{16pt} % Рекомендуемое значение, может потребоваться небольшая подстройка.
+}
+
+% Делаем заголовок оглавления крупным, полужирным и центрируем его
+% Это требует небольшой хитрости с \makeatletter для переопределения внутренней команды.
+\makeatletter
+\renewcommand{\@cftmaketoctitle}{%
+  \begin{center}
+    \Huge\bfseries\contentsname % Или \Large, если Huge слишком крупно
+  \end{center}
+  \vspace*{2\baselineskip} % Добавляем вертикальный отступ после заголовка
+}
+\makeatother
+
+% Добавляем точки-лидеры для элементов секций и подсекций
+\cftsetpnumwidth{2em} % Устанавливаем ширину для номеров страниц (если они могут быть многозначными)
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}} % Лидеры для секций
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}} % Лидеры для подсекций
+
+% Регулируем вертикальный интервал между элементами оглавления
+\setlength{\cftbeforesecskip}{1.2ex}   % Интервал перед каждой секцией
+\setlength{\cftbeforesubsecskip}{0.8ex} % Интервал перед каждой подсекцией (если есть)
+\renewcommand{\thesection}{\Roman{section}}
+
+\titleformat{\section}{\normalfont\Huge\bfseries\raggedright}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries\raggedright}{\thesection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\large\bfseries\raggedright}{\thesection}{1em}{}
+
+\begin{document}
+
+\thispagestyle{empty} % Убираем нумерацию страниц на титульном листе
+
+\begin{center} % Центрируем содержимое ниже
+
+% Логотип ОИЯИ
+% Убедитесь, что файл 'jinr_logo.png' находится в той же папке
+% Отрегулируйте ширину логотипа (например, 0.15\textwidth) по мере необходимости
+\includegraphics[width=0.15\textwidth]{Photo/jinr_logo.png}
+
+\vspace{1cm} % Промежуток между логотипом и названием лаборатории
+
+% Поле 1 - Название лаборатории ОИЯИ
+\begin{spacing}{0.8}
+\textbf{JOINT INSTITUTE FOR NUCLEAR RESEARCH} \\
+The Laboratory of Radiation Biology
+\end{spacing}
+
+\vspace{2cm} % Промежуток перед заголовком отчета
+
+% Заголовок отчета
+\textbf{\Large FINAL REPORT ON THE} \\
+\textbf{\Large INTEREST PROGRAMME}
+
+\vspace{1.5cm} % Промежуток после заголовка отчета
+
+% Поле 2 - Название проекта (курсивом)
+\textit{\Large Comprehensive Validation of Geant4-DNA Physics Lists \&\\ Nanodosimetric Modeling of Sub-cellular Structures}
+
+\vspace{3cm} % Промежуток перед блоком "Руководитель/Студент/Период"
+
+\noindent
+\hspace{0.115\textwidth}
+\begin{minipage}[t]{0.35\textwidth}
+\begin{mdframed}[
+    roundcorner=100pt,        % Закругленные углы радиусом 10pt
+    linewidth=1pt,           % Толщина линии рамки
+    linecolor=black,          % Цвет линии рамки
+    innerleftmargin=10pt,    % Внутренние отступы
+    innerrightmargin=10pt,
+    innertopmargin=10pt,
+    innerbottommargin=10pt
+]%
+\centering
+        \includegraphics[
+        width=\linewidth,
+        trim={70cm 15cm 70cm 50cm},
+        clip=true]{Photo/20250906_155349.jpg}
+\end{mdframed}
+\end{minipage}
+\hfill
+% Блок "Руководитель", "Студент", "Период участия"
+% Этот блок выравнивается по правому краю страницы, но его содержимое выравнивается по левому краю внутри блока.
+ % Выравнивает весь minipage по правому краю
+\begin{minipage}[t]{0.45\textwidth} % Ширина блока (можно скорректировать)
+\vspace*{1\baselineskip}
+\begin{spacing}{0.8}
+\raggedright % Выравнивает текст внутри minipage по левому краю
+% Поле 3 - Имя руководителя
+\textbf{Supervisor:} \\
+Dr. Batmunkh Munkhbaatar
+
+\vspace{0.5cm} % Небольшой промежуток между секциями блока
+
+% Поле 4 - Имя студента, страна и название университета
+\textbf{Student:} \\
+Matvei Vologzhin, Russia \\
+Tomsk State University
+
+\vspace{0.5cm} % Небольшой промежуток между секциями блока
+
+% Поле 5 - Период участия в программе, сессия
+\textbf{Participation period:} \\
+March 2 – April 19, \\
+Wave 14
+% Здесь не должно быть \end{raggedright}, так как \raggedright - это декларация, а не окружение.
+\end{spacing}
+\end{minipage}
+
+\vfill % Заполняет оставшееся вертикальное пространство, сдвигая следующий элемент к низу страницы
+
+% Место и год
+\centering % Центрируем текст "Дубна, 2022"
+Dubna, 2026
+\end{center}
+	
+% КОНЕЦ ТИТУЛЬНОГО ЛИСТА
+	
+
+\newpage
+\tableofcontents 	
+\clearpage
+
+\input{Chapters/Abstract}
+\input{Chapters/Introduction}
+\pagestyle{mainpages}
+\input{Chapters/Validation by ICRU90}
+\input{Chapters/Validation by Experimental data}
+\input{Chapters/Simulation of ICSD on biostructures}
+\input{Chapters/Conclusion}
+\input{Chapters/List of sources}
+
+\end{document}

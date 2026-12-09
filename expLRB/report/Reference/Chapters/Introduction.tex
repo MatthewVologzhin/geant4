@@ -1,0 +1,22 @@
+\newpage
+\addcontentsline{toc}{section}{Introduction}
+\section*{Introduction}
+\pagestyle{empty}
+
+Currently, humanity is actively planning and implementing ambitious space missions, particularly deep-space manned flights to the Moon and Mars. These prolonged missions pose severe health risks to astronauts, ranging from acute radiation sickness to late-term carcinogenesis and neurodegenerative disorders. The primary source of these risks is Galactic Cosmic Radiation (GCR). A critical question in modern radiobiology arises: how exactly does cosmic radiation interact with and affect complex biological systems at the fundamental cellular and sub-cellular levels? \par
+
+The GCR spectrum consists of approximately 85\% protons, 10\% alpha particles, and 4--5\% heavier ions (such as Carbon, Oxygen, Neon, and Iron), with the remaining 1\% composed of electrons and positrons. Despite their relatively low flux, heavy charged particles (HZE ions) are of paramount concern due to their high Linear Energy Transfer (LET) and profound biological destructiveness. The effects of such heavy ions on the central nervous system and brain structures are actively investigated at the Laboratory of Radiation Biology (LRB) at JINR \cite{batmunkh2024math, batmunkh2021comp}, including experimental evidence of severe clustered DNA double-strand breaks in neurons \cite{bulanova2019dna}.\par
+
+To understand the mechanisms of this damage, one must look at the physics of particle interactions. When heavy ions traverse a biological medium—predominantly composed of water (60--80\% of total cell mass)—they generate a dense cloud of secondary radiation, primarily delta-electrons. It is the spatial distribution of these inelastic interactions (ionisations and excitations) created by delta-electrons that defines the particle's "track structure" \cite{nikjoo1998track}. This nanometric track structure ultimately dictates the complexity of the induced DNA lesions and the subsequent probability of successful cellular repair \cite{vasileva2022dna}.\par
+
+Because biological systems are inherently complex, there is no complete analytical theory that can perfectly predict radiation-induced biological effects from first principles. Therefore, sophisticated Monte Carlo simulation toolkits, such as Geant4, are employed. Specifically, the Geant4-DNA extension is utilized to model particle transport and track structure event-by-event down to the electron-volt scale in liquid water \cite{incerti2018}.\par
+
+However, before applying these computational tools to complex biological geometries, the underlying electromagnetic physics models (physics lists) must be rigorously validated. This validation must occur at two levels: the macroscopic scale, confirming basic transport parameters against international reference databases \cite{icru90}, and the microscopic (nanodosimetric) scale, ensuring the accurate modeling of ionisation clustering against experimental gas-detector measurements \cite{conte2012, hilgers2017}.\par
+
+Within the framework of the six-week INTEREST Wave 14 internship at LRB JINR, this study was conducted to bridge the gap between physical validation and biological application. The internship focused on three primary objectives:
+
+\begin{enumerate}
+    \item \textbf{Macroscopic Physical Validation:} To systematically validate the Geant4-DNA and EM Standard physics lists by evaluating continuous transport parameters — namely stopping power, CSDA range, and detour factor — for protons, alpha particles, and $^{12}$C ions against the recognized standard data from ICRU Report 90.
+    \item \textbf{Microscopic (Nanodosimetric) Validation:} To evaluate the accuracy of Geant4-DNA models in simulating the Ionisation Cluster Size Distribution (ICSD). This was achieved by accurately replicating the geometric and thermodynamic conditions of the StarTrack and PTB experimental nanodosimetry setups for a wide range of light and heavy ions.
+    \item \textbf{Modeling of Sub-cellular Biostructures:} To apply the validated physics models to estimate the ICSD within the effective volumes of critical sub-cellular structures (Histones, Ribosomes, Cytoskeleton segments, and NMDA receptors). By simulating irradiation with GCR-relevant ions (protons, deuterons, alpha particles, $^{6}$Li, $^{7}$Li, $^{12}$C, and $^{20}$Ne) at 1 MeV/u in high-density biological environments, this task provides a quantitative foundation for evaluating localized macromolecular radiation damage.
+\end{enumerate}

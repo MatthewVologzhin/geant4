@@ -1,0 +1,23 @@
+\newpage
+\addcontentsline{toc}{section}{Conclusion}
+\section*{Conclusion}
+
+Over the course of the six-week INTEREST Wave 14 internship at the Laboratory of Radiation Biology (LRB JINR), a comprehensive computational study focusing on the track structure and nanodosimetry of ionizing radiation was successfully conducted using the Geant4-DNA toolkit (version 11.4 ref02). The following key results were obtained:
+
+\begin{enumerate}
+    \item \textbf{Macroscopic Validation (ICRU90):} Macroscopic transport parameters, including electronic stopping power, CSDA range, and detour factor, were validated against ICRU90 reference data for protons, alpha particles, and ${}^{12}$C ions in liquid water. It was established that while the EM Standard Option 4 perfectly reproduces the empirical ICRU90 data, the Geant4-DNA physics lists exhibit measurable deviations at extremely low energies (e.g., below $10^{-1}$ MeV/u for carbon). This highlights current limitations in microscopic cross-sections for heavy ions at the very end of their particle tracks.
+    
+    \item \textbf{Microscopic Validation (ICSD):} The Ionisation Cluster Size Distribution (ICSD) was rigorously vvalidated against experimental nanodosimetry data from the StarTrack \cite{conte2012} and PTB \cite{hilgers2017} setups. The evaluated models included EM Standard Option 4 and DNA Options 2, 4, 6, and 8 for a wide range of ions (protons, deuterons, $\alpha$, ${}^{6}$Li, ${}^{7}$Li, and ${}^{12}$C). As expected, the Condensed History approach (EM Standard) proved entirely unsuitable for estimating discrete ionizations at the DNA scale.
+    
+    \item \textbf{Physics Lists Assessment:} It was determined that the optimal Geant4-DNA physics list is highly dependent on both the target volume size and the particle's Linear Energy Transfer (LET). \textbf{DNA Option 4} is the most accurate for light ions in larger nanometric volumes ($\sim$20 nm). However, \textbf{DNA Option 6} is strictly necessary to accurately capture the dense ionization clustering of high-LET particles (such as low-energy alphas and ${}^{12}$C) at the fundamental DNA scale ($\sim$2.3 nm), primarily due to its advanced electron transport modeling based on CPA100 cross-sections.
+    
+    \item \textbf{Sub-cellular Biostructure Modeling:} The ICSD was successfully simulated directly within approximated geometric models of critical biological structures (Cytoskeleton, NMDA receptor, Histone, and Ribosome). By utilizing a biologically relevant high-density water approximation ($1.407 \text{ g/cm}^3$), the study clearly demonstrated the extreme LET- and volume-dependence of ionization clustering. This provides a robust physical baseline for estimating the complexity of radiation-induced macromolecular damage.
+\end{enumerate}\par
+
+The results obtained establish a solid foundation for future research. Specifically, the high-density water baseline generated for biostructures will be used to evaluate the impact of implementing explicit, molecule-specific ionization cross-sections calculated via the Binary Encounter Bethe (BEB) procedure.\par
+
+These findings will be incorporated into a forthcoming validation article planned for submission to \textit{Medical Physics}, combining the outcomes of both the current INTEREST internship and the preceding START internship program.\par
+
+We emphasize the strategic importance of this internship, as it fostered productive collaboration between researchers at the Laboratory of Radiation Biology (LRB JINR) and the Laboratory of High Energy Physics Data Analysis (LHEPDA TSU) aimed at studying the complex effects of cosmic and therapeutic radiation on biological structures.\par 
+
+The intern plans to actively continue this research and collaboration with the scientific supervisor within the ongoing framework of the INTEREST program.
