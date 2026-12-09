@@ -43,3 +43,7 @@ description: Разработка, отладка, настройка физик
 - Проверка нового пресета: `sed 's#^/physics/setHadronic.*#/physics/setHadronic <NAME>#' \
   config/macros/test_dedx.mac > /tmp/h.mac` и `./build/expLRB -m /tmp/h.mac --events 20 --threads 2 -o /tmp/h.root`
   (HP-пресеты грузят данные ~минуту при init).
+
+
+## Timing (2026-12-09)
+- `include/LrbTiming.hh`: wall+CPU+threads+n_had phases (EXP_LRB_TIMING). See AGENTS.md status section. `physics_init` is timed in `PhysicsList::ConstructProcess`.

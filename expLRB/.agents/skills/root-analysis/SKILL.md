@@ -27,3 +27,7 @@ description: Обработка, аудит и визуализация .root ф
    - Объединять через `hadd` можно **только** файлы с независимыми сидами ГПСЧ.
    - Средние (`Mean M1`, `Dose Q`, `Dose Share %`, `F(>=k)`) всегда считать **после** `hadd` по суммарным интегралам.
    - Объединение чанков одного сценария: `scripts/merge_all.sh <scenario> output/merged output/raw`.
+
+
+## Timing analysis (2026-12-09)
+- `plot_timing.C` (scheduler wall/core-h), and phase stacked histogram from `output/timing/phase_stack.csv` -> `Timing_PhaseStack_monolayer_filt.{pdf,svg}`.
