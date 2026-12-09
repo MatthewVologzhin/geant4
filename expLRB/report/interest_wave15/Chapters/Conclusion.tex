@@ -1,0 +1,33 @@
+\section{Conclusion}\label{sec:concl}
+
+During the INTEREST Wave~15 project the Geant4 application \code{expLRB} was used to model
+$^{20}$Ne irradiation (50~MeV/nucleon) at the U-400M accelerator of the LRB, JINR, for
+monolayer and suspension cell samples with and without an additional Al filter. The
+application provides a modular physics configuration, species-resolved scoring with track
+genealogy and a configuration-driven run/submission layer.
+
+The comparison of eight hadronic physics lists on an identical setup shows that:
+\begin{itemize}[nosep]
+  \item the total absorbed dose and the ICSD are almost insensitive to the hadronic list
+  (dose spread $\lesssim9\%$, mean ICSD $\times1.03$);
+  \item the heavy-fragment ($Z\ge3$) channel is the most model-sensitive but is
+  statistics-limited in the filtered geometry ($8$--$27$ events per list), so its apparent
+  $\times4$ spread is not significant;
+  \item the computation time is dominated by the electromagnetic transport of the primary
+  ion inside the fine-cut cellular region and is essentially independent of the hadronic
+  list; the additional cost of ``new physics'' is visible mainly in the initialization of
+  the HP neutron data ($\approx0.5$ core$\cdot$h per $10^6$ primaries versus $<0.01$ for the
+  pure-EM baseline).
+\end{itemize}
+
+\noindent\textbf{Outlook.} The natural next steps are: (i) a dedicated high-statistics run
+(or biased sampling of hadronic interactions) to resolve the heavy-fragment channel and make
+the model comparison conclusive; (ii) an audit of the deuteron/triton ionisations, which are
+treated by the non-DNA models; and (iii) a fully controlled timing campaign with uniform
+chunk sizes on a single node class to remove the measurement inhomogeneity observed for the
+suspension.
+
+\subsection*{Acknowledgements}
+The author thanks the INTEREST Programme and the Laboratory of Radiation Biology (JINR) for
+the opportunity to carry out this work, and the supervisor Dr.\ Batmunkh Munkhbaatar for
+guidance throughout the project.

@@ -1,0 +1,103 @@
+% =============================================================================
+%  INTEREST Programme — Wave 15 — Final Report (English)
+%  Project: expLRB  (Geant4 simulation of U-400M 20Ne irradiation)
+%  Build:  pdflatex main.tex  (bibtex not used; sources are a manual list)
+% =============================================================================
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\usepackage{amsmath,amssymb}
+\usepackage{float}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{longtable}
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup[figure]{name=Figure,labelsep=endash}
+\captionsetup[table]{name=Table,labelsep=endash}
+
+\graphicspath{{Plots/}}
+\geometry{left=3cm,right=1.5cm,top=2cm,bottom=2cm}
+\setlength{\parindent}{1.0cm}
+\renewcommand{\baselinestretch}{1.25}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\normalfont\itshape\leftmark\quad\normalfont\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{15pt}
+
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+
+\title{}
+\author{}
+\date{}
+
+\begin{document}
+\thispagestyle{empty}
+
+% ------------------------------- Title page ---------------------------------
+\begin{center}
+\includegraphics[width=0.15\textwidth]{Photo/jinr_logo.png}
+
+\vspace{1cm}
+\begin{spacing}{0.9}
+\textbf{JOINT INSTITUTE FOR NUCLEAR RESEARCH}\\
+The Laboratory of Radiation Biology
+\end{spacing}
+
+\vspace{2cm}
+\textbf{\Large FINAL REPORT ON THE}\\
+\textbf{\Large INTEREST PROGRAMME}
+
+\vspace{1.2cm}
+\textit{\Large Nanodosimetric Modelling and Experimental-Model Comparison\\ for $^{20}$Ne Irradiation at the U-400M Accelerator}
+
+\vspace{2.5cm}
+\noindent
+\hspace{0.12\textwidth}
+\begin{minipage}[t]{0.45\textwidth}
+\begin{spacing}{0.9}
+\raggedright
+\textbf{Supervisor:}\\
+Dr. Batmunkh Munkhbaatar\\[0.5cm]
+\textbf{Student:}\\
+Matvei Vologzhin, Russia\\
+Tomsk State University\\[0.5cm]
+\textbf{Participation period:}\\
+\underline{\hspace{2.6cm}}\;--\;\underline{\hspace{2.6cm}},\\
+Wave 15
+\end{spacing}
+\end{minipage}
+
+\vfill
+Dubna, 2026
+\end{center}
+
+\newpage
+\tableofcontents
+\clearpage
+
+\input{Chapters/Abstract}
+\input{Chapters/Introduction}
+\input{Chapters/Physics_and_scoring}
+\input{Chapters/Campaign_and_results}
+\input{Chapters/Computation_time}
+\input{Chapters/Conclusion}
+\input{Chapters/Sources}
+
+\end{document}

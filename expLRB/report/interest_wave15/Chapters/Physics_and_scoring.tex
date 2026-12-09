@@ -1,0 +1,129 @@
+\section{Simulation model: geometry, physics and scoring}\label{sec:phys}
+
+\subsection{Beam-line tract}
+The world is a cube; along the beam axis $Z$ the passive layers of the tract are placed in
+sequence (Figure~\ref{fig:tract}). Each layer is defined by the command
+\code{/expLRB/det/addLayer dx dy dz <unit> material x y z <unit>}. The last passive layer
+(the polyethylene tube wall) receives its own production cut (\code{PreBioRegion},
+10~$\mu$m); the biological sample is placed immediately behind it. Table~\ref{tab:tract}
+lists the layers; the extra Al filter (1.815~mm) is optional and marks the ``with filter''
+scenarios.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.55\textwidth]{tract_layers.pdf}
+\caption{Beam-line tract in front of the sample (layers along $Z$; thicknesses not to scale).
+The beam enters from the top and reaches the sample at the bottom.}
+\label{fig:tract}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Beam-line layers (from \code{config/runs.conf}).}
+\label{tab:tract}
+\begin{tabularx}{\textwidth}{@{}l l L@{}}
+\toprule
+Layer & Material & Composition notes\\
+\midrule
+Ta 4~$\mu$m & \code{G4\_Ta} & tantalum (NIST)\\
+Fe 3~$\mu$m & \code{G4\_Fe} & iron (NIST)\\
+Al 5~$\mu$m & \code{G4\_Al} & electrode 1 (aluminium)\\
+air 6~mm & \code{G4\_AIR} & N 0.755, O 0.232\\
+Al 5~$\mu$m & \code{G4\_Al} & electrode 2\\
+air 6~mm & \code{G4\_AIR} & \\
+Al 5~$\mu$m & \code{G4\_Al} & electrode 3\\
+Al 1.815~mm & \code{G4\_Al} & extra filter (optional)\\
+air 10~mm & \code{G4\_AIR} & \\
+polyethylene 1.2~mm & \code{G4\_POLYETHYLENE} & CH$_2$: C 0.8563, H 0.1437; tube wall\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Cell and medium}
+A cell is modelled as three concentric spheres: the nucleus ($R=3.1$~$\mu$m,
+$\rho=1.0$~g/cm$^3$), the cytoplasm (thickness $0.5$~$\mu$m, $\rho=1.0$) and the membrane
+(thickness $0.01$~$\mu$m, $\rho=1.1$) (Figure~\ref{fig:cell}). The surrounding medium is
+RPMI-1640 ($\rho=1.0145$~g/cm$^3$, 10 elements). The chemical compositions are given in
+Table~\ref{tab:comp}. Cells are packed with a KD-tree (\code{CellPacker}); the actual number
+of packed cells and the scoring mass are read back from the geometry.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.62\textwidth]{cell_scheme.pdf}
+\caption{Conceptual three-layer cell: nucleus diameter 6.2~$\mu$m, cytoplasm thickness
+0.5~$\mu$m, membrane thickness 0.01~$\mu$m (not to scale).}
+\label{fig:cell}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Mass-fraction composition of the cell layers, medium and test water.}
+\label{tab:comp}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}l r L@{}}
+\toprule
+Material & $\rho$ (g/cm$^3$) & Composition (mass fractions)\\
+\midrule
+Nucleus & 1.0 & H 35.45\%, O 15.18\%, C 29.12\%, N 18.99\%, P 1.26\%\\
+Cytoplasm & 1.0 & H 59.42\%, O 24.37\%, C 11.18\%, N 4.03\%, P 1.00\%\\
+Membrane & 1.1 & H 40\%, O 20\%, C 20\%, N 20\%\\
+RPMI-1640 (medium) & 1.0145 & O 86.53\%, H 10.98\%, C 1.21\%, Cl 0.48\%, Na 0.45\%, N 0.28\%, P/S/K 0.02\% each, Ca 0.01\%\\
+Water (validation) & 1.0 & H 11.19\%, O 88.81\%\\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+
+\subsection{Physics}
+Outside the cells the standard electromagnetic physics \code{EM\_Opt4} is used; inside the
+cells the Geant4--DNA model \code{DNA\_Opt6} (CPA100) is activated through
+\code{G4EmDNAPhysicsActivator}, with the cell material scaled to water as required by the
+DNA models. Electromagnetic thresholds are forced low
+(\code{SetLowestElectronEnergy(7.4~eV)}, \code{SetEnergyRange(100~eV, 100~GeV)}).
+
+The hadronic physics is modular and selected by \code{/physics/setHadronic} (eight lists,
+Table~\ref{tab:presets}). For the present campaign all other settings --- geometry, EM
+physics, materials, cuts and scoring --- are kept identical, so that any difference between
+runs is caused solely by the choice of the hadronic list.
+
+\begin{table}[H]\centering
+\caption{Hadronic physics lists and the constructors they assemble
+(\code{PhysicsList::BuildHadronicConstructors}).}
+\label{tab:presets}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}l X X@{}}
+\toprule
+List & elastic & inelastic\\
+\midrule
+QGSP\_BIC\_HP & G4HadronElasticPhysicsHP & G4HadronPhysicsQGSP\_BIC\_HP\\
+QGSP\_BIC & G4HadronElasticPhysics & G4HadronPhysicsQGSP\_BIC\\
+QGSP\_BERT\_HP & G4HadronElasticPhysicsVI & G4HadronPhysicsQGSP\_BERT\_HP\\
+FTF\_BIC & G4HadronElasticPhysics & G4HadronPhysicsFTF\_BIC\\
+Shielding & G4HadronElasticPhysicsHP & G4HadronPhysicsShielding\\
+FTFP\_BERT\_HP & G4HadronElasticPhysicsHP & G4HadronPhysicsFTFP\_BERT\_HP\\
+QBBC & G4HadronElasticPhysicsXS & G4HadronInelasticQBBC\\
+INCLXX\_HP & G4HadronElasticPhysicsHP & G4HadronPhysicsINCLXX\\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+
+\subsection{Scoring}
+The output is a ROOT \code{TTree} (\code{BioData}) plus histograms. Each event stores the
+energy deposition and the number of discrete ionisation clusters, resolved by particle
+family (EM, hadronic total, and per species: $p$, $d$, $t$, $^3$He, $\alpha$, $Z\ge3$,
+$n$), by sub-channel (primary ion / its $\delta$-rays / hadronic fragments / their
+$\delta$-rays) and by target (nucleus). Ionisations are counted from the discrete
+\code{fLowEnergyIonisation} sub-process (multiplicity 1--4), not from an $\mathrm{edep}/W$
+formula. Histograms include the ICSD (clusters per event and per hit nucleus), the
+kinetic-energy spectra of particles entering the target (per species) and the $Z$ position
+of hadronic interaction vertices (\code{HadronVertexZ}). The scoring scheme is defined by a
+scoring profile (\code{minimal}/\code{standard}/\code{full}); \code{standard} reproduces the
+historical columns 0--34.
+
+\subsection{User interface}
+The application exposes a single command interface: \code{/physics/*} (hadronic list, EM
+physics, DNA activator, thresholds), \code{/expLRB/det/*} (world, layers, cut),
+\code{/expLRB/material/*} (composite materials), \code{/expLRB/gun/*} (beam), \code{/bio/cell/*}
+(cell geometry, materials, densities, physics, cut), \code{/bio/layer/*} (medium, size,
+packing, cut), \code{/bio/score/*} (target, profile), \code{/bio/output/fileName},
+\code{/bio/run/setEvents}, \code{/bio/run/beamOn} and \code{/expLRB/dedx/print} (analytic
+$dE/dx$ via \code{G4EmCalculator}). The configuration source of truth is
+\code{config/runs.conf}; macros, the run manifest and the analysis scenario list are
+generated from it by \code{scripts/gen\_macros.sh}.

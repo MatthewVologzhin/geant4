@@ -1,0 +1,28 @@
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+
+This report summarises the work carried out during the INTEREST Programme (Wave~15) at the
+Laboratory of Radiation Biology (LRB), JINR. The project develops and applies \code{expLRB} ---
+a Geant4~11.4 (multi-threaded) application with ROOT~based analysis --- to model the
+irradiation of biological samples by the $^{20}$Ne ion beam of the U-400M accelerator
+(50~MeV/nucleon, $\approx 1$~GeV total). Two sample geometries are studied: a \emph{monolayer}
+($186\,000$ cells) and a \emph{suspension} ($905\,000$ cells), each with and without an
+additional Al filter in the beam line.
+
+The physics goal is to quantify how secondary nuclear fragments ($p$, $d$, $t$, $^3$He,
+$\alpha$, $Z\ge3$, $n$), produced in the beam-line filters and in the tube wall, contribute to
+the absorbed dose, the ionisation-cluster-size distributions (ICSD) and the kinetic-energy
+spectra entering the cell nuclei. A dedicated campaign compares eight hadronic physics lists
+on an identical geometry, EM physics, materials and scoring, isolating the effect of the
+hadronic model.
+
+The report presents the program architecture and user interface, the scoring model, the
+comparison campaign (dose, fragment yields, ICSD, hadron-vertex distributions) and a
+detailed \emph{computation-time study}. For the latter, a low-overhead phase timer was
+implemented to measure wall and CPU time of \emph{physics initialization}, \emph{geometry
+construction} and the \emph{transport} separately, and a stacked histogram compares each
+hadronic list against a pure-EM (hadronic-off) baseline. It is found that the full dose is
+almost insensitive to the hadronic list, that the rare heavy-fragment channel is
+statistics-limited, and that the computation time is dominated by the electromagnetic
+transport of the primary ion inside the fine-cut cellular region rather than by the
+frequency of hadronic interactions.

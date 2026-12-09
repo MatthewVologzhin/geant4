@@ -1,0 +1,74 @@
+\section{Computation time: phases and the EM baseline}\label{sec:time}
+
+\subsection{Instrumentation}
+A low-overhead phase timer was added to the application (enabled by the environment
+variable \code{EXP\_LRB\_TIMING}). For every phase it records both the \emph{wall-clock}
+time and the \emph{process CPU time} (all threads, via \code{std::clock}), together with
+the thread count and, for the transport phase, the number of hadronic interactions
+($n_{\text{had}}$). The CPU time is the objective ``core-busy'' metric and, unlike the wall
+time, does not grow when a compute node is oversubscribed. The recorded phases are
+\code{physics\_ctor}, \code{physics\_init} (EM/DNA/HP table construction),
+\code{geometry} (with \code{packing}), \code{calc} (the transport) and \code{write}. The
+thread accounting allows the parallel efficiency $\text{cpu}/(\text{threads}\cdot\text{wall})$
+to be derived.
+
+\subsection{Stacked phase histogram}
+Figure~\ref{fig:phasestack} shows the stacked CPU-time histogram for the filtered monolayer
+with cells. For each hadronic list there are two bars: the list itself (``Had'') and a
+pure-EM baseline in which hadronic physics is switched off (``EM''); the stacked segments
+are \emph{physics initialization}, \emph{geometry + packing} and \emph{calculation}. All
+values are given in core$\cdot$h per $10^6$ primaries.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\textwidth]{PhaseStack_monolayer.pdf}
+\caption{Stacked CPU-time histogram by phase (monolayer, Al filter, cells). Each hadronic
+list is shown with its pure-EM baseline; segments are the initialization, geometry and
+transport phases.}
+\label{fig:phasestack}
+\end{figure}
+
+Three features are visible:
+\begin{itemize}
+  \item \textbf{Physics initialization} is small but clearly list-dependent: the
+  HP lists (which load the high-precision neutron data) cost $\approx0.5$ core$\cdot$h per
+  $10^6$ primaries, the non-HP lists $\approx0.08$, while the EM-only baseline is
+  negligible ($<0.01$). This is the ``cost of the new physics'' at initialization time.
+  \item \textbf{Geometry and packing} are list-independent and amount to
+  $\approx0.14$ core$\cdot$h per $10^6$ primaries.
+  \item \textbf{Calculation} dominates the total ($\approx8$ core$\cdot$h per $10^6$
+  primaries) and is almost identical for all lists; the hadronic transport adds only a small
+  amount above the EM-only baseline. In other words, the transport cost is governed by the
+  electromagnetic physics and geometry, not by the hadronic list.
+\end{itemize}
+
+\subsection{Filter versus no filter (cells)}
+Figure~\ref{fig:timingcells} compares the time of the cell scenarios with and without the Al
+filter. For the monolayer the absence of the filter means that the primary ion is slowed
+down inside the sample, and the time increases by $\approx7$ times (10.7 vs 76.7
+core$\cdot$h per $10^6$ primaries); for the suspension the increase is much larger
+($\sim280$--$1330$ core$\cdot$h per $10^6$; the suspension no-filter points are measurement
+limited by node/size inhomogeneity). Within each case the eight hadronic lists differ only
+weakly.
+
+\begin{figure}[H]\centering
+\begin{subfigure}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{Timing_Cells_monolayer.pdf}
+\caption{monolayer, cells}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{Timing_Cells_suspension.pdf}
+\caption{suspension, cells}
+\end{subfigure}
+\caption{Computation time for the cell scenarios by hadronic list: top panel with filter,
+bottom without.}
+\label{fig:timingcells}
+\end{figure}
+
+\subsection{Time versus hadronic-interaction frequency}
+A dedicated measurement at one thread shows that the transport cost does \emph{not} scale
+with the frequency of hadronic interactions in the target: in the filtered tract
+$0.48$ hadronic interactions per event were recorded at $33.5$~ms\,/\,event, whereas in the
+no-filter case only $0.08$ interactions per event occurred but the cost was $157$~ms\,/\,event.
+The dominant cost is the electromagnetic transport of the primary $^{20}$Ne through the
+fine-cut cellular region (cut $\sim$nm), not the hadronic cascade. This explains why the
+computation time is largely independent of the hadronic list.

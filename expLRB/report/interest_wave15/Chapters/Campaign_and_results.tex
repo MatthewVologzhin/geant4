@@ -1,0 +1,100 @@
+\section{Comparison campaign of hadronic physics lists}\label{sec:camp}
+
+\subsection{Design and statistics}
+The campaign runs eight base scenarios $\times$ eight hadronic lists on an identical setup
+(same geometry, \code{EM\_Opt4}, materials, cuts and scoring); only
+\code{/physics/setHadronic} is changed. The eight base scenarios are the combinations
+monolayer/suspension $\times$ with/without filter $\times$ cells/continuous medium. Each
+monolayer configuration was simulated with $4\times10^6$ primary $^{20}$Ne ions, each
+suspension configuration with $10^6$ (one list, \code{QGSP\_BIC}, accumulated twice the
+statistics). The per-list comparison is summarised by the ``grid'' plots
+(Figure~\ref{fig:grid-mono}), which overlay the eight lists on a set of nine panels
+(dose, fragment energy, ICSD, entrance spectra, hadron-vertex $Z$, etc.).
+
+\begin{figure}[H]\centering
+\begin{subfigure}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{Grid_Configs_monolayer.pdf}
+\caption{monolayer, Al filter}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{Grid_Configs_suspension.pdf}
+\caption{suspension, no filter}
+\end{subfigure}
+\caption{Grid comparison of the eight hadronic lists (one curve per list).}
+\label{fig:grid-mono}
+\end{figure}
+
+\subsection{Dose and particle families}
+The dose decomposition by particle family is shown in Figure~\ref{fig:doseshare}
+(monolayer, no filter). The primary ion carries almost all of the energy when there is no
+filter; with the Al filter the primary is stopped before the sample and the target is
+reached mainly by secondary $\alpha$ particles and protons. Across the eight hadronic lists
+the \emph{total} dose in the filtered monolayer is essentially unchanged
+(48.3--52.7~MeV per $10^6$ primaries, a spread of only 9\,\%), while the light fragments
+vary weakly (protons $\times1.18$, $\alpha$ $\times1.09$).
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.62\textwidth]{DoseShare.pdf}
+\caption{Dose share by particle family (monolayer, no filter, with cells).}
+\label{fig:doseshare}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Spread over the eight hadronic lists per base scenario (per $10^6$ primaries).
+The $Z\ge3$ ratios for the \code{*\_cells\_*} bases are statistics-limited (see text).}
+\label{tab:spread}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}L rr rr@{}}
+\toprule
+Base scenario & \multicolumn{2}{c}{Dose $E_{\text{dep}}$} & \multicolumn{2}{c}{$Z\ge3$ contribution}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+& min..max & $\times$ & min..max & $\times$\\
+\midrule
+monolayer\_filt\_cells\_had & 48.3..52.7 & 1.09 & 0.148..0.613 & 4.14\\
+monolayer\_filt\_nocells\_had & 6465..6542 & 1.01 & 99.8..134.1 & 1.34\\
+monolayer\_nofilt\_cells\_had & 13782..13859 & 1.01 & 148..157 & 1.06\\
+suspension\_filt\_cells\_had & 137..148 & 1.08 & 0.061..0.759 & 12.4\\
+suspension\_nofilt\_cells\_had & 92956..93781 & 1.01 & 1400..1581 & 1.13\\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+
+\subsection{Rare channels and their statistics}
+The most model-sensitive quantity is the contribution of heavy fragments ($Z\ge3$) in the
+filtered geometry. However, this channel is \emph{rare}: in the filtered monolayer only
+$8$--$27$ events per list deposit energy via a $Z\ge3$ fragment out of $4\times10^6$
+primaries, giving a $30$--$50\%$ relative error. The apparent spread of $\times4.1$ between
+the lowest (\code{FTFP\_BERT\_HP}) and highest (\code{INCLXX\_HP}) values is therefore
+\emph{not statistically significant} ($\approx1.5\sigma$) and cannot be used to rank the
+models. Where heavy fragments are abundant (no-filter base: $\approx7\,600$ events per
+list, $\pm3\%$) the model differences are small ($\times1.06$).
+
+\subsection{ICSD and hadron vertices}
+The ionisation-cluster-size distributions (Figure~\ref{fig:icsd}) are nearly invariant with
+respect to the hadronic list: the mean number of ionisations in the nucleus is 1011--1039
+($\times1.03$). The $Z$ position of the hadronic interaction vertices (Figure~\ref{fig:hvz})
+shows discrete peaks located at the beam-line layers (Ta/Fe/Al electrodes, the extra filter
+and the tube wall) and identifies where the secondary fragments are produced.
+
+\begin{figure}[H]\centering
+\begin{subfigure}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{ICSD_Breakdown.pdf}
+\caption{ICSD breakdown}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{HadronVertexZ.pdf}
+\caption{hadron-vertex $Z$}
+\end{subfigure}
+\caption{Ionisation-cluster-size distribution (left) and $Z$ position of hadronic
+vertices (right).}
+\label{fig:icsd}
+\label{fig:hvz}
+\end{figure}
+
+\subsection{Summary of the physics comparison}
+The choice of the hadronic list has a small effect on the integral quantities (total dose
+and ICSD) and a potentially larger effect on the rare heavy-fragment channel, which,
+however, is not resolved by the current statistics. A dedicated high-statistics run (or a
+biasing of hadronic interactions) is required to make the heavy-fragment comparison
+conclusive.

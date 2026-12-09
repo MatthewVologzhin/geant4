@@ -1,0 +1,49 @@
+\section{Introduction}
+
+\subsection{Context: the LRB U-400M beam line}
+The Laboratory of Radiation Biology (LRB) at JINR uses ion beams from the U-400M cyclotron
+for radiobiological experiments. In the present study the beam is $^{20}$Ne with a specific
+energy of 50~MeV/nucleon (total kinetic energy $\approx 1.0$~GeV). Before reaching the
+biological sample the beam passes a beam-line tract composed of heavy-metal and aluminium
+filters, an ionisation chamber, air gaps and the wall of the sample tube. Nuclear reactions
+of the primary $^{20}$Ne with these materials --- and, to a smaller extent, of secondary
+hadrons --- generate a spectrum of nuclear fragments (protons, deuterons, tritons,
+$^3$He, $\alpha$ particles, heavier ions with $Z\ge3$ and neutrons). These fragments are
+difficult to measure directly but they contribute to the dose and to the biological damage
+in the target.
+
+\subsection{Goal and tasks}
+The goal of the project is to quantify, by Monte Carlo simulation, the contribution of the
+secondary fragments to
+\begin{enumerate}[nosep]
+  \item the absorbed dose (total and by particle family);
+  \item the ionisation-cluster-size distributions (ICSD) inside the cell nuclei;
+  \item the kinetic-energy spectra of particles entering the cell nuclei.
+\end{enumerate}
+The tasks are: (i) to build the beam-line tract, the sample and a three-layer cell
+(nucleus--cytoplasm--membrane) in Geant4~11.4 and to pack $186\,000$ (monolayer) or
+$905\,000$ (suspension) cells; (ii) to implement species-resolved scoring with track
+genealogy (primary ion, its $\delta$-electrons, hadronic fragments and their
+$\delta$-electrons); (iii) to provide a single configuration layer for EM and hadronic
+physics, thresholds and production cuts; (iv) to run a comparison campaign of eight
+hadronic physics lists on an identical setup; and (v) to study the computation cost of the
+application, separating the initialization and transport phases.
+
+\subsection{Approach}
+The application \code{expLRB} is written in C++20 on top of Geant4~11.4 (multi-threaded mode)
+and analysed with ROOT (ACLiC). Outside the cells the standard electromagnetic physics
+\code{EM\_Opt4} is used; inside the cells Geant4--DNA \code{DNA\_Opt6} (CPA100) is activated
+through \code{G4EmDNAPhysicsActivator}. Hadronic physics is modular and selectable through
+\code{/physics/setHadronic}, with eight physics lists (e.g.\ \code{QGSP\_BIC\_HP},
+\code{FTFP\_BERT\_HP}, \code{QBBC}, \code{INCLXX\_HP}). Because the electromagnetic coupling
+of a 50~MeV/nucleon ion is extremely short-ranged ($\delta$-electron cutoff
+$T_{\max}\sim 113$~keV), region-dependent production cuts are used: $1$~mm in the front
+filters, $10$~$\mu$m in the last passive layer, $0.5$~$\mu$m in the biological medium and
+$10$~nm inside the cells.
+
+\subsection{Structure of the report}
+Section~\ref{sec:phys} describes the simulation model (geometry, materials, physics and
+scoring). Section~\ref{sec:camp} presents the comparison campaign of hadronic lists and its
+results. Section~\ref{sec:time} reports the computation-time study, including a stacked
+phase histogram and a pure-EM baseline. Section~\ref{sec:concl} summarises the findings and
+outlines the next steps. The list of sources is given at the end.
