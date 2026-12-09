@@ -16,7 +16,7 @@ THREADS="${5:-${THREADS:-10}}"
 
 SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SELF_DIR/.." && pwd)"
-BIN="${EXP_LRB_BIN:-$PROJECT_ROOT/build/expLRB}"
+BIN="${EXP_BIN:-$PROJECT_ROOT/build/expLRB}"
 
 # Make the Geant4 runtime environment available on compute nodes (LD_LIBRARY_PATH,
 # G4 data paths). Uses config/geant4.conf (GEANT4_PREFIX) unless already set.

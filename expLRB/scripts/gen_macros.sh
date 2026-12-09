@@ -245,7 +245,7 @@ emit_macro() {
     [[ -n "$(field geometry world-xy "$sc")" ]] && echo "/expLRB/det/setWorldXY $(field geometry world-xy "$sc")"
     [[ -n "$(field geometry world-z "$sc")" ]] && echo "/expLRB/det/setWorldZ $(field geometry world-z "$sc")"
     [[ -n "$(field geometry prebio-cut "$sc")" ]] && echo "/expLRB/det/setPreBioCut $(field geometry prebio-cut "$sc")"
-    echo "# --- Materials (LRB JINR data) ---"
+    echo "# --- Materials (reference composition data) ---"
     emit_materials "$mat"
     echo "# --- Beam tract ---"
     emit_layers "$geom"

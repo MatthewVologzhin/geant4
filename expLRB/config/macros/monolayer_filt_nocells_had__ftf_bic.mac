@@ -16,7 +16,7 @@
 /bio/score/target medium
 # --- World ---
 /expLRB/det/setWorldZ 10 cm
-# --- Materials (LRB JINR data) ---
+# --- Materials (reference composition data) ---
 /expLRB/material/create Nucleus 1.0 g/cm3 5
 /expLRB/material/add G4_H 0.3545
 /expLRB/material/add G4_O 0.1518

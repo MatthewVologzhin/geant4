@@ -15,7 +15,7 @@
 #include "G4UImanager.hh"
 #include "G4UIcommand.hh"
 #include "Randomize.hh"
-#ifdef EXP_LRB_WITH_UIVIS
+#ifdef EXP_WITH_UIVIS
 #include "G4UIExecutive.hh"
 #include "G4VisExecutive.hh"
 #endif
@@ -181,7 +181,7 @@ int main(int argc, char** argv)
     const bool batch = !macroFile.empty() || !HasDisplay();
 
     if (!batch) {
-#ifdef EXP_LRB_WITH_UIVIS
+#ifdef EXP_WITH_UIVIS
         auto* ui = new G4UIExecutive(argc, argv);
         auto* visManager = new G4VisExecutive("Quiet");
         visManager->Initialize();

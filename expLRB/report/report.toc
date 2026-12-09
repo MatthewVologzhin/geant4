@@ -1,0 +1,42 @@
+\selectlanguage *{russian}
+\contentsline {section}{\numberline {1}Введение}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Суть и цель работы}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Задачи}{3}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Ключевые физические и архитектурные решения (кратко)}{3}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}Ограничения и допущения}{4}{subsection.1.4}%
+\contentsline {section}{\numberline {2}Эксперимент и кампания сравнения}{4}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Сравнительная кампания адронных конфигураций}{4}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Стоимость: времена инициализации и чистое время счёта}{5}{subsection.2.2}%
+\contentsline {paragraph}{Время инициализации физики (по пресетам).}{5}{section*.3}%
+\contentsline {paragraph}{Время инициализации геометрии и упаковки (по сценариям).}{5}{section*.5}%
+\contentsline {paragraph}{Чистое время счёта (без задержек на очередь).}{6}{section*.7}%
+\contentsline {paragraph}{Фильтр против отсутствия фильтра (клеточные сценарии).}{6}{section*.9}%
+\contentsline {section}{\numberline {3}Программа (архитектура)}{6}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Слои и тракт}{6}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Классы и поток данных}{7}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Параметры моделей, пороги и cut'ы}{8}{subsection.3.3}%
+\contentsline {paragraph}{EM и Geant4-DNA.}{8}{section*.14}%
+\contentsline {paragraph}{Адронная физика и ось конфигураций.}{8}{section*.15}%
+\contentsline {paragraph}{Cut'ы и пороги.}{9}{section*.17}%
+\contentsline {paragraph}{Геометрия клетки.}{9}{section*.19}%
+\contentsline {subsection}{\numberline {3.4}Скоринг: каноническое дерево и профили}{10}{subsection.3.4}%
+\contentsline {paragraph}{Методика подсчёта ионизаций.}{11}{section*.23}%
+\contentsline {subsection}{\numberline {3.5}Пользовательский интерфейс}{11}{subsection.3.5}%
+\contentsline {section}{\numberline {4}Кластер: HTCondor и SLURM}{11}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Архитектура взаимодействия}{11}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Конвейер задач}{11}{subsection.4.2}%
+\contentsline {paragraph}{Отправка шаблонов.}{11}{section*.25}%
+\contentsline {paragraph}{Рабочий процесс и атомарность.}{12}{section*.26}%
+\contentsline {paragraph}{Объединение.}{12}{section*.27}%
+\contentsline {subsection}{\numberline {4.3}Ресурсы и учёт ядро-часов}{12}{subsection.4.3}%
+\contentsline {section}{\numberline {5}Графики: каталог типов}{12}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Сравнение адронных пресетов (кратко)}{14}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Как читать «отношения» на лог-оси}{14}{subsection.5.2}%
+\contentsline {section}{\numberline {6}Summary}{15}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Результаты сравнительной кампании}{15}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Ограничения}{17}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Дальнейшие шаги}{18}{subsection.6.3}%
+\contentsline {section}{\numberline {A}Полный список UI-команд}{18}{appendix.A}%
+\contentsline {section}{\numberline {B}Параметры \texttt {runs.conf}}{20}{appendix.B}%
+\contentsline {section}{\numberline {C}Структура репозитория}{21}{appendix.C}%
+\contentsline {section}{\numberline {D}Методика нормировки времени (allocated core$\cdot $h)}{22}{appendix.D}%

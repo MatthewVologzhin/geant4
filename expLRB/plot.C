@@ -900,7 +900,7 @@ static void PrintAuditTable(const ScenarioData& d, const AnalysisConfig& ac) {
     const char*  valCol  = d.hasMass ? "Dose [Gy]" : "Edep [MeV]";
 
     std::cout << "\n========================================================================================================================\n";
-    std::cout << "  LRB JINR AUDIT | " << d.cfg.legendLabel << " | N_events = " << d.nEvents
+    std::cout << "  DOSIMETRIC AUDIT | " << d.cfg.legendLabel << " | N_events = " << d.nEvents
               << " | Norm = " << ac.normPrimaries << "\n";
     std::cout << "========================================================================================================================\n";
     std::cout << std::left

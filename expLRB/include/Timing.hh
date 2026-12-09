@@ -9,7 +9,7 @@
 // nodes are oversubscribed). threads records the requested/observed thread count
 // so parallel efficiency (cpu_s / (threads*wall_s)) can be derived.
 //
-// Enabled only when the environment var EXP_LRB_TIMING=<file> is set; each Mark()
+// Enabled only when the environment var EXP_TIMING=<file> is set; each Mark()
 // appends one machine-readable line:
 //   [expLRB timing] phase=<name> wall_s=<w> cpu_s=<c> threads=<t> n_events=<N>
 //
@@ -32,7 +32,7 @@
 namespace Timing {
 
 inline const char* PathEnv() {
-    const char* p = std::getenv("EXP_LRB_TIMING");
+    const char* p = std::getenv("EXP_TIMING");
     return (p && *p) ? p : nullptr;
 }
 inline bool Enabled() { return PathEnv() != nullptr; }

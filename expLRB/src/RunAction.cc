@@ -89,7 +89,7 @@ RunAction::RunAction(const DetectorConstruction* det) : fDetector(det)
 
     // BioData tree: the "standard" profile emits exactly the historical
     // columns 0..34; other profiles emit a contiguous subset / superset.
-    analysis->CreateNtuple("BioData", "Species-Resolved Output for LRB JINR");
+    analysis->CreateNtuple("BioData", "Species-resolved scoring output");
     for (const auto& col : CanonicalNtupleColumns()) {
         if (!profile.Has(col.group)) continue;
         if (col.isInt) analysis->CreateNtupleIColumn(col.name);

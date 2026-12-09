@@ -7,7 +7,7 @@
 # outside the repository; TEXMFHOME is then pointed at it by build.sh.
 set -euo pipefail
 
-CACHE="${EXP_LRB_TEXMF:-$HOME/.cache/expLRB/texmf}"
+CACHE="${EXP_TEXMF:-$HOME/.cache/expLRB/texmf}"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
@@ -16,7 +16,7 @@ cd "$WORK"
 if ! command -v apt-get >/dev/null 2>&1; then
   echo "[bootstrap_texmf] apt-get not available; cannot bootstrap automatically." >&2
   echo "[bootstrap_texmf] install texlive-luatex (and texlive-lang-cyrillic) manually," >&2
-  echo "[bootstrap_texmf] or set EXP_LRB_TEXMF to an existing tree." >&2
+  echo "[bootstrap_texmf] or set EXP_TEXMF to an existing tree." >&2
   exit 1
 fi
 

@@ -7,14 +7,14 @@
 #                 user texmf cache that provides luaotfload.
 #
 # The local cache lives outside the repository (default ~/.cache/expLRB/texmf),
-# so nothing heavy is committed. Override with EXP_LRB_TEXMF=<dir>.
+# so nothing heavy is committed. Override with EXP_TEXMF=<dir>.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$HERE"
 
-CACHE="${EXP_LRB_TEXMF:-$HOME/.cache/expLRB/texmf}"
-VAR="${EXP_LRB_TEXMVAR:-$HOME/.cache/expLRB/texvar}"
+CACHE="${EXP_TEXMF:-$HOME/.cache/expLRB/texmf}"
+VAR="${EXP_TEXMVAR:-$HOME/.cache/expLRB/texvar}"
 
 if kpsewhich russianb.ldf >/dev/null 2>&1 && kpsewhich t2aenc.def >/dev/null 2>&1; then
   ENGINE=pdflatex

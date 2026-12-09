@@ -18,7 +18,7 @@ add_executable(expLRB main.cc ${sources} ${headers})
 target_link_libraries(expLRB ${Geant4_LIBRARIES})
 
 if(WITH_GEANT4_UIVIS)
-  target_compile_definitions(expLRB PRIVATE EXP_LRB_WITH_UIVIS)
+  target_compile_definitions(expLRB PRIVATE EXP_WITH_UIVIS)
 endif()
 
 # Копируем визуализационные макросы в build/, чтобы запускать бинарник из build/

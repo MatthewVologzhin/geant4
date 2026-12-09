@@ -230,7 +230,7 @@ expLRB/
 ## 2026-12-09 — статус: тайминг-инструментация, отчёт INTEREST Wave 15
 
 ### Тайминг (код)
-- `include/Timing.hh` — таймеры фаз: измеряются wall-время (`std::chrono::steady_clock`) и **CPU-время процесса по всем потокам** (`std::clock`) + число потоков; включается `EXP_LRB_TIMING=<file>`; строка `[expLRB timing] phase=... wall_s=... cpu_s=... threads=... n_events=... n_had=...`.
+- `include/Timing.hh` — таймеры фаз: измеряются wall-время (`std::chrono::steady_clock`) и **CPU-время процесса по всем потокам** (`std::clock`) + число потоков; включается `EXP_TIMING=<file>`; строка `[expLRB timing] phase=... wall_s=... cpu_s=... threads=... n_events=... n_had=...`.
 - Фазы: `physics_ctor` (`main.cc`), `physics_init` = `PhysicsList::ConstructProcess` (EM/DNA/HP-таблицы), `geometry` (`DetectorConstruction::Construct`), `packing` (`BioDetectorConstruction`), `calc` (Begin→EndOfRun, master), `write`, `total` (`main.cc`).
 - Объективная метрика — **cpu_s** (занятые ядра), а не wall; эффективность = cpu/(threads·wall). `n_had` — число треков, рождённых адронными процессами (`TrackingAction` → `RunAction::AddHadInteraction`, MT-безопасно через `G4Accumulable`).
 - Пример (1 поток, `monolayer_filt_cells_had`, 1000 событий): `physics_init` CPU: HP≈1.7–1.9 с, не-HP≈0.28–0.39 с, EM-only≈0.03 с; `geometry+packing`≈0.52 с; `calc`≈30 с (Had) vs 29.1 с (EM-only) → адронный лист почти не влияет. `calc` не пропорционален `n_had` (фильтр 0.48 взаимод./соб. при 33.5 мс/соб.; без фильтра 0.08 взаимод./соб. при 157 мс/соб.) — время доминируется EM-транспортом первичного иона в клеточном слое.

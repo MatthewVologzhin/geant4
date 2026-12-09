@@ -1,0 +1,63 @@
+\begin{thebibliography}{1}
+
+\bibitem{DubnaLRB}
+{ЛРБ ОИЯИ}.
+\newblock {\em Радиобиологический комплекс ЛРБ
+  ОИЯИ и ускоритель У-400М}.
+\newblock ОИЯИ, Дубна, 2020.
+\newblock Отчёты ОИЯИ; пучки ионов средних
+  энергий для радиобиологии.
+
+\bibitem{Nikjoo2016}
+H.~Nikjoo et~al.
+\newblock Radiation track structure and dna damage: Monte carlo modelling of
+  ionization clusters.
+\newblock {\em Physics in Medicine and Biology}, 2016.
+\newblock Ionization cluster size distributions (ICSD).
+
+\bibitem{Allison2016}
+J.~Allison et~al.
+\newblock Recent developments in geant4.
+\newblock {\em Nuclear Instruments and Methods in Physics Research A},
+  835:186--225, 2016.
+
+\bibitem{Bernal2015}
+M.~A. Bernal et~al.
+\newblock Track structure modeling in liquid water: A review of the geant4-dna
+  very low energy extension of the geant4 monte carlo simulation toolkit.
+\newblock {\em Physica Medica}, 31(8):861--874, 2015.
+
+\bibitem{Incerti2010}
+S.~Incerti et~al.
+\newblock Comparison of geant4 very low energy cross section models with
+  experimental data in water.
+\newblock {\em Medical Physics}, 37(9):4692--4708, 2010.
+
+\bibitem{Agostinelli2003}
+S.~Agostinelli et~al.
+\newblock Geant4---a simulation toolkit.
+\newblock {\em Nuclear Instruments and Methods in Physics Research A},
+  506(3):250--303, 2003.
+
+\bibitem{Champion2012}
+C.~Champion et~al.
+\newblock Dose point kernels in liquid water: An intra-comparison between
+  geant4-dna and a variety of monte carlo codes.
+\newblock {\em Medical Physics}, 39(7):4465--4472, 2012.
+
+\bibitem{Mendoza2014}
+E.~Mendoza et~al.
+\newblock Improved neutron cross-section libraries in geant4 (g4ndl) for
+  high-precision simulation.
+\newblock {\em EPJ Web of Conferences}, 122, 2016.
+\newblock High-precision (HP) neutron models.
+
+\bibitem{Mashnik2002}
+G.~Folger, V.~N. Ivanchenko, and J.~P. Wellisch.
+\newblock High-energy hadron transport in geant4 with binary cascade and
+  quark-gluon string models.
+\newblock {\em Nuclear Instruments and Methods in Physics Research A},
+  484:17--31, 2002.
+\newblock QGSP/BIC/BERT hadronic models.
+
+\end{thebibliography}

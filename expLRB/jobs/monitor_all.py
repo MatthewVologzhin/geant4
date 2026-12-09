@@ -10,7 +10,7 @@ Configuration (environment, or a sourced ~/.config/expLRB/monitor.conf):
                  e.g. CONDOR_SSH="ssh -o BatchMode=yes user@host"
   SLURM_SSH      ssh prefix to the SLURM login host,
                  e.g. SLURM_SSH="ssh -o BatchMode=yes -p 2222 user@host"
-  EXP_LRB_REPO   repo path on the cluster (default ~/projects/geant4/expLRB)
+  EXP_REPO   repo path on the cluster (default ~/projects/geant4/expLRB)
   RAW_DIR        chunk dir, relative to the repo (default output/raw)
 
 If a prefix is empty the local CLI is used when available (condor_q / squeue).
@@ -29,7 +29,7 @@ import sys
 import time
 from collections import defaultdict
 
-REPO = os.environ.get("EXP_LRB_REPO", "~/projects/geant4/expLRB")
+REPO = os.environ.get("EXP_REPO", "~/projects/geant4/expLRB")
 RAW_DIR = os.environ.get("RAW_DIR", "output/raw")
 CONDOR_SSH = os.environ.get("CONDOR_SSH", "").strip()
 SLURM_SSH = os.environ.get("SLURM_SSH", "").strip()

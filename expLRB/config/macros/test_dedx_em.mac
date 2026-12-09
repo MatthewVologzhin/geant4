@@ -16,7 +16,7 @@
 # --- World ---
 /expLRB/det/setWorldXY 20 mm
 /expLRB/det/setWorldZ 1 mm
-# --- Materials (LRB JINR data) ---
+# --- Materials (reference composition data) ---
 # --- Beam tract ---
 # --- Biolayer ---
 /bio/layer/create G4_WATER 0
