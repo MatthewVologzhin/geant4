@@ -1,0 +1,76 @@
+\section*{Appendix A. User interface commands}
+\addcontentsline{toc}{section}{Appendix A. User interface commands}
+
+The complete command interface is listed below (directory, syntax, purpose and the Geant4
+application states in which the command is available).
+
+{\footnotesize
+\begin{longtable}{@{}p{5.6cm} p{6.6cm} p{2.2cm}@{}}
+\toprule
+Command & Purpose & States\\
+\midrule
+\endfirsthead
+\toprule
+Command & Purpose & States\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{3}{@{}l}{\textbf{Physics} (\code{src/PhysicsListMessenger.cc})}\\
+\code{/physics/setHadronic <name>} & Select the hadronic physics list (8 lists; \code{none}/\code{off} disables) & PreInit\\
+\code{/physics/enableHadronic <bool>} & Enable/disable hadronic physics & PreInit\\
+\code{/physics/setEM <name>} & Base EM physics (\code{EM\_Opt4}, \code{EM\_Opt3}, \code{DNA\_Opt6}, \dots) & PreInit\\
+\code{/physics/enableDNAActivator <bool>} & Enable the Geant4-DNA activator in target regions & PreInit\\
+\code{/physics/setLowestElectronEnergy <E>} & Lowest electron tracking energy (default 7.4~eV) & PreInit\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Detector / world} (\code{src/DetectorMessenger.cc})}\\
+\code{/expLRB/det/setWorldMat <mat>} & World material (default \code{G4\_Galactic}) & PreInit, Idle\\
+\code{/expLRB/det/setWorldZ <len>} & World size along $Z$ & PreInit, Idle\\
+\code{/expLRB/det/setWorldXY <len>} & World size along $X=Y$ & PreInit, Idle\\
+\code{/expLRB/det/setPreBioCut <len>} & Production cut in the last passive layer & PreInit\\
+\code{/expLRB/det/addLayer dx dy dz <unit> <mat> x y z <unit>} & Add a passive beam-line layer & PreInit, Idle\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Materials} (\code{src/MaterialMessenger.cc})}\\
+\code{/expLRB/material/create <name> <rho> <unit> <n>} & Create a composite material & Idle, PreInit\\
+\code{/expLRB/material/add <element> <fraction>} & Add a component (mass fraction) & Idle, PreInit\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Beam} (\code{src/PrimaryGeneratorMessenger.cc})}\\
+\code{/expLRB/gun/setDefault} & Reset primary-gun defaults & PreInit, Idle\\
+\code{/expLRB/gun/setRadius <r> <unit>} & Beam half-size (square $[-r,r]^2$) & Idle\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Cell} (\code{src/BioDetectorConstruction.cc})}\\
+\code{/bio/cell/geometry <r\_n> <t\_c> <t\_m> <unit>} & Cell geometry (nucleus radius; cytoplasm and membrane thicknesses) & PreInit\\
+\code{/bio/cell/materials <n> <c> <m>} & Nucleus / cytoplasm / membrane materials & PreInit\\
+\code{/bio/cell/densities <rho\_n> <rho\_c> <rho\_m> <unit>} & Densities of the three layers & PreInit\\
+\code{/bio/cell/physics <name>} & Physics inside the cell (\code{DNA\_Opt6}, \dots) & PreInit\\
+\code{/bio/cell/setCut <len>} & Production cut in \code{CellRegion} (default 10~nm) & PreInit\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Biological layer} (\code{src/BioDetectorConstruction.cc})}\\
+\code{/bio/layer/create <material> <n\_cells>} & Medium material and number of cells & PreInit\\
+\code{/bio/layer/size <sx> <sy> <sz> <unit>} & Biolayer size & PreInit\\
+\code{/bio/layer/pos <x> <y> <z> <unit>} & Biolayer position & PreInit\\
+\code{/bio/layer/physics <name>} & Physics in the medium (\code{none}/\code{DNA}) & PreInit\\
+\code{/bio/layer/setCut <len>} & Production cut in \code{BioRegion} (default 0.5~$\mu$m) & PreInit\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Scoring} (\code{src/BioDetectorConstruction.cc})}\\
+\code{/bio/score/target <name>} & Target volume: \code{nucleus}, \code{cytoplasm}, \code{membrane}, \code{cell}, \code{medium} & PreInit\\
+\code{/bio/score/profile <name>} & Scoring profile: \code{minimal}, \code{standard}, \code{full} & PreInit\\
+\code{/bio/score/list} & List the scoring profiles / show the active one & PreInit, Idle\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Output and run} (\code{src/RunMessenger.cc})}\\
+\code{/bio/output/fileName <file>} & Output ROOT file name & PreInit, Idle\\
+\code{/bio/run/setEvents <N>} & Set the event count for the next \code{beamOn} & PreInit, Idle\\
+\code{/bio/run/beamOn} & Run the simulation & Idle\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Diagnostics} (\code{src/EnergyLossMessenger.cc})}\\
+\code{/expLRB/dedx/print <mat> <Z> <A> <E> <unit> [thickness <unit>] [region <name>]} & Analytic EM $dE/dx$ via \code{G4EmCalculator} & Idle\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Standard Geant4 commands used in the macros}}\\
+\code{/run/initialize} & Finalize physics/geometry (PreInit$\to$Idle) & PreInit\\
+\code{/run/numberOfThreads <N>} & Number of worker threads & PreInit\\
+\code{/run/printProgress <N>} & Progress print step & Idle\\
+\code{/gun/particle <name>} & Primary particle type & PreInit, Idle\\
+\code{/gun/ion <Z> <A> <q>} & Primary ion & PreInit, Idle\\
+\code{/gun/energy <E> <unit>} & Primary kinetic energy & PreInit, Idle\\
+\end{longtable}
+}

@@ -24,6 +24,7 @@
 \usepackage{xcolor}
 \usepackage{longtable}
 \usepackage{setspace}
+\usepackage{mdframed}
 \usepackage[hidelinks]{hyperref}
 
 \captionsetup[figure]{name=Figure,labelsep=endash}
@@ -69,17 +70,25 @@ The Laboratory of Radiation Biology
 
 \vspace{2.5cm}
 \noindent
-\hspace{0.12\textwidth}
-\begin{minipage}[t]{0.45\textwidth}
+\hspace{0.05\textwidth}
+\begin{minipage}[t]{0.34\textwidth}
+\begin{mdframed}[roundcorner=10pt,linewidth=1pt,linecolor=black,
+                 innerleftmargin=6pt,innerrightmargin=6pt,innertopmargin=6pt,innerbottommargin=6pt]
+\centering
+\includegraphics[width=\linewidth]{Photo/supervisor.jpg}
+\end{mdframed}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}
+\vspace{0.6\baselineskip}
 \begin{spacing}{0.9}
 \raggedright
 \textbf{Supervisor:}\\
-Dr. Batmunkh Munkhbaatar\\[0.5cm]
+Batmunkh Munkhbaatar\\[0.5cm]
 \textbf{Student:}\\
 Matvei Vologzhin, Russia\\
 Tomsk State University\\[0.5cm]
 \textbf{Participation period:}\\
-\underline{\hspace{2.6cm}}\;--\;\underline{\hspace{2.6cm}},\\
+\underline{\hspace{2.4cm}}\;--\;\underline{\hspace{2.4cm}},\\
 Wave 15
 \end{spacing}
 \end{minipage}
@@ -99,5 +108,6 @@ Dubna, 2026
 \input{Chapters/Computation_time}
 \input{Chapters/Conclusion}
 \input{Chapters/Sources}
+\input{Chapters/Appendix_UI}
 
 \end{document}
