@@ -5,14 +5,16 @@ The world is a cube; along the beam axis $Z$ the passive layers of the tract are
 sequence (Figure~\ref{fig:tract}). Each layer is defined by the command
 \code{/expLRB/det/addLayer dx dy dz <unit> material x y z <unit>}. The last passive layer
 (the polyethylene tube wall) receives its own production cut (\code{PreBioRegion},
-10~$\mu$m); the biological sample is placed immediately behind it. Table~\ref{tab:tract}
-lists the layers; the extra Al filter (1.815~mm) is optional and marks the ``with filter''
-scenarios.
+10~$\mu$m). Table~\ref{tab:tract} lists the layers; the extra Al filter (1.815~mm) is
+optional and marks the ``with filter'' scenarios. This matches the beam parameters supplied
+by the supervisor (Ta 4~$\mu$m, Fe 3~$\mu$m, three Al electrodes of 5~$\mu$m with a 6~mm
+inter-electrode gap, an extra Al filter of 1.815~mm, 10~mm of air and a 1.2~mm polyethylene
+tube wall with $\rho=0.94$~g/cm$^3$).
 
 \begin{figure}[H]\centering
-\includegraphics[width=0.55\textwidth]{tract_layers.pdf}
-\caption{Beam-line tract in front of the sample (layers along $Z$; thicknesses not to scale).
-The beam enters from the top and reaches the sample at the bottom.}
+\includegraphics[width=0.52\textwidth]{tract_layers.pdf}
+\caption{Beam-line tract in front of the sample (layers along $Z$; thicknesses not to
+scale). The beam enters from the top and reaches the sample at the bottom.}
 \label{fig:tract}
 \end{figure}
 
@@ -21,18 +23,18 @@ The beam enters from the top and reaches the sample at the bottom.}
 \label{tab:tract}
 \begin{tabularx}{\textwidth}{@{}l l L@{}}
 \toprule
-Layer & Material & Composition notes\\
+Layer & Material & Notes\\
 \midrule
-Ta 4~$\mu$m & \code{G4\_Ta} & tantalum (NIST)\\
-Fe 3~$\mu$m & \code{G4\_Fe} & iron (NIST)\\
-Al 5~$\mu$m & \code{G4\_Al} & electrode 1 (aluminium)\\
-air 6~mm & \code{G4\_AIR} & N 0.755, O 0.232\\
-Al 5~$\mu$m & \code{G4\_Al} & electrode 2\\
-air 6~mm & \code{G4\_AIR} & \\
-Al 5~$\mu$m & \code{G4\_Al} & electrode 3\\
-Al 1.815~mm & \code{G4\_Al} & extra filter (optional)\\
-air 10~mm & \code{G4\_AIR} & \\
-polyethylene 1.2~mm & \code{G4\_POLYETHYLENE} & CH$_2$: C 0.8563, H 0.1437; tube wall\\
+Ta 4~$\mu$m & \code{G4_Ta} & target for control (tantalum)\\
+Fe 3~$\mu$m & \code{G4_Fe} & exit foil (iron)\\
+Al 5~$\mu$m & \code{G4_Al} & ionisation chamber, electrode 1\\
+air 6~mm & \code{G4_AIR} & 6~mm inter-electrode gap\\
+Al 5~$\mu$m & \code{G4_Al} & electrode 2\\
+air 6~mm & \code{G4_AIR} & 6~mm inter-electrode gap\\
+Al 5~$\mu$m & \code{G4_Al} & electrode 3\\
+Al 1.815~mm & \code{G4_Al} & additional filter (optional)\\
+air 10~mm & \code{G4_AIR} & air gap\\
+polyethylene 1.2~mm & \code{G4_POLYETHYLENE} & CH$_2$, $\rho=0.94$; tube wall\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -40,20 +42,20 @@ polyethylene 1.2~mm & \code{G4\_POLYETHYLENE} & CH$_2$: C 0.8563, H 0.1437; tube
 \subsection{Cell and medium}
 A cell is modelled as three concentric spheres: the nucleus ($R=3.1$~$\mu$m,
 $\rho=1.0$~g/cm$^3$), the cytoplasm (thickness $0.5$~$\mu$m, $\rho=1.0$) and the membrane
-(thickness $0.01$~$\mu$m, $\rho=1.1$) (Figure~\ref{fig:cell}). The surrounding medium is
-RPMI-1640 ($\rho=1.0145$~g/cm$^3$, 10 elements). The chemical compositions are given in
-Table~\ref{tab:comp}. Cells are packed with a KD-tree (\code{CellPacker}); the actual number
-of packed cells and the scoring mass are read back from the geometry.
+(thickness $0.01$~$\mu$m $=10$~nm, $\rho=1.1$) (Figure~\ref{fig:cell}). The surrounding
+medium is RPMI-1640 ($\rho=1.0145$~g/cm$^3$). Cells are packed with a KD-tree; the sample is
+a $15$~$\mu$m-thick monolayer ($186\,000$ cells) or a $4$~mm-thick suspension
+($905\,000$ cells). Table~\ref{tab:comp} gives the compositions actually used.
 
 \begin{figure}[H]\centering
-\includegraphics[width=0.62\textwidth]{cell_scheme.pdf}
+\includegraphics[width=0.6\textwidth]{cell_scheme.pdf}
 \caption{Conceptual three-layer cell: nucleus diameter 6.2~$\mu$m, cytoplasm thickness
 0.5~$\mu$m, membrane thickness 0.01~$\mu$m (not to scale).}
 \label{fig:cell}
 \end{figure}
 
 \begin{table}[H]\centering
-\caption{Mass-fraction composition of the cell layers, medium and test water.}
+\caption{Mass-fraction composition used in the simulation.}
 \label{tab:comp}
 {\footnotesize
 \begin{tabularx}{\textwidth}{@{}l r L@{}}
@@ -64,23 +66,32 @@ Nucleus & 1.0 & H 35.45\%, O 15.18\%, C 29.12\%, N 18.99\%, P 1.26\%\\
 Cytoplasm & 1.0 & H 59.42\%, O 24.37\%, C 11.18\%, N 4.03\%, P 1.00\%\\
 Membrane & 1.1 & H 40\%, O 20\%, C 20\%, N 20\%\\
 RPMI-1640 (medium) & 1.0145 & O 86.53\%, H 10.98\%, C 1.21\%, Cl 0.48\%, Na 0.45\%, N 0.28\%, P/S/K 0.02\% each, Ca 0.01\%\\
-Water (validation) & 1.0 & H 11.19\%, O 88.81\%\\
 \bottomrule
 \end{tabularx}
 }
 \end{table}
 
+\noindent\textbf{Composition cross-check.} The nucleus and cytoplasm compositions agree with
+the values provided by the supervisor (H 35.44/O 15.18/C 29.11/N 18.98/P 1.26 and
+H 59.0/O 24.2/C 11.1/N 4.0/P 1.0 respectively) to within rounding. For the \emph{membrane},
+the requested values (H 44.4/O 22.2/C 22.2/N 22.2) sum to 111\,\% and could not be used as
+mass fractions; the simulation therefore uses the normalised H 40/O 20/C 20/N 20\,\%.
+The RPMI-1640 medium uses a bulk chemical composition; the culture additives (20\,\% FBS,
+L-glutamine, penicillin/streptomycin, PHA) are not modelled explicitly.
+
 \subsection{Physics}
-Outside the cells the standard electromagnetic physics \code{EM\_Opt4} is used; inside the
-cells the Geant4--DNA model \code{DNA\_Opt6} (CPA100) is activated through
+Outside the cells the standard electromagnetic physics \code{EM_Opt4} is used; inside the
+cells the Geant4--DNA model \code{DNA_Opt6} (CPA100) is activated through
 \code{G4EmDNAPhysicsActivator}, with the cell material scaled to water as required by the
-DNA models. Electromagnetic thresholds are forced low
-(\code{SetLowestElectronEnergy(7.4~eV)}, \code{SetEnergyRange(100~eV, 100~GeV)}).
+DNA models. The electromagnetic tracking thresholds are lowered
+(\code{SetLowestElectronEnergy(7.4 eV)}, \code{SetEnergyRange(100 eV, 100 GeV)}) so that the
+dense track structure of the primary ion is not suppressed.
 
 The hadronic physics is modular and selected by \code{/physics/setHadronic} (eight lists,
-Table~\ref{tab:presets}). For the present campaign all other settings --- geometry, EM
-physics, materials, cuts and scoring --- are kept identical, so that any difference between
-runs is caused solely by the choice of the hadronic list.
+Table~\ref{tab:presets}); for the present campaign all other settings are kept identical, so
+any difference between runs is caused solely by the choice of the hadronic list. The mapping
+of each list to its constructors was verified against \code{PhysicsList.cc} and the Geant4
+sources.
 
 \begin{table}[H]\centering
 \caption{Hadronic physics lists and the constructors they assemble
@@ -91,18 +102,23 @@ runs is caused solely by the choice of the hadronic list.
 \toprule
 List & elastic & inelastic\\
 \midrule
-QGSP\_BIC\_HP & G4HadronElasticPhysicsHP & G4HadronPhysicsQGSP\_BIC\_HP\\
-QGSP\_BIC & G4HadronElasticPhysics & G4HadronPhysicsQGSP\_BIC\\
-QGSP\_BERT\_HP & G4HadronElasticPhysicsVI & G4HadronPhysicsQGSP\_BERT\_HP\\
-FTF\_BIC & G4HadronElasticPhysics & G4HadronPhysicsFTF\_BIC\\
-Shielding & G4HadronElasticPhysicsHP & G4HadronPhysicsShielding\\
-FTFP\_BERT\_HP & G4HadronElasticPhysicsHP & G4HadronPhysicsFTFP\_BERT\_HP\\
-QBBC & G4HadronElasticPhysicsXS & G4HadronInelasticQBBC\\
-INCLXX\_HP & G4HadronElasticPhysicsHP & G4HadronPhysicsINCLXX\\
+\code{QGSP_BIC_HP} & \code{G4HadronElasticPhysicsHP} & \code{G4HadronPhysicsQGSP_BIC_HP}\\
+\code{QGSP_BIC} & \code{G4HadronElasticPhysics} & \code{G4HadronPhysicsQGSP_BIC}\\
+\code{QGSP_BERT_HP} & \code{G4HadronElasticPhysicsVI} & \code{G4HadronPhysicsQGSP_BERT_HP}\\
+\code{FTF_BIC} & \code{G4HadronElasticPhysics} & \code{G4HadronPhysicsFTF_BIC}\\
+\code{Shielding} & \code{G4HadronElasticPhysicsHP} & \code{G4HadronPhysicsShielding}\\
+\code{FTFP_BERT_HP} & \code{G4HadronElasticPhysicsHP} & \code{G4HadronPhysicsFTFP_BERT_HP}\\
+\code{QBBC} & \code{G4HadronElasticPhysicsXS} & \code{G4HadronInelasticQBBC}\\
+\code{INCLXX_HP} & \code{G4HadronElasticPhysicsHP} & \code{G4HadronPhysicsINCLXX}\\
 \bottomrule
 \end{tabularx}
 }
 \end{table}
+
+\noindent All lists additionally use \code{G4StoppingPhysics} and \code{G4IonPhysics}; the
+INCLXX registry name is \code{G4HadronPhysicsINCLXX} (without the \code{_HP} suffix). The
+switching was verified to be effective (the constructed inelastic model changes with the
+list), not a silent default.
 
 \subsection{Scoring}
 The output is a ROOT \code{TTree} (\code{BioData}) plus histograms. Each event stores the
@@ -110,20 +126,35 @@ energy deposition and the number of discrete ionisation clusters, resolved by pa
 family (EM, hadronic total, and per species: $p$, $d$, $t$, $^3$He, $\alpha$, $Z\ge3$,
 $n$), by sub-channel (primary ion / its $\delta$-rays / hadronic fragments / their
 $\delta$-rays) and by target (nucleus). Ionisations are counted from the discrete
-\code{fLowEnergyIonisation} sub-process (multiplicity 1--4), not from an $\mathrm{edep}/W$
-formula. Histograms include the ICSD (clusters per event and per hit nucleus), the
-kinetic-energy spectra of particles entering the target (per species) and the $Z$ position
-of hadronic interaction vertices (\code{HadronVertexZ}). The scoring scheme is defined by a
-scoring profile (\code{minimal}/\code{standard}/\code{full}); \code{standard} reproduces the
-historical columns 0--34.
+\code{fLowEnergyIonisation} sub-process (multiplicity 1--4), not from an
+$\mathrm{edep}/W$ formula. Histograms include the ICSD (clusters per event and per hit
+nucleus), the kinetic-energy spectra of particles entering the target and the $Z$ position
+of hadronic vertices (\code{HadronVertexZ}). A scoring profile (\code{minimal}/
+\code{standard}/\code{full}) selects the schema; \code{standard} reproduces the historical
+columns 0--34.
+
+\paragraph{Caveats.}
+\begin{itemize}[nosep]
+  \item The Geant4--DNA transport of heavy ions is build-dependent: the production campaign
+  used a patched build (\code{ref09}); the development build (\code{ref01}) mis-treats the
+  primary-ion DNA stopping power. This affects the primary-ion contribution to the ICSD.
+  \item Deuterons and tritons have no Geant4--DNA model, so their \emph{direct} ionisations
+  are not counted in the DNA channels (they fall into the \code{Ions_NonDNA} counters); their
+  ICSD contribution comes only from their $\delta$-electrons.
+  \item The neutron family deposits no electromagnetic energy by construction (a neutral
+  particle produces no \code{edep}), so its "dose" column is identically zero; the neutron
+  influence appears only through its charged secondaries.
+  \item The \code{ICSD_Target_*} histograms are binned up to $10^4$ clusters, which clips the
+  high-$\nu$ tail (the primary-ion peak in the no-filter case); the \code{BioData}
+  \code{Ions_*} columns are not clipped.
+\end{itemize}
 
 \subsection{User interface}
-The application exposes a single command interface: \code{/physics/*} (hadronic list, EM
-physics, DNA activator, thresholds), \code{/expLRB/det/*} (world, layers, cut),
-\code{/expLRB/material/*} (composite materials), \code{/expLRB/gun/*} (beam), \code{/bio/cell/*}
-(cell geometry, materials, densities, physics, cut), \code{/bio/layer/*} (medium, size,
-packing, cut), \code{/bio/score/*} (target, profile), \code{/bio/output/fileName},
-\code{/bio/run/setEvents}, \code{/bio/run/beamOn} and \code{/expLRB/dedx/print} (analytic
-$dE/dx$ via \code{G4EmCalculator}). The configuration source of truth is
+The command interface is grouped as \code{/physics/*} (hadronic list, EM physics, DNA
+activator, thresholds), \code{/expLRB/det/*} (world, layers, cut), \code{/expLRB/material/*},
+\code{/expLRB/gun/*}, \code{/bio/cell/*} (cell geometry/materials/densities/physics/cut),
+\code{/bio/layer/*} (medium, size, packing, cut), \code{/bio/score/*} (target, profile),
+\code{/bio/output/*}, \code{/bio/run/*} and \code{/expLRB/dedx/print} (analytic $dE/dx$). The
+full list is given in Appendix~A. The configuration source of truth is
 \code{config/runs.conf}; macros, the run manifest and the analysis scenario list are
-generated from it by \code{scripts/gen\_macros.sh}.
+generated by \code{scripts/gen_macros.sh}.

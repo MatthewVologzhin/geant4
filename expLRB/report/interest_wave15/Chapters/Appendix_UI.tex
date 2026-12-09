@@ -1,11 +1,12 @@
 \section*{Appendix A. User interface commands}
 \addcontentsline{toc}{section}{Appendix A. User interface commands}
 
-The complete command interface is listed below (directory, syntax, purpose and the Geant4
-application states in which the command is available).
+The complete command interface is listed below (syntax, purpose and the Geant4 application
+states in which each command is available). Line breaks are allowed inside long command
+names.
 
 {\footnotesize
-\begin{longtable}{@{}p{5.6cm} p{6.6cm} p{2.2cm}@{}}
+\begin{longtable}{@{}p{6.0cm} p{6.2cm} p{2.4cm}@{}}
 \toprule
 Command & Purpose & States\\
 \midrule
@@ -16,61 +17,61 @@ Command & Purpose & States\\
 \endhead
 \bottomrule
 \endfoot
-\multicolumn{3}{@{}l}{\textbf{Physics} (\code{src/PhysicsListMessenger.cc})}\\
-\code{/physics/setHadronic <name>} & Select the hadronic physics list (8 lists; \code{none}/\code{off} disables) & PreInit\\
-\code{/physics/enableHadronic <bool>} & Enable/disable hadronic physics & PreInit\\
-\code{/physics/setEM <name>} & Base EM physics (\code{EM\_Opt4}, \code{EM\_Opt3}, \code{DNA\_Opt6}, \dots) & PreInit\\
-\code{/physics/enableDNAActivator <bool>} & Enable the Geant4-DNA activator in target regions & PreInit\\
-\code{/physics/setLowestElectronEnergy <E>} & Lowest electron tracking energy (default 7.4~eV) & PreInit\\
+\multicolumn{3}{@{}l}{\textbf{Physics}}\\
+\ui{/physics/\allowbreak setHadronic <name>} & Select the hadronic physics list (8 lists; \ui{none}/\ui{off} disables) & PreInit\\
+\ui{/physics/\allowbreak enableHadronic <bool>} & Enable/disable hadronic physics & PreInit\\
+\ui{/physics/\allowbreak setEM <name>} & Base EM physics (\ui{EM\_Opt4}, \ui{EM\_Opt3}, \ui{DNA\_Opt6}, \dots) & PreInit\\
+\ui{/physics/\allowbreak enableDNAActivator <bool>} & Enable the Geant4-DNA activator in target regions & PreInit\\
+\ui{/physics/\allowbreak setLowestElectronEnergy <E>} & Lowest electron tracking energy (default 7.4~eV) & PreInit\\
 \midrule
-\multicolumn{3}{@{}l}{\textbf{Detector / world} (\code{src/DetectorMessenger.cc})}\\
-\code{/expLRB/det/setWorldMat <mat>} & World material (default \code{G4\_Galactic}) & PreInit, Idle\\
-\code{/expLRB/det/setWorldZ <len>} & World size along $Z$ & PreInit, Idle\\
-\code{/expLRB/det/setWorldXY <len>} & World size along $X=Y$ & PreInit, Idle\\
-\code{/expLRB/det/setPreBioCut <len>} & Production cut in the last passive layer & PreInit\\
-\code{/expLRB/det/addLayer dx dy dz <unit> <mat> x y z <unit>} & Add a passive beam-line layer & PreInit, Idle\\
+\multicolumn{3}{@{}l}{\textbf{Detector / world}}\\
+\ui{/expLRB/\allowbreak det/\allowbreak setWorldMat <mat>} & World material & PreInit, Idle\\
+\ui{/expLRB/\allowbreak det/\allowbreak setWorldZ <len>} & World size along $Z$ & PreInit, Idle\\
+\ui{/expLRB/\allowbreak det/\allowbreak setWorldXY <len>} & World size along $X=Y$ & PreInit, Idle\\
+\ui{/expLRB/\allowbreak det/\allowbreak setPreBioCut <len>} & Production cut in the last passive layer & PreInit\\
+\ui{/expLRB/\allowbreak det/\allowbreak addLayer dx dy dz <unit> <mat> x y z <unit>} & Add a passive beam-line layer & PreInit, Idle\\
 \midrule
-\multicolumn{3}{@{}l}{\textbf{Materials} (\code{src/MaterialMessenger.cc})}\\
-\code{/expLRB/material/create <name> <rho> <unit> <n>} & Create a composite material & Idle, PreInit\\
-\code{/expLRB/material/add <element> <fraction>} & Add a component (mass fraction) & Idle, PreInit\\
+\multicolumn{3}{@{}l}{\textbf{Materials}}\\
+\ui{/expLRB/\allowbreak material/\allowbreak create <name> <rho> <unit> <n>} & Create a composite material & Idle, PreInit\\
+\ui{/expLRB/\allowbreak material/\allowbreak add <element> <fraction>} & Add a component (mass fraction) & Idle, PreInit\\
 \midrule
-\multicolumn{3}{@{}l}{\textbf{Beam} (\code{src/PrimaryGeneratorMessenger.cc})}\\
-\code{/expLRB/gun/setDefault} & Reset primary-gun defaults & PreInit, Idle\\
-\code{/expLRB/gun/setRadius <r> <unit>} & Beam half-size (square $[-r,r]^2$) & Idle\\
+\multicolumn{3}{@{}l}{\textbf{Beam}}\\
+\ui{/expLRB/\allowbreak gun/\allowbreak setDefault} & Reset primary-gun defaults & PreInit, Idle\\
+\ui{/expLRB/\allowbreak gun/\allowbreak setRadius <r> <unit>} & Beam half-size (square $[-r,r]^2$) & Idle\\
 \midrule
-\multicolumn{3}{@{}l}{\textbf{Cell} (\code{src/BioDetectorConstruction.cc})}\\
-\code{/bio/cell/geometry <r\_n> <t\_c> <t\_m> <unit>} & Cell geometry (nucleus radius; cytoplasm and membrane thicknesses) & PreInit\\
-\code{/bio/cell/materials <n> <c> <m>} & Nucleus / cytoplasm / membrane materials & PreInit\\
-\code{/bio/cell/densities <rho\_n> <rho\_c> <rho\_m> <unit>} & Densities of the three layers & PreInit\\
-\code{/bio/cell/physics <name>} & Physics inside the cell (\code{DNA\_Opt6}, \dots) & PreInit\\
-\code{/bio/cell/setCut <len>} & Production cut in \code{CellRegion} (default 10~nm) & PreInit\\
+\multicolumn{3}{@{}l}{\textbf{Cell}}\\
+\ui{/bio/\allowbreak cell/\allowbreak geometry <r\_n> <t\_c> <t\_m> <unit>} & Cell geometry (nucleus radius; cytoplasm and membrane thicknesses) & PreInit\\
+\ui{/bio/\allowbreak cell/\allowbreak materials <n> <c> <m>} & Nucleus / cytoplasm / membrane materials & PreInit\\
+\ui{/bio/\allowbreak cell/\allowbreak densities <rho\_n> <rho\_c> <rho\_m> <unit>} & Densities of the three layers & PreInit\\
+\ui{/bio/\allowbreak cell/\allowbreak physics <name>} & Physics inside the cell (\ui{DNA\_Opt6}, \dots) & PreInit\\
+\ui{/bio/\allowbreak cell/\allowbreak setCut <len>} & Production cut in \ui{CellRegion} (default 10~nm) & PreInit\\
 \midrule
-\multicolumn{3}{@{}l}{\textbf{Biological layer} (\code{src/BioDetectorConstruction.cc})}\\
-\code{/bio/layer/create <material> <n\_cells>} & Medium material and number of cells & PreInit\\
-\code{/bio/layer/size <sx> <sy> <sz> <unit>} & Biolayer size & PreInit\\
-\code{/bio/layer/pos <x> <y> <z> <unit>} & Biolayer position & PreInit\\
-\code{/bio/layer/physics <name>} & Physics in the medium (\code{none}/\code{DNA}) & PreInit\\
-\code{/bio/layer/setCut <len>} & Production cut in \code{BioRegion} (default 0.5~$\mu$m) & PreInit\\
+\multicolumn{3}{@{}l}{\textbf{Biological layer}}\\
+\ui{/bio/\allowbreak layer/\allowbreak create <material> <n\_cells>} & Medium material and number of cells & PreInit\\
+\ui{/bio/\allowbreak layer/\allowbreak size <sx> <sy> <sz> <unit>} & Biolayer size & PreInit\\
+\ui{/bio/\allowbreak layer/\allowbreak pos <x> <y> <z> <unit>} & Biolayer position & PreInit\\
+\ui{/bio/\allowbreak layer/\allowbreak physics <name>} & Physics in the medium (\ui{none}/\ui{DNA}) & PreInit\\
+\ui{/bio/\allowbreak layer/\allowbreak setCut <len>} & Production cut in \ui{BioRegion} (default 0.5~$\mu$m) & PreInit\\
 \midrule
-\multicolumn{3}{@{}l}{\textbf{Scoring} (\code{src/BioDetectorConstruction.cc})}\\
-\code{/bio/score/target <name>} & Target volume: \code{nucleus}, \code{cytoplasm}, \code{membrane}, \code{cell}, \code{medium} & PreInit\\
-\code{/bio/score/profile <name>} & Scoring profile: \code{minimal}, \code{standard}, \code{full} & PreInit\\
-\code{/bio/score/list} & List the scoring profiles / show the active one & PreInit, Idle\\
+\multicolumn{3}{@{}l}{\textbf{Scoring}}\\
+\ui{/bio/\allowbreak score/\allowbreak target <name>} & Target volume: \ui{nucleus}, \ui{cytoplasm}, \ui{membrane}, \ui{cell}, \ui{medium} & PreInit\\
+\ui{/bio/\allowbreak score/\allowbreak profile <name>} & Scoring profile: \ui{minimal}, \ui{standard}, \ui{full} & PreInit\\
+\ui{/bio/\allowbreak score/\allowbreak list} & List the scoring profiles / show the active one & PreInit, Idle\\
 \midrule
-\multicolumn{3}{@{}l}{\textbf{Output and run} (\code{src/RunMessenger.cc})}\\
-\code{/bio/output/fileName <file>} & Output ROOT file name & PreInit, Idle\\
-\code{/bio/run/setEvents <N>} & Set the event count for the next \code{beamOn} & PreInit, Idle\\
-\code{/bio/run/beamOn} & Run the simulation & Idle\\
+\multicolumn{3}{@{}l}{\textbf{Output and run}}\\
+\ui{/bio/\allowbreak output/\allowbreak fileName <file>} & Output ROOT file name & PreInit, Idle\\
+\ui{/bio/\allowbreak run/\allowbreak setEvents <N>} & Set the event count for the next \ui{beamOn} & PreInit, Idle\\
+\ui{/bio/\allowbreak run/\allowbreak beamOn} & Run the simulation & Idle\\
 \midrule
-\multicolumn{3}{@{}l}{\textbf{Diagnostics} (\code{src/EnergyLossMessenger.cc})}\\
-\code{/expLRB/dedx/print <mat> <Z> <A> <E> <unit> [thickness <unit>] [region <name>]} & Analytic EM $dE/dx$ via \code{G4EmCalculator} & Idle\\
+\multicolumn{3}{@{}l}{\textbf{Diagnostics}}\\
+\ui{/expLRB/\allowbreak dedx/\allowbreak print <mat> <Z> <A> <E> <unit> [thickness <unit>] [region <name>]} & Analytic EM $dE/dx$ via \ui{G4EmCalculator} & Idle\\
 \midrule
 \multicolumn{3}{@{}l}{\textbf{Standard Geant4 commands used in the macros}}\\
-\code{/run/initialize} & Finalize physics/geometry (PreInit$\to$Idle) & PreInit\\
-\code{/run/numberOfThreads <N>} & Number of worker threads & PreInit\\
-\code{/run/printProgress <N>} & Progress print step & Idle\\
-\code{/gun/particle <name>} & Primary particle type & PreInit, Idle\\
-\code{/gun/ion <Z> <A> <q>} & Primary ion & PreInit, Idle\\
-\code{/gun/energy <E> <unit>} & Primary kinetic energy & PreInit, Idle\\
+\ui{/run/\allowbreak initialize} & Finalize physics/geometry (PreInit$\to$Idle) & PreInit\\
+\ui{/run/\allowbreak numberOfThreads <N>} & Number of worker threads & PreInit\\
+\ui{/run/\allowbreak printProgress <N>} & Progress print step & Idle\\
+\ui{/gun/\allowbreak particle <name>} & Primary particle type & PreInit, Idle\\
+\ui{/gun/\allowbreak ion <Z> <A> <q>} & Primary ion & PreInit, Idle\\
+\ui{/gun/\allowbreak energy <E> <unit>} & Primary kinetic energy & PreInit, Idle\\
 \end{longtable}
 }
